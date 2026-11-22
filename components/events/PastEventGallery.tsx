@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { CalendarDays, Images, Instagram } from "lucide-react";
 import { EVENT_CATEGORIES, pastEvents, type EventCategory, type PastEvent } from "@/lib/pastEvents";
 import { surfaceCard, surfaceCardHover, textHeading, textMuted, textSubtle } from "@/lib/theme";
@@ -9,17 +10,25 @@ import { surfaceCard, surfaceCardHover, textHeading, textMuted, textSubtle } fro
 type CategoryFilter = "All Events" | EventCategory;
 
 function PastEventCard({ event }: { event: PastEvent }) {
-	const eventDate = new Date(`${event.date}T12:00:00`);
-
-	const formattedDate = eventDate.toLocaleDateString("en-CA", {
-		month: "long",
-		day: "numeric",
-		year: "numeric",
-		timeZone: "America/Vancouver",
-	});
+	const formattedDate = event.date
+		? new Date(`${event.date}T12:00:00`).toLocaleDateString("en-CA", {
+				month: "long",
+				day: "numeric",
+				year: "numeric",
+				timeZone: "America/Vancouver",
+			})
+		: "Date to be confirmed";
 
 	return (
-		<article className={`overflow-hidden ${surfaceCard} ${surfaceCardHover}`}>
+		<article className={`relative overflow-hidden ${surfaceCard} ${surfaceCardHover}`}>
+			<Link
+				href={`/past/${event.id}`}
+				aria-label={`View details for ${event.title}`}
+				className="absolute inset-0 z-10"
+			>
+				<span className="sr-only">View event details</span>
+			</Link>
+
 			<div className="bg-surface-elevated relative aspect-[4/3] w-full overflow-hidden">
 				{event.imageUrl ? (
 					<Image
@@ -53,7 +62,7 @@ function PastEventCard({ event }: { event: PastEvent }) {
 						href={event.instagramUrl}
 						target="_blank"
 						rel="noopener noreferrer"
-						className="text-theme-accent inline-flex items-center gap-2 text-sm font-medium hover:underline"
+						className="text-theme-accent relative z-20 inline-flex items-center gap-2 text-sm font-medium hover:underline"
 					>
 						<Instagram size={16} aria-hidden="true" />
 						View Instagram Post
@@ -70,17 +79,19 @@ export default function PastEventsGallery() {
 
 	const years = useMemo(
 		() =>
-			[...new Set(pastEvents.map((event) => event.date.slice(0, 4)))].sort((a, b) =>
-				b.localeCompare(a)
-			),
+			[
+				...new Set(
+					pastEvents.filter((event) => event.date).map((event) => event.date!.slice(0, 4))
+				),
+			].sort((a, b) => b.localeCompare(a)),
 		[]
 	);
 
 	const filteredEvents = useMemo(() => {
 		return pastEvents
 			.filter((event) => category === "All Events" || event.category === category)
-			.filter((event) => year === "All Years" || event.date.startsWith(year))
-			.sort((a, b) => b.date.localeCompare(a.date));
+			.filter((event) => year === "All Years" || event.date?.startsWith(year))
+			.sort((a, b) => (b.date ?? "").localeCompare(a.date ?? ""));
 	}, [category, year]);
 
 	return (
