@@ -1,92 +1,118 @@
 import type { CalendarEvent } from "./calendarEvent";
-import { rruleToText, combineRRules } from "./rruleHelper";
+import { combineRRules } from "./rruleHelper";
 
 export interface CalendarEventView {
 	id: string;
-	unix: number; // start date unix timestamp (for sorting)
-	startUnix: number; // start date unix timestamp
-	endUnix: number; // end date unix timestamp
+	unix: number;
+	startUnix: number;
+	endUnix: number;
 	title: string;
 	location: string;
 	description: string;
+	imageUrl?: string;
 	isRecurring: boolean;
 	recurrenceString: string;
 	featured: boolean;
 }
 
-export function buildCalendarEventViews(events: CalendarEvent[]): CalendarEventView[] {
-	// Separate recurring and non-recurring events
+interface BuildCalendarEventViewsOptions {
+	groupRecurring?: boolean;
+}
+
+function extractImageUrl(description: string): string | undefined {
+	const match = description.match(/^\s*IMAGE:\s*(https?:\/\/[^\s<>]+)/im);
+
+	if (!match) return undefined;
+
+	try {
+		const url = new URL(match[1]);
+
+		if (url.protocol !== "https:" && url.protocol !== "http:") {
+			return undefined;
+		}
+
+		return url.toString();
+	} catch {
+		return undefined;
+	}
+}
+
+function createEventView(event: CalendarEvent): CalendarEventView {
+	return {
+		id: event.id,
+		unix: event.startDate.getTime(),
+		startUnix: event.startDate.getTime(),
+		endUnix: event.endDate.getTime(),
+		title: event.title,
+		location: event.location,
+		description: event.description,
+		imageUrl: extractImageUrl(event.description),
+		isRecurring: event.isRecurring,
+		recurrenceString: "",
+		featured: event.description.includes("FEATURED"),
+	};
+}
+
+export function buildCalendarEventViews(
+	events: CalendarEvent[],
+	options: BuildCalendarEventViewsOptions = {}
+): CalendarEventView[] {
+	const { groupRecurring = true } = options;
+
+	if (!groupRecurring) {
+		return events.map(createEventView).sort((a, b) => b.unix - a.unix);
+	}
+
 	const nonRecurring: CalendarEvent[] = [];
 	const recurringByTitle = new Map<string, CalendarEvent[]>();
 
-	for (const evt of events) {
-		if (!evt.isRecurring) {
-			nonRecurring.push(evt);
+	for (const event of events) {
+		if (!event.isRecurring) {
+			nonRecurring.push(event);
 		} else {
-			const title = evt.title.trim();
+			const title = event.title.trim();
+
 			if (!recurringByTitle.has(title)) {
 				recurringByTitle.set(title, []);
 			}
-			recurringByTitle.get(title)!.push(evt);
+
+			recurringByTitle.get(title)!.push(event);
 		}
 	}
 
 	const views: CalendarEventView[] = [];
 
-	// Add non-recurring events as-is
-	for (const evt of nonRecurring) {
-		views.push({
-			id: evt.id,
-			unix: evt.startDate.getTime(),
-			startUnix: evt.startDate.getTime(),
-			endUnix: evt.endDate.getTime(),
-			title: evt.title,
-			location: evt.location,
-			description: evt.description,
-			isRecurring: false,
-			recurrenceString: "",
-			featured: evt.description.includes("FEATURED"),
-		});
+	for (const event of nonRecurring) {
+		views.push(createEventView(event));
 	}
 
-	// For recurring events, group by title and create one card per title
 	for (const [title, eventsWithTitle] of recurringByTitle) {
-		// Sort by start date to get the earliest upcoming occurrence
 		eventsWithTitle.sort((a, b) => a.startDate.getTime() - b.startDate.getTime());
 
 		const earliest = eventsWithTitle[0];
 
-		// Collect unique recurrence rules from all events with this title
-		// Also track corresponding start dates for inferring days for weekly events
 		const uniqueRules: string[] = [];
 		const startDates: Date[] = [];
 		const seenRules = new Set<string>();
-		for (const evt of eventsWithTitle) {
-			if (evt.recurrenceRule && !seenRules.has(evt.recurrenceRule)) {
-				seenRules.add(evt.recurrenceRule);
-				uniqueRules.push(evt.recurrenceRule);
-				startDates.push(evt.startDate);
+
+		for (const event of eventsWithTitle) {
+			if (event.recurrenceRule && !seenRules.has(event.recurrenceRule)) {
+				seenRules.add(event.recurrenceRule);
+				uniqueRules.push(event.recurrenceRule);
+				startDates.push(event.startDate);
 			}
 		}
 
-		// Build combined recurrence string
 		const combinedRecurrence = combineRRules(uniqueRules, startDates);
 
 		views.push({
-			id: earliest.id,
-			unix: earliest.startDate.getTime(),
-			startUnix: earliest.startDate.getTime(),
-			endUnix: earliest.endDate.getTime(),
+			...createEventView(earliest),
 			title,
-			location: earliest.location,
-			description: earliest.description,
 			isRecurring: true,
 			recurrenceString: combinedRecurrence,
-			featured: earliest.description.includes("FEATURED"),
 		});
 	}
 
-	// Sort all views by start time
 	views.sort((a, b) => a.unix - b.unix);
 
 	return views;

@@ -4,12 +4,38 @@ import { useMemo, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { CalendarDays, Images, Instagram } from "lucide-react";
-import { EVENT_CATEGORIES, pastEvents, type EventCategory, type PastEvent } from "@/lib/pastEvents";
+
+import { EVENT_CATEGORIES, pastEvents, type PastEvent } from "@/lib/pastEvents";
+
+import type { CalendarEventView } from "@/lib/calendarEventView";
+
+import { categorizeCalendarEvent, cleanCalendarDescription } from "@/lib/calendarCategory";
+
 import { surfaceCard, surfaceCardHover, textHeading, textMuted, textSubtle } from "@/lib/theme";
 
-type CategoryFilter = "All Events" | EventCategory;
+type GalleryEvent = Omit<PastEvent, "category"> & {
+	category: PastEvent["category"] | "Calendar Events";
+	source: "manual" | "calendar";
+};
 
-function PastEventCard({ event }: { event: PastEvent }) {
+function calendarDate(unix: number): string {
+	const parts = new Intl.DateTimeFormat("en-CA", {
+		timeZone: "America/Vancouver",
+		year: "numeric",
+		month: "2-digit",
+		day: "2-digit",
+	}).formatToParts(new Date(unix));
+
+	const get = (type: string) => parts.find((part) => part.type === type)?.value ?? "";
+
+	return `${get("year")}-${get("month")}-${get("day")}`;
+}
+
+function normalizeTitle(title: string): string {
+	return title.toLowerCase().replace(/[^a-z0-9]/g, "");
+}
+
+function PastEventCard({ event }: { event: GalleryEvent }) {
 	const formattedDate = event.date
 		? new Date(`${event.date}T12:00:00`).toLocaleDateString("en-CA", {
 				month: "long",
@@ -22,7 +48,7 @@ function PastEventCard({ event }: { event: PastEvent }) {
 	return (
 		<article className={`relative overflow-hidden ${surfaceCard} ${surfaceCardHover}`}>
 			<Link
-				href={`/past/${event.id}`}
+				href={`/past/${encodeURIComponent(event.id)}`}
 				aria-label={`View details for ${event.title}`}
 				className="absolute inset-0 z-10"
 			>
@@ -33,7 +59,7 @@ function PastEventCard({ event }: { event: PastEvent }) {
 				{event.imageUrl ? (
 					<Image
 						src={event.imageUrl}
-						alt={`${event.title} event photo`}
+						alt={`${event.title} event image`}
 						fill
 						sizes="(max-width: 768px) 100vw, 50vw"
 						className="object-contain"
@@ -73,31 +99,80 @@ function PastEventCard({ event }: { event: PastEvent }) {
 	);
 }
 
-export default function PastEventsGallery() {
-	const [category, setCategory] = useState<CategoryFilter>("All Events");
+export default function PastEventsGallery({
+	calendarEvents = [],
+}: {
+	calendarEvents?: CalendarEventView[];
+}) {
+	const [category, setCategory] = useState("All Events");
 	const [year, setYear] = useState("All Years");
+
+	const allEvents = useMemo(() => {
+		const manualEvents: GalleryEvent[] = pastEvents.map((event) => ({
+			...event,
+			source: "manual" as const,
+		}));
+
+		const importedEvents: GalleryEvent[] = calendarEvents
+			.filter((event) => event.endUnix < Date.now())
+			.filter((event) => !["test", "testing"].includes(event.title.trim().toLowerCase()))
+			.map((event) => ({
+				id: `calendar-${event.id}`,
+				title: event.title,
+				date: calendarDate(event.startUnix),
+				category: categorizeCalendarEvent(event.title, event.description),
+				description: cleanCalendarDescription(event.description),
+				imageUrl: event.imageUrl,
+				source: "calendar" as const,
+			}));
+
+		const uniqueImported = importedEvents.filter((event) => {
+			return !manualEvents.some((manual) => {
+				const manualTitle = normalizeTitle(manual.title);
+
+				const calendarTitle = normalizeTitle(event.title);
+
+				const sameTitle =
+					manualTitle === calendarTitle ||
+					(manualTitle.length >= 8 &&
+						calendarTitle.length >= 8 &&
+						(manualTitle.includes(calendarTitle) || calendarTitle.includes(manualTitle)));
+
+				const sameDate = !manual.date || manual.date === event.date;
+
+				return sameTitle && sameDate;
+			});
+		});
+
+		return [...manualEvents, ...uniqueImported].sort((a, b) =>
+			(b.date ?? "").localeCompare(a.date ?? "")
+		);
+	}, [calendarEvents]);
 
 	const years = useMemo(
 		() =>
 			[
-				...new Set(
-					pastEvents.filter((event) => event.date).map((event) => event.date!.slice(0, 4))
-				),
+				...new Set(allEvents.filter((event) => event.date).map((event) => event.date!.slice(0, 4))),
 			].sort((a, b) => b.localeCompare(a)),
-		[]
+		[allEvents]
 	);
 
-	const filteredEvents = useMemo(() => {
-		return pastEvents
-			.filter((event) => category === "All Events" || event.category === category)
-			.filter((event) => year === "All Years" || event.date?.startsWith(year))
-			.sort((a, b) => (b.date ?? "").localeCompare(a.date ?? ""));
-	}, [category, year]);
+	const categories = ["All Events", ...EVENT_CATEGORIES, "Calendar Events"];
+
+	const filteredEvents = useMemo(
+		() =>
+			allEvents.filter(
+				(event) =>
+					(category === "All Events" || event.category === category) &&
+					(year === "All Years" || event.date?.startsWith(year))
+			),
+		[allEvents, category, year]
+	);
 
 	return (
 		<div className="space-y-8">
 			<div className="flex flex-wrap gap-3">
-				{(["All Events", ...EVENT_CATEGORIES] as CategoryFilter[]).map((item) => (
+				{categories.map((item) => (
 					<button
 						key={item}
 						type="button"
@@ -127,6 +202,7 @@ export default function PastEventsGallery() {
 					className="border-border bg-surface text-page-fg rounded-lg border px-4 py-2 text-sm"
 				>
 					<option value="All Years">All Years</option>
+
 					{years.map((item) => (
 						<option key={item} value={item}>
 							{item}
@@ -144,6 +220,7 @@ export default function PastEventsGallery() {
 			) : (
 				<div className="border-border rounded-2xl border border-dashed px-8 py-16 text-center">
 					<p className={`font-medium ${textHeading}`}>No events found.</p>
+
 					<p className={`mt-2 text-sm ${textSubtle}`}>Try another category or year.</p>
 				</div>
 			)}
