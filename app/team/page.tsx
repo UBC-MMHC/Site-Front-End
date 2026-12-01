@@ -9,11 +9,11 @@ import { pillOutline, pillPrimary, surfaceCard, textHeading, textMuted } from "@
 import { TEAM_GROUPS, TEAM_YEAR } from "./teamData";
 
 export const metadata: Metadata = {
-	title: "Meet the Team | UBC Men's Mental Health Club",
+	title: "Meet the Team",
 	description:
 		"Meet the UBC students on the Men's Mental Health Club executive team: the people behind our discussions, events, and community.",
 	openGraph: {
-		title: "Meet the Team | UBC Men's Mental Health Club",
+		title: "Meet the Team",
 		description:
 			"Meet the UBC students on the Men's Mental Health Club executive team: the people behind our discussions, events, and community.",
 	},
