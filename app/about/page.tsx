@@ -1,8 +1,16 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import InTheNewsSection from "@/components/about/InTheNewsSection";
 import DarkPageShell from "@/components/layout/DarkPageShell";
 import PageHeader from "@/components/layout/PageHeader";
 import { textHeading, textMuted } from "@/lib/theme";
+
+export const metadata: Metadata = {
+	title: "About",
+	description:
+		"Learn about UBC Men's Mental Health Club's mission, impact, and peer-support community at UBC.",
+	alternates: { canonical: "/about" },
+};
 
 export default function AboutPage() {
 	return (

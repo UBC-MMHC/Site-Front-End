@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { Suspense } from "react";
 import EventList from "@/components/events/EventList";
 import EventMonthCalendar from "@/components/events/EventMonthCalendar";
@@ -8,6 +9,13 @@ import DarkPageShell from "@/components/layout/DarkPageShell";
 import PageHeader from "@/components/layout/PageHeader";
 
 export const dynamic = "force-dynamic";
+
+export const metadata: Metadata = {
+	title: "Upcoming Events",
+	description:
+		"Join discussions, runs, study sessions, and more with the UBC Men's Mental Health Club community.",
+	alternates: { canonical: "/events" },
+};
 
 export default async function EventsPage({
 	searchParams,

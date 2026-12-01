@@ -31,8 +31,6 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 	return {
 		title,
 		description: event.description,
-		// Absolute URLs for the share image; the root layout doesn't set a metadataBase.
-		metadataBase: new URL("https://ubcmmhc.com"),
 		alternates: { canonical: `/events/past/${event.id}` },
 		openGraph: {
 			title: event.title,

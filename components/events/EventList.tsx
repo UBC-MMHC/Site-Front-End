@@ -5,7 +5,7 @@ import { CalendarDays } from "lucide-react";
 import { GOOGLE_CALENDAR_URL } from "@/app/constants";
 import HomeEventCard from "@/components/home/HomeEventCard";
 import Link from "next/link";
-import { dashedEmpty, pillOutline, textHeading, textMuted, textSubtle } from "@/lib/theme";
+import { dashedEmpty, pillOutline, textHeading, textSubtle } from "@/lib/theme";
 
 export function CalendarSubscribeLink() {
 	return (
@@ -16,7 +16,8 @@ export function CalendarSubscribeLink() {
 			className={`inline-flex items-center gap-2 ${pillOutline}`}
 		>
 			<CalendarDays className="h-4 w-4" aria-hidden />
-			Add to Google Calendar
+			Subscribe to Google Calendar
+			<span className="sr-only"> (opens in a new tab)</span>
 		</Link>
 	);
 }
@@ -88,7 +89,31 @@ export function EventByYear({ events }: Readonly<{ events: CalendarEventView[] }
 }
 
 export default async function EventList({ limit }: { limit?: number } = {}) {
-	const events = await getFutureCalendarEvents();
+	let events: Awaited<ReturnType<typeof getFutureCalendarEvents>> = [];
+	let loadError = false;
+	try {
+		events = await getFutureCalendarEvents();
+	} catch (error) {
+		console.error("Failed to load upcoming events:", error);
+		loadError = true;
+	}
+
+	if (loadError) {
+		return (
+			<div className={dashedEmpty}>
+				<p className={`mb-1 font-medium ${textHeading}`}>
+					We couldn&apos;t load upcoming events right now.
+				</p>
+				<p className={`text-sm ${textSubtle}`}>
+					Please try again in a minute, or check the calendar directly.
+				</p>
+				<div className="mt-4 flex justify-center">
+					<CalendarSubscribeLink />
+				</div>
+			</div>
+		);
+	}
+
 	const allViews = buildCalendarEventViews(events);
 	const upcomingEventViews = limit ? allViews.slice(0, limit) : allViews;
 
@@ -97,6 +122,9 @@ export default async function EventList({ limit }: { limit?: number } = {}) {
 			<div className={dashedEmpty}>
 				<p className={`mb-1 font-medium ${textHeading}`}>No upcoming events found.</p>
 				<p className={`text-sm ${textSubtle}`}>Check back soon.</p>
+				<div className="mt-4 flex justify-center">
+					<CalendarSubscribeLink />
+				</div>
 			</div>
 		);
 	}
