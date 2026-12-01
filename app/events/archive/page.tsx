@@ -129,12 +129,12 @@ export default function DiscussionArchivePage() {
 								They’re written for small-group conversation and personal reflection, not as a
 								substitute for professional support. If you’re going through a hard time,{" "}
 								<a
-									href="https://students.ubc.ca/health/counselling-services"
+									href="https://students.ubc.ca/health/mental-health-care-ubc/"
 									target="_blank"
 									rel="noopener noreferrer"
 									className={`text-page-fg decoration-theme-line hover:decoration-theme-accent font-medium underline underline-offset-4 ${focusRing}`}
 								>
-									UBC Counselling Services
+									UBC Student Health and Wellbeing
 									<span className="sr-only"> (opens in a new tab)</span>
 								</a>{" "}
 								and{" "}

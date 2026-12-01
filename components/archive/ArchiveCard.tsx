@@ -126,6 +126,7 @@ export default function ArchiveCard({
 												: "border-border bg-surface-elevated text-fg-muted hover:border-theme-accent-muted hover:text-page-fg"
 										}`}
 									>
+										<span className="sr-only">Filter by theme: </span>
 										{theme}
 									</button>
 								</li>
