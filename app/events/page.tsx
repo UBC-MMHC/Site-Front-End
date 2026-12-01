@@ -1,12 +1,21 @@
 import { Suspense } from "react";
 import EventList from "@/components/events/EventList";
-import { EventsSkeleton } from "@/components/events/skeletons";
+import EventMonthCalendar from "@/components/events/EventMonthCalendar";
+import EventsViewToggle, { parseEventsView } from "@/components/events/EventsViewToggle";
+import { EventsSkeleton, MonthCalendarSkeleton } from "@/components/events/skeletons";
 import DarkPageShell from "@/components/layout/DarkPageShell";
 import PageHeader from "@/components/layout/PageHeader";
 
 export const dynamic = "force-dynamic";
 
-export default function EventsPage() {
+export default async function EventsPage({
+	searchParams,
+}: {
+	searchParams: Promise<Record<string, string | string[] | undefined>>;
+}) {
+	const { view: viewParam, month } = await searchParams;
+	const view = parseEventsView(viewParam);
+
 	return (
 		<DarkPageShell>
 			<main className="px-6 pt-28 pb-24">
@@ -16,9 +25,17 @@ export default function EventsPage() {
 						description="Join discussions, runs, study sessions, and more with the UBC MMHC community."
 					/>
 
-					<Suspense fallback={<EventsSkeleton />}>
-						<EventList />
-					</Suspense>
+					<EventsViewToggle active={view} />
+
+					{view === "month" ? (
+						<Suspense fallback={<MonthCalendarSkeleton />}>
+							<EventMonthCalendar month={typeof month === "string" ? month : undefined} />
+						</Suspense>
+					) : (
+						<Suspense fallback={<EventsSkeleton />}>
+							<EventList />
+						</Suspense>
+					)}
 				</div>
 			</main>
 		</DarkPageShell>
