@@ -8,43 +8,63 @@ export const EVENT_CATEGORIES = [
 
 export type EventCategory = (typeof EVENT_CATEGORIES)[number];
 
-export interface PastEvent {
-	id: string;
-	title: string;
-	date?: string;
-	category: EventCategory;
-	description: string;
-	imageUrl?: string;
-	instagramUrl?: string;
-	photos?: string[];
-	videos?: string[];
+export interface PastEventPhoto {
+	src: string;
+	width: number;
+	height: number;
+	alt: string;
 }
 
-export const pastEvents: PastEvent[] = [
-	{
-		id: "calisthenics-collab",
-		title: "MMHC × UBC Calisthenics Club",
-		date: "2026-10-20",
-		category: "Sports & Fitness",
-		description:
-			"MMHC teamed up with the UBC Calisthenics Club for an afternoon of movement, fitness, and community. Members had the opportunity to try calisthenics activities, learn from one another, and meet new people.",
-		imageUrl: "/events/calisthenics-collab/IMG_3423.jpg",
-		instagramUrl: "https://www.instagram.com/p/Dfp5KXJBaF0/",
-		videos: [
-			"/events/calisthenics-collab/IMG_3424.MOV",
-			"/events/calisthenics-collab/IMG_3425.MOV",
-			"/events/calisthenics-collab/IMG_3427.MOV",
-			"/events/calisthenics-collab/IMG_3428.MOV",
-		],
-	},
+export interface PastEvent {
+	/** URL slug, used for /events/past/<id> */
+	id: string;
+	title: string;
+	/** YYYY-MM-DD in Vancouver time */
+	date: string;
+	/** For a series of sessions (a term of discussions, summer runs): the last date, YYYY-MM-DD. */
+	endDate?: string;
+	/**
+	 * "event": the date is the event date stated in the caption or club calendar.
+	 * "post": no event date was stated, so this is the date of the Instagram post.
+	 */
+	dateSource: "event" | "post";
+	category: EventCategory;
+	/** One to three sentences, written from the Instagram caption. */
+	description: string;
+	location?: string;
+	/** Clubs or organisations the event was run with. */
+	partners?: string[];
+	photos: PastEventPhoto[];
+	/** Instagram posts about this event, newest first. */
+	instagramUrls: string[];
+	/** Instagram reel to embed on the detail page (shortcode plus a local poster frame). */
+	reel?: { shortcode: string; poster?: string };
+	/** For recurring series (e.g. a term of weekly discussions): each session's date and topic. */
+	sessions?: { date: string; title: string; instagramUrl?: string }[];
+}
 
-	{
-		id: "pace-perspective",
-		title: "Pace & Perspective — 5KM Run",
-		date: "2026-11-14",
-		category: "Sports & Fitness",
-		description:
-			"MMHC partnered with Mindful Motion for Pace & Perspective, a 5KM community run focused on movement, connection, and mental well-being. The event brought participants together at Body Energy Club on the UBC campus, with support from Body Energy Club.",
-		imageUrl: "/events/group-events/pace-perspective.jpg",
-	},
-];
+function toDate(date: string): Date {
+	return new Date(`${date}T12:00:00`);
+}
+
+export function formatEventDate(date: string, month: "long" | "short" = "long"): string {
+	return toDate(date).toLocaleDateString("en-CA", {
+		month,
+		day: "numeric",
+		year: "numeric",
+		timeZone: "America/Vancouver",
+	});
+}
+
+/** "October 20, 2026" for a single event, "Sep 13 – Nov 29, 2023" for a series. */
+export function formatEventDates(event: Pick<PastEvent, "date" | "endDate">): string {
+	if (!event.endDate) return formatEventDate(event.date);
+	const sameYear = event.date.slice(0, 4) === event.endDate.slice(0, 4);
+	const start = toDate(event.date).toLocaleDateString("en-CA", {
+		month: "short",
+		day: "numeric",
+		...(sameYear ? {} : { year: "numeric" }),
+		timeZone: "America/Vancouver",
+	});
+	return `${start} – ${formatEventDate(event.endDate, "short")}`;
+}

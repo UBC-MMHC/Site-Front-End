@@ -1,229 +1,335 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { CalendarDays, Images, Instagram } from "lucide-react";
+import { CalendarDays, Images, MapPin, PlayCircle, Repeat } from "lucide-react";
 
-import { EVENT_CATEGORIES, pastEvents, type PastEvent } from "@/lib/pastEvents";
+import {
+	EVENT_CATEGORIES,
+	formatEventDates,
+	type EventCategory,
+	type PastEvent,
+} from "@/lib/pastEvents";
+import type { CalendarArchiveItem } from "@/lib/calendarArchive";
+import { dashedEmpty, surfaceCard, textHeading, textMuted, textSubtle } from "@/lib/theme";
 
-import type { CalendarEventView } from "@/lib/calendarEventView";
+const ALL_CATEGORIES = "All";
+const ALL_YEARS = "All years";
 
-import { categorizeCalendarEvent, cleanCalendarDescription } from "@/lib/calendarCategory";
+type CategoryFilter = EventCategory | typeof ALL_CATEGORIES;
 
-import { surfaceCard, surfaceCardHover, textHeading, textMuted, textSubtle } from "@/lib/theme";
+const focusRing =
+	"focus-visible:ring-theme-focus focus-visible:ring-offset-page focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none";
 
-type GalleryEvent = Omit<PastEvent, "category"> & {
-	category: PastEvent["category"] | "Calendar Events";
-	source: "manual" | "calendar";
-};
-
-function calendarDate(unix: number): string {
-	const parts = new Intl.DateTimeFormat("en-CA", {
-		timeZone: "America/Vancouver",
-		year: "numeric",
-		month: "2-digit",
-		day: "2-digit",
-	}).formatToParts(new Date(unix));
-
-	const get = (type: string) => parts.find((part) => part.type === type)?.value ?? "";
-
-	return `${get("year")}-${get("month")}-${get("day")}`;
+function yearOf(date: string): string {
+	return date.slice(0, 4);
 }
 
-function normalizeTitle(title: string): string {
-	return title.toLowerCase().replace(/[^a-z0-9]/g, "");
+function updateUrl(category: CategoryFilter, year: string) {
+	const params = new URLSearchParams();
+	if (category !== ALL_CATEGORIES) params.set("category", category);
+	if (year !== ALL_YEARS) params.set("year", year);
+	const query = params.toString();
+	window.history.replaceState(null, "", query ? `?${query}` : window.location.pathname);
 }
 
-function PastEventCard({ event }: { event: GalleryEvent }) {
-	const formattedDate = event.date
-		? new Date(`${event.date}T12:00:00`).toLocaleDateString("en-CA", {
-				month: "long",
-				day: "numeric",
-				year: "numeric",
-				timeZone: "America/Vancouver",
-			})
-		: "Date to be confirmed";
+function PastEventCard({ event, eager }: { event: PastEvent; eager: boolean }) {
+	const cover = event.photos[0];
+	const extraPhotos = event.photos.length - 1;
 
 	return (
-		<article className={`relative overflow-hidden ${surfaceCard} ${surfaceCardHover}`}>
+		<li className="list-none">
 			<Link
-				href={`/past/${encodeURIComponent(event.id)}`}
-				aria-label={`View details for ${event.title}`}
-				className="absolute inset-0 z-10"
+				href={`/events/past/${event.id}`}
+				className={`group block h-full overflow-hidden ${surfaceCard} hover:border-theme-accent-muted/50 transition-all hover:-translate-y-0.5 hover:shadow-md ${focusRing}`}
 			>
-				<span className="sr-only">View event details</span>
-			</Link>
-
-			<div className="bg-surface-elevated relative aspect-[4/3] w-full overflow-hidden">
-				{event.imageUrl ? (
-					<Image
-						src={event.imageUrl}
-						alt={`${event.title} event image`}
-						fill
-						sizes="(max-width: 768px) 100vw, 50vw"
-						className="object-contain"
-					/>
-				) : (
-					<div className="flex h-full items-center justify-center">
-						<Images className="text-theme-accent-muted h-12 w-12" aria-hidden="true" />
+				<div className="bg-surface-elevated relative aspect-square w-full overflow-hidden">
+					{cover ? (
+						<Image
+							src={cover.src}
+							alt={cover.alt}
+							fill
+							sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 400px"
+							className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+							loading={eager ? "eager" : "lazy"}
+						/>
+					) : (
+						<div className="flex h-full items-center justify-center">
+							<Images className="text-theme-accent-muted h-10 w-10" aria-hidden="true" />
+						</div>
+					)}
+					<div className="absolute right-3 bottom-3 flex gap-2">
+						{event.reel && (
+							<span className="inline-flex items-center gap-1 rounded-full bg-black/65 px-2.5 py-1 text-xs font-medium text-white backdrop-blur-sm">
+								<PlayCircle className="h-3.5 w-3.5" aria-hidden="true" />
+								Video
+							</span>
+						)}
+						{extraPhotos > 0 && (
+							<span className="inline-flex items-center gap-1 rounded-full bg-black/65 px-2.5 py-1 text-xs font-medium text-white backdrop-blur-sm">
+								<Images className="h-3.5 w-3.5" aria-hidden="true" />
+								{event.photos.length}
+								<span className="sr-only"> photos</span>
+							</span>
+						)}
 					</div>
-				)}
-			</div>
+				</div>
 
-			<div className="space-y-4 p-6">
-				<p className={`text-xs font-medium ${textSubtle}`}>{event.category}</p>
+				<div className="space-y-2 p-5">
+					<p className={`text-xs font-semibold tracking-wide uppercase ${textSubtle}`}>
+						{event.category}
+					</p>
+					<h3 className={`text-lg leading-snug font-semibold ${textHeading} group-hover:underline`}>
+						{event.title}
+					</h3>
+					<p className={`flex items-center gap-2 text-sm ${textMuted}`}>
+						<CalendarDays className="h-4 w-4 shrink-0" aria-hidden="true" />
+						<time dateTime={event.date}>{formatEventDates(event)}</time>
+					</p>
+					{event.sessions && event.sessions.length > 0 && (
+						<p className={`flex items-center gap-2 text-sm ${textMuted}`}>
+							<Repeat className="h-4 w-4 shrink-0" aria-hidden="true" />
+							{event.sessions.length} sessions
+						</p>
+					)}
+					{event.location && (
+						<p className={`flex items-start gap-2 text-sm ${textMuted}`}>
+							<MapPin className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
+							<span className="line-clamp-1">{event.location}</span>
+						</p>
+					)}
+					{event.partners && event.partners.length > 0 && (
+						<p className={`line-clamp-1 text-sm ${textSubtle}`}>With {event.partners.join(", ")}</p>
+					)}
+				</div>
+			</Link>
+		</li>
+	);
+}
 
-				<h2 className={`text-xl font-semibold ${textHeading}`}>{event.title}</h2>
+function CalendarArchiveList({ items }: { items: CalendarArchiveItem[] }) {
+	if (items.length === 0) return null;
 
-				<p className={`flex items-center gap-2 text-sm ${textMuted}`}>
-					<CalendarDays size={16} aria-hidden="true" />
-					{formattedDate}
-				</p>
-
-				<p className={`text-sm leading-relaxed ${textMuted}`}>{event.description}</p>
-
-				{event.instagramUrl && (
-					<a
-						href={event.instagramUrl}
-						target="_blank"
-						rel="noopener noreferrer"
-						className="text-theme-accent relative z-20 inline-flex items-center gap-2 text-sm font-medium hover:underline"
+	return (
+		<details className={`group ${surfaceCard} p-5 md:p-6`}>
+			<summary
+				className={`flex cursor-pointer list-none items-center justify-between gap-4 rounded-lg ${focusRing}`}
+			>
+				<span>
+					<span className={`block font-semibold ${textHeading}`}>
+						More from the club calendar ({items.length})
+					</span>
+					<span className={`mt-1 block text-sm ${textMuted}`}>
+						Past events from our Google Calendar that don&apos;t have photos here yet.
+					</span>
+				</span>
+				<span
+					aria-hidden="true"
+					className={`text-xl transition-transform group-open:rotate-45 ${textMuted}`}
+				>
+					+
+				</span>
+			</summary>
+			<ul className="divide-border mt-5 divide-y">
+				{items.map((item) => (
+					<li
+						key={item.id}
+						className="flex flex-col gap-1 py-3 sm:flex-row sm:items-baseline sm:gap-4"
 					>
-						<Instagram size={16} aria-hidden="true" />
-						View Instagram Post
-					</a>
-				)}
-			</div>
-		</article>
+						<span className={`w-40 shrink-0 text-sm ${textSubtle}`}>{item.dateLabel}</span>
+						<span className="min-w-0">
+							<span className={`font-medium ${textHeading}`}>{item.title}</span>
+							{item.sessions > 1 && (
+								<span className={`ml-2 inline-flex items-center gap-1 text-xs ${textSubtle}`}>
+									<Repeat className="h-3 w-3" aria-hidden="true" />
+									{item.sessions} sessions
+								</span>
+							)}
+							{item.location && (
+								<span className={`block text-sm ${textMuted}`}>{item.location}</span>
+							)}
+						</span>
+					</li>
+				))}
+			</ul>
+		</details>
 	);
 }
 
 export default function PastEventsGallery({
-	calendarEvents = [],
+	events,
+	calendarItems = [],
+	initialCategory,
+	initialYear,
 }: {
-	calendarEvents?: CalendarEventView[];
+	events: PastEvent[];
+	calendarItems?: CalendarArchiveItem[];
+	initialCategory?: string;
+	initialYear?: string;
 }) {
-	const [category, setCategory] = useState("All Events");
-	const [year, setYear] = useState("All Years");
-
-	const allEvents = useMemo(() => {
-		const manualEvents: GalleryEvent[] = pastEvents.map((event) => ({
-			...event,
-			source: "manual" as const,
-		}));
-
-		const importedEvents: GalleryEvent[] = calendarEvents
-			.filter((event) => event.endUnix < Date.now())
-			.filter((event) => !["test", "testing"].includes(event.title.trim().toLowerCase()))
-			.map((event) => ({
-				id: `calendar-${event.id}`,
-				title: event.title,
-				date: calendarDate(event.startUnix),
-				category: categorizeCalendarEvent(event.title, event.description),
-				description: cleanCalendarDescription(event.description),
-				imageUrl: event.imageUrl,
-				source: "calendar" as const,
-			}));
-
-		const uniqueImported = importedEvents.filter((event) => {
-			return !manualEvents.some((manual) => {
-				const manualTitle = normalizeTitle(manual.title);
-
-				const calendarTitle = normalizeTitle(event.title);
-
-				const sameTitle =
-					manualTitle === calendarTitle ||
-					(manualTitle.length >= 8 &&
-						calendarTitle.length >= 8 &&
-						(manualTitle.includes(calendarTitle) || calendarTitle.includes(manualTitle)));
-
-				const sameDate = !manual.date || manual.date === event.date;
-
-				return sameTitle && sameDate;
-			});
-		});
-
-		return [...manualEvents, ...uniqueImported].sort((a, b) =>
-			(b.date ?? "").localeCompare(a.date ?? "")
-		);
-	}, [calendarEvents]);
-
 	const years = useMemo(
 		() =>
-			[
-				...new Set(allEvents.filter((event) => event.date).map((event) => event.date!.slice(0, 4))),
-			].sort((a, b) => b.localeCompare(a)),
-		[allEvents]
+			[...new Set(events.map((event) => yearOf(event.date)))].sort((a, b) => b.localeCompare(a)),
+		[events]
 	);
 
-	const categories = ["All Events", ...EVENT_CATEGORIES, "Calendar Events"];
+	const [category, setCategory] = useState<CategoryFilter>(
+		EVENT_CATEGORIES.find((item) => item === initialCategory) ?? ALL_CATEGORIES
+	);
+	const [year, setYear] = useState<string>(
+		initialYear && years.includes(initialYear) ? initialYear : ALL_YEARS
+	);
 
-	const filteredEvents = useMemo(
+	const categories = useMemo(
+		() => EVENT_CATEGORIES.filter((item) => events.some((event) => event.category === item)),
+		[events]
+	);
+
+	// On phones the chips scroll sideways: bring a category picked from the URL into view.
+	const chipsRef = useRef<HTMLDivElement>(null);
+	useEffect(() => {
+		const group = chipsRef.current;
+		const active = group?.querySelector<HTMLElement>('[aria-pressed="true"]');
+		if (group && active && group.scrollWidth > group.clientWidth) {
+			group.scrollLeft = active.offsetLeft - group.offsetLeft - 24;
+		}
+	}, []);
+
+	const filtered = useMemo(
 		() =>
-			allEvents.filter(
+			events.filter(
 				(event) =>
-					(category === "All Events" || event.category === category) &&
-					(year === "All Years" || event.date?.startsWith(year))
+					(category === ALL_CATEGORIES || event.category === category) &&
+					(year === ALL_YEARS || yearOf(event.date) === year)
 			),
-		[allEvents, category, year]
+		[events, category, year]
 	);
+
+	const filteredCalendar = useMemo(
+		() =>
+			calendarItems.filter(
+				(item) =>
+					(category === ALL_CATEGORIES || item.category === category) &&
+					(year === ALL_YEARS || item.years.includes(year))
+			),
+		[calendarItems, category, year]
+	);
+
+	const groups = useMemo(() => {
+		const byYear = new Map<string, PastEvent[]>();
+		for (const event of filtered) {
+			const key = yearOf(event.date);
+			byYear.set(key, [...(byYear.get(key) ?? []), event]);
+		}
+		return [...byYear.entries()];
+	}, [filtered]);
+
+	function selectCategory(next: CategoryFilter) {
+		setCategory(next);
+		updateUrl(next, year);
+	}
+
+	function selectYear(next: string) {
+		setYear(next);
+		updateUrl(category, next);
+	}
+
+	const chip = (active: boolean) =>
+		`shrink-0 rounded-full px-4 py-2 text-sm font-medium whitespace-nowrap transition-colors ${focusRing} ${
+			active
+				? "bg-pill text-pill-fg"
+				: "border-border text-page-fg hover:bg-surface-elevated border"
+		}`;
 
 	return (
-		<div className="space-y-8">
-			<div className="flex flex-wrap gap-3">
-				{categories.map((item) => (
-					<button
-						key={item}
-						type="button"
-						onClick={() => setCategory(item)}
-						aria-pressed={category === item}
-						className={`rounded-full px-4 py-2 text-sm font-medium transition-colors ${
-							category === item
-								? "bg-pill text-pill-fg"
-								: "border-border text-page-fg hover:bg-surface-elevated border"
-						}`}
-					>
-						{item}
-					</button>
-				))}
-			</div>
-
-			<div className="flex flex-wrap items-center justify-between gap-4">
-				<p className={`text-sm ${textMuted}`}>
-					{filteredEvents.length} event
-					{filteredEvents.length === 1 ? "" : "s"}
-				</p>
-
-				<select
-					value={year}
-					onChange={(event) => setYear(event.target.value)}
-					aria-label="Filter events by year"
-					className="border-border bg-surface text-page-fg rounded-lg border px-4 py-2 text-sm"
+		<div className="space-y-10">
+			<div className="space-y-4">
+				<div
+					ref={chipsRef}
+					role="group"
+					aria-label="Filter by category"
+					className="-mx-6 flex gap-2 overflow-x-auto px-6 py-1 [scrollbar-width:none] sm:mx-0 sm:flex-wrap sm:px-0 [&::-webkit-scrollbar]:hidden"
 				>
-					<option value="All Years">All Years</option>
-
-					{years.map((item) => (
-						<option key={item} value={item}>
+					{[ALL_CATEGORIES, ...categories].map((item) => (
+						<button
+							key={item}
+							type="button"
+							onClick={() => selectCategory(item as CategoryFilter)}
+							aria-pressed={category === item}
+							className={chip(category === item)}
+						>
 							{item}
-						</option>
-					))}
-				</select>
-			</div>
-
-			{filteredEvents.length > 0 ? (
-				<div className="grid grid-cols-1 gap-6 md:grid-cols-2">
-					{filteredEvents.map((event) => (
-						<PastEventCard key={event.id} event={event} />
+						</button>
 					))}
 				</div>
-			) : (
-				<div className="border-border rounded-2xl border border-dashed px-8 py-16 text-center">
-					<p className={`font-medium ${textHeading}`}>No events found.</p>
 
-					<p className={`mt-2 text-sm ${textSubtle}`}>Try another category or year.</p>
+				<div className="flex flex-wrap items-center justify-between gap-4">
+					<p className={`text-sm ${textMuted}`} aria-live="polite">
+						Showing {filtered.length} event{filtered.length === 1 ? "" : "s"}
+						{category !== ALL_CATEGORIES ? ` in ${category}` : ""}
+						{year !== ALL_YEARS ? ` from ${year}` : ""}
+					</p>
+
+					<label className={`flex items-center gap-3 text-sm ${textMuted}`}>
+						Year
+						<select
+							value={year}
+							onChange={(event) => selectYear(event.target.value)}
+							className={`border-border bg-surface text-page-fg rounded-lg border px-3 py-2 text-sm ${focusRing}`}
+						>
+							<option value={ALL_YEARS}>{ALL_YEARS}</option>
+							{years.map((item) => (
+								<option key={item} value={item}>
+									{item}
+								</option>
+							))}
+						</select>
+					</label>
+				</div>
+			</div>
+
+			{groups.length > 0 ? (
+				groups.map(([groupYear, groupEvents], groupIndex) => (
+					<section
+						key={groupYear}
+						aria-labelledby={`past-events-${groupYear}`}
+						className="space-y-5"
+					>
+						<h2
+							id={`past-events-${groupYear}`}
+							className={`flex items-baseline gap-3 text-2xl font-semibold md:text-3xl ${textHeading}`}
+						>
+							{groupYear}
+							<span className={`text-sm font-normal ${textSubtle}`}>
+								{groupEvents.length} event{groupEvents.length === 1 ? "" : "s"}
+							</span>
+						</h2>
+						<ul className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+							{groupEvents.map((event, index) => (
+								<PastEventCard key={event.id} event={event} eager={groupIndex === 0 && index < 3} />
+							))}
+						</ul>
+					</section>
+				))
+			) : (
+				<div className={dashedEmpty}>
+					<p className={`font-medium ${textHeading}`}>No events match those filters.</p>
+					<button
+						type="button"
+						onClick={() => {
+							setCategory(ALL_CATEGORIES);
+							setYear(ALL_YEARS);
+							updateUrl(ALL_CATEGORIES, ALL_YEARS);
+						}}
+						className={`text-theme-accent mt-3 text-sm font-medium underline-offset-4 hover:underline ${focusRing}`}
+					>
+						Show all events
+					</button>
 				</div>
 			)}
+
+			<CalendarArchiveList items={filteredCalendar} />
 		</div>
 	);
 }
