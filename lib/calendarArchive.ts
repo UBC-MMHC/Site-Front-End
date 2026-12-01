@@ -23,30 +23,39 @@ const INTERNAL_TITLE = /\b(exec|executive|meeting|interview|busy|test|mhr)\b/i;
 
 const TIME_ZONE = "America/Vancouver";
 
-function vancouverDay(date: Date): string {
+const DAY_MS = 24 * 60 * 60 * 1000;
+
+/**
+ * The event's day (YYYY-MM-DD) in Vancouver. All-day entries come out of ical.js as midnight in
+ * the server's time zone, so read those from the server's local date instead.
+ */
+function eventDay(event: CalendarEvent): string {
+	const start = event.startDate;
+	const duration = event.endDate.getTime() - start.getTime();
+	const isAllDay =
+		start.getHours() === 0 &&
+		start.getMinutes() === 0 &&
+		start.getSeconds() === 0 &&
+		duration > 0 &&
+		duration % DAY_MS === 0;
+
+	if (isAllDay) {
+		const month = String(start.getMonth() + 1).padStart(2, "0");
+		const day = String(start.getDate()).padStart(2, "0");
+		return `${start.getFullYear()}-${month}-${day}`;
+	}
+
 	return new Intl.DateTimeFormat("en-CA", {
 		timeZone: TIME_ZONE,
 		year: "numeric",
 		month: "2-digit",
 		day: "2-digit",
-	}).format(date);
+	}).format(start);
 }
 
-function formatDay(date: Date): string {
-	return date.toLocaleDateString("en-CA", {
-		month: "short",
-		day: "numeric",
-		year: "numeric",
-		timeZone: TIME_ZONE,
-	});
-}
-
-function formatMonth(date: Date, withYear: boolean): string {
-	return date.toLocaleDateString("en-CA", {
-		month: "short",
-		...(withYear ? { year: "numeric" } : {}),
-		timeZone: TIME_ZONE,
-	});
+/** Formats a YYYY-MM-DD day without shifting it through a time zone. */
+function formatDay(day: string, options: Intl.DateTimeFormatOptions): string {
+	return new Date(`${day}T12:00:00Z`).toLocaleDateString("en-CA", { ...options, timeZone: "UTC" });
 }
 
 function shortLocation(location: string): string | undefined {
@@ -72,7 +81,7 @@ export function buildCalendarArchive(
 	for (const event of events) {
 		const title = event.title.trim();
 		if (!title || INTERNAL_TITLE.test(title)) continue;
-		if (coveredDays.has(vancouverDay(event.startDate))) continue;
+		if (coveredDays.has(eventDay(event))) continue;
 
 		const key = title.toLowerCase();
 		groups.set(key, [...(groups.get(key) ?? []), event]);
@@ -84,15 +93,19 @@ export function buildCalendarArchive(
 		sessions.sort((a, b) => a.startDate.getTime() - b.startDate.getTime());
 		const first = sessions[0];
 		const last = sessions[sessions.length - 1];
-		const firstYear = vancouverDay(first.startDate).slice(0, 4);
-		const lastYear = vancouverDay(last.startDate).slice(0, 4);
+		const firstDay = eventDay(first);
+		const lastDay = eventDay(last);
 
-		let dateLabel = formatDay(first.startDate);
-		if (sessions.length > 1) {
-			dateLabel =
-				firstYear === lastYear
-					? `${formatMonth(first.startDate, false)} – ${formatMonth(last.startDate, true)}`
-					: `${formatMonth(first.startDate, true)} – ${formatMonth(last.startDate, true)}`;
+		let dateLabel = formatDay(firstDay, { month: "short", day: "numeric", year: "numeric" });
+		if (sessions.length > 1 && firstDay.slice(0, 7) === lastDay.slice(0, 7)) {
+			dateLabel = formatDay(firstDay, { month: "short", year: "numeric" });
+		} else if (sessions.length > 1) {
+			const sameYear = firstDay.slice(0, 4) === lastDay.slice(0, 4);
+			const start = formatDay(firstDay, {
+				month: "short",
+				...(sameYear ? {} : { year: "numeric" }),
+			});
+			dateLabel = `${start} – ${formatDay(lastDay, { month: "short", year: "numeric" })}`;
 		}
 
 		items.push({
@@ -100,7 +113,7 @@ export function buildCalendarArchive(
 			title: first.title.trim(),
 			category: categorizeCalendarEvent(first.title, first.description),
 			dateLabel,
-			years: [...new Set(sessions.map((s) => vancouverDay(s.startDate).slice(0, 4)))],
+			years: [...new Set(sessions.map((s) => eventDay(s).slice(0, 4)))],
 			sessions: sessions.length,
 			location: shortLocation(first.location),
 			lastStart: last.startDate.getTime(),
