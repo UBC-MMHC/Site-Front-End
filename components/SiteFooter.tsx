@@ -3,7 +3,6 @@ import Link from "next/link";
 import {
 	DISCORD_URL,
 	EMAIL,
-	EXEC_SIGNUP_URL,
 	GOOGLE_CALENDAR_URL,
 	INSTAGRAM_URL,
 	LINKEDIN_URL,
@@ -136,16 +135,6 @@ export default function SiteFooter() {
 									className={linkClass}
 								>
 									Add to Google Calendar
-								</a>
-							</li>
-							<li>
-								<a
-									href={EXEC_SIGNUP_URL}
-									target="_blank"
-									rel="noopener noreferrer"
-									className={linkClass}
-								>
-									Join Executive Team
 								</a>
 							</li>
 						</ul>
