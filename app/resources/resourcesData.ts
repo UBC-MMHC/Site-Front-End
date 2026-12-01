@@ -583,3 +583,256 @@ export function resourcesIn(category: ResourceCategory): Resource[] {
 	const list = RESOURCES.filter((r) => r.category === category);
 	return category === "reading" ? [...BLOG_RESOURCES, ...list] : list;
 }
+
+/* ── Resource Finder metadata ───────────────────────────────────────── */
+
+/**
+ * Finder-facing groupings, separate from the older page-section `category`.
+ * A resource can belong to more than one group (e.g. a free online counselling
+ * service is both "Counselling" and "Online Resources").
+ */
+export type FinderCategory =
+	| "counselling"
+	| "peer-support"
+	| "crisis"
+	| "wellness"
+	| "academic"
+	| "online";
+
+export type ResourceFormat = "in-person" | "online";
+
+export interface FinderMeta {
+	categories: FinderCategory[];
+	/** Who runs the service. Only filled where the official source names it. */
+	organization?: string;
+	/** True only when the source says the service is free. */
+	free?: boolean;
+	/** How you can reach the service. "online" includes phone, text and web. */
+	formats: ResourceFormat[];
+	/** True for services limited to the UBC community. */
+	ubcSpecific?: boolean;
+}
+
+export type FinderResource = Resource & { finder: FinderMeta };
+
+const FINDER_META: Record<string, FinderMeta> = {
+	/* Crisis and 24/7 lines */
+	"988-helpline": {
+		categories: ["crisis", "online"],
+		organization: "9-8-8 Suicide Crisis Helpline",
+		free: true,
+		formats: ["online"],
+	},
+	"crisis-centre-bc": {
+		categories: ["crisis", "online"],
+		organization: "Crisis Centre BC",
+		free: true,
+		formats: ["online"],
+	},
+	"kuu-us": {
+		categories: ["crisis", "online"],
+		organization: "KUU-US Crisis Line Society",
+		free: true,
+		formats: ["online"],
+	},
+	"hope-for-wellness": {
+		categories: ["crisis", "online"],
+		organization: "Government of Canada",
+		free: true,
+		formats: ["online"],
+	},
+	"irs-crisis-line": {
+		categories: ["crisis", "online"],
+		organization: "Government of Canada",
+		free: true,
+		formats: ["online"],
+	},
+	victimlinkbc: {
+		categories: ["crisis", "online"],
+		organization: "Government of BC",
+		free: true,
+		formats: ["online"],
+	},
+	"ubc-community-safety": {
+		categories: ["crisis"],
+		organization: "UBC",
+		formats: ["in-person", "online"],
+		ubcSpecific: true,
+	},
+
+	/* Urgent and emergency care near UBC */
+	"ubc-upcc": {
+		categories: ["crisis"],
+		organization: "Vancouver Coastal Health",
+		formats: ["in-person"],
+		ubcSpecific: true,
+	},
+	"ubc-hospital-ed": {
+		categories: ["crisis"],
+		organization: "Vancouver Coastal Health",
+		formats: ["in-person"],
+		ubcSpecific: true,
+	},
+	"vgh-ed": {
+		categories: ["crisis"],
+		organization: "Vancouver Coastal Health",
+		formats: ["in-person"],
+	},
+	"vch-aac": {
+		categories: ["crisis"],
+		organization: "Vancouver Coastal Health",
+		formats: ["in-person", "online"],
+	},
+
+	/* UBC services */
+	"ubc-shw": {
+		categories: ["counselling"],
+		organization: "UBC",
+		formats: ["in-person", "online"],
+		ubcSpecific: true,
+	},
+	"ubc-group-counselling": {
+		categories: ["counselling"],
+		organization: "UBC",
+		formats: ["in-person"],
+		ubcSpecific: true,
+	},
+	"ubc-imhw": {
+		categories: ["counselling"],
+		organization: "UBC",
+		free: true,
+		formats: ["in-person"],
+		ubcSpecific: true,
+	},
+	"ubc-wellness-centre": {
+		categories: ["peer-support", "wellness"],
+		organization: "UBC",
+		formats: ["in-person"],
+		ubcSpecific: true,
+	},
+	"ubc-centre-for-accessibility": {
+		categories: ["academic"],
+		organization: "UBC",
+		formats: ["in-person"],
+		ubcSpecific: true,
+	},
+	"ubc-svpro": {
+		categories: ["wellness"],
+		organization: "UBC",
+		formats: ["in-person", "online"],
+		ubcSpecific: true,
+	},
+	"ams-sasc": {
+		categories: ["wellness"],
+		organization: "AMS",
+		free: true,
+		formats: ["in-person", "online"],
+		ubcSpecific: true,
+	},
+	"ams-gss-health-plan": {
+		categories: ["wellness"],
+		organization: "AMS",
+		formats: ["online"],
+		ubcSpecific: true,
+	},
+
+	/* BC and Canada (off-campus) */
+	here2talk: {
+		categories: ["counselling", "online"],
+		organization: "Government of BC",
+		free: true,
+		formats: ["online"],
+	},
+	"healthlink-bc": {
+		categories: ["wellness", "online"],
+		organization: "Government of BC",
+		free: true,
+		formats: ["online"],
+	},
+	"foundry-bc": {
+		categories: ["counselling", "wellness"],
+		organization: "Foundry BC",
+		free: true,
+		formats: ["in-person", "online"],
+	},
+	bounceback: {
+		categories: ["wellness", "online"],
+		organization: "CMHA BC",
+		free: true,
+		formats: ["online"],
+	},
+
+	/* Men's mental health */
+	headsupguys: {
+		categories: ["wellness", "online"],
+		organization: "HeadsUpGuys",
+		free: true,
+		formats: ["online"],
+	},
+	"headsupguys-check": {
+		categories: ["wellness", "online"],
+		organization: "HeadsUpGuys",
+		free: true,
+		formats: ["online"],
+	},
+	movember: {
+		categories: ["wellness", "online"],
+		organization: "Movember",
+		free: true,
+		formats: ["online"],
+	},
+
+	/* Peer support */
+	"ams-peer-support": {
+		categories: ["peer-support"],
+		organization: "AMS",
+		free: true,
+		formats: ["in-person"],
+		ubcSpecific: true,
+	},
+	kaleidoscope: {
+		categories: ["peer-support", "online"],
+		organization: "The Kaleidoscope",
+		free: true,
+		formats: ["online"],
+	},
+	"mmhc-events": {
+		categories: ["peer-support"],
+		organization: "UBC MMHC",
+		formats: ["in-person"],
+		ubcSpecific: true,
+	},
+
+	/* Reading and self-help */
+	"ubc-wellbeing-courses": {
+		categories: ["wellness", "online"],
+		organization: "UBC",
+		formats: ["online"],
+		ubcSpecific: true,
+	},
+	"heretohelp-self-tests": {
+		categories: ["wellness", "online"],
+		organization: "BC Partners for Mental Health and Substance Use Information",
+		free: true,
+		formats: ["online"],
+	},
+};
+
+const BLOG_FINDER_META: FinderMeta = {
+	categories: ["wellness", "online"],
+	organization: "UBC MMHC",
+	free: true,
+	formats: ["online"],
+};
+
+/** Every card on /resources, paired with its finder metadata. */
+export const FINDER_RESOURCES: FinderResource[] = [...RESOURCES, ...BLOG_RESOURCES].map(
+	(resource) => ({
+		...resource,
+		finder: FINDER_META[resource.id] ??
+			(resource.id.startsWith("blog-") ? BLOG_FINDER_META : undefined) ?? {
+				categories: [],
+				formats: [],
+			},
+	})
+);

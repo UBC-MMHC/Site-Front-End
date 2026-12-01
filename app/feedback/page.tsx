@@ -6,7 +6,7 @@ import PageHeader from "@/components/layout/PageHeader";
 import { getRecentEventOptions } from "@/lib/feedbackEvents";
 
 export const metadata: Metadata = {
-	title: "Anonymous Feedback | UBC Men's Mental Health Club",
+	title: "Anonymous Feedback",
 	description:
 		"Share anonymous feedback about a UBC MMHC event or the club. No sign-in, and we don't store your name, email or IP address.",
 };

@@ -11,7 +11,7 @@ import { pastEvents } from "@/lib/pastEventsData";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-	title: "Past Events | UBC Men's Mental Health Club",
+	title: "Past Events",
 	description:
 		"Photos and recaps from UBC Men's Mental Health Club discussions, runs, hikes, collabs and socials.",
 	alternates: { canonical: "/events/past" },

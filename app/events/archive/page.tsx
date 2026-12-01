@@ -12,7 +12,7 @@ import { pillOutline, surfaceCard, textHeading, textMuted } from "@/lib/theme";
 import { ARCHIVE_ENTRIES } from "./archiveData";
 
 export const metadata: Metadata = {
-	title: "Discussions & Journaling Archive | UBC Men's Mental Health Club",
+	title: "Discussions & Journaling Archive",
 	description:
 		"Every topic and prompt from UBC MMHC's weekly discussions, journaling workshops and book talks, searchable and filterable by theme and year.",
 };
