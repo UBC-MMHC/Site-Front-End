@@ -70,6 +70,11 @@ export default function SiteFooter() {
 									About Us
 								</Link>
 							</li>
+							<li>
+								<Link href="/resources" className={linkClass}>
+									Resources
+								</Link>
+							</li>
 						</ul>
 					</div>
 
