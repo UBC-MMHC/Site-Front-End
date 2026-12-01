@@ -3,8 +3,16 @@
 import * as React from "react";
 import Image from "next/image";
 import type { CalendarEventView } from "@/lib/calendarEventView";
-import { Repeat, Star } from "lucide-react";
-import { surfaceCard, surfaceCardHover, textHeading, textMuted, textSubtle } from "@/lib/theme";
+import { getEventDescriptionParts } from "@/lib/eventDescription";
+import { Instagram, Repeat, Star } from "lucide-react";
+import {
+	pillOutline,
+	surfaceCard,
+	surfaceCardHover,
+	textHeading,
+	textMuted,
+	textSubtle,
+} from "@/lib/theme";
 
 const MONTH_NAMES = [
 	"Jan",
@@ -52,6 +60,7 @@ export default function HomeEventCard({ ev, thumbnail }: HomeEventCardProps) {
 
 	const mediaUrl = thumbnail ?? "/events/building_dither.svg";
 	const hasLocation = Boolean(ev.location?.trim());
+	const { text: description, instagramUrl } = getEventDescriptionParts(ev.description ?? "");
 
 	return (
 		<article className={`overflow-hidden ${surfaceCard} ${surfaceCardHover}`}>
@@ -89,10 +98,25 @@ export default function HomeEventCard({ ev, thumbnail }: HomeEventCardProps) {
 
 				{hasLocation && <p className={`mt-3 text-sm ${textSubtle}`}>{ev.location}</p>}
 
-				{ev.description && (
-					<p className={`mt-4 line-clamp-3 text-sm leading-relaxed ${textMuted}`}>
-						{ev.description}
+				{description && (
+					<p
+						className={`mt-4 line-clamp-3 text-sm leading-relaxed whitespace-pre-line ${textMuted}`}
+					>
+						{description}
 					</p>
+				)}
+
+				{instagramUrl && (
+					<a
+						href={instagramUrl}
+						target="_blank"
+						rel="noopener noreferrer"
+						className={`mt-5 inline-flex items-center gap-2 ${pillOutline}`}
+					>
+						<Instagram className="h-4 w-4" aria-hidden />
+						View on Instagram
+						<span className="sr-only"> (opens in a new tab)</span>
+					</a>
 				)}
 			</div>
 		</article>

@@ -9,13 +9,13 @@ import { pageShell } from "@/lib/theme";
 const HomePage = () => {
 	return (
 		<AuthRedirect>
-			<div className={`scroll-smooth ${pageShell}`}>
+			<main className={`scroll-smooth ${pageShell}`}>
 				<HomeHero />
 				<VisionSection />
 				<PillarsSection />
 				<HomeEventsSection limit={4} />
 				<MembershipCta />
-			</div>
+			</main>
 		</AuthRedirect>
 	);
 };
