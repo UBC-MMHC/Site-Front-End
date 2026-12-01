@@ -1,5 +1,6 @@
 // Past events curated from the club's Instagram (@ubcmmhc), with dates checked against the
-// club's Google Calendar. Photos live in public/events/past/<id>/.
+// club's Google Calendar. Only events with real photos taken at the event are listed (no
+// posters or announcement graphics). Photos live in public/events/past/<id>/.
 import type { PastEvent } from "./pastEvents";
 
 const events: PastEvent[] = [
@@ -15,21 +16,27 @@ const events: PastEvent[] = [
 		photos: [
 			{
 				src: "/events/past/dip-for-mens-mental-health-2022/01.jpg",
-				width: 1000,
-				height: 753,
-				alt: "Members gathered around a snack table on Wreck Beach",
+				width: 960,
+				height: 723,
+				alt: "A group of members posing on the beach after their dip",
 			},
 			{
 				src: "/events/past/dip-for-mens-mental-health-2022/02.jpg",
-				width: 1000,
-				height: 752,
-				alt: "People wading into the ocean at Wreck Beach under a cloudy sky",
+				width: 960,
+				height: 723,
+				alt: "Members gathered around a snack table on Wreck Beach",
 			},
 			{
 				src: "/events/past/dip-for-mens-mental-health-2022/03.jpg",
-				width: 1000,
-				height: 753,
-				alt: "A group of members posing on the beach after their dip",
+				width: 960,
+				height: 722,
+				alt: "People wading into the ocean at Wreck Beach under a cloudy sky",
+			},
+			{
+				src: "/events/past/dip-for-mens-mental-health-2022/04.jpg",
+				width: 960,
+				height: 723,
+				alt: "Members playing a game on the sand at Wreck Beach",
 			},
 		],
 		instagramUrls: [
@@ -50,15 +57,21 @@ const events: PastEvent[] = [
 		photos: [
 			{
 				src: "/events/past/mental-awareness-event-presentation-2022/01.jpg",
-				width: 1000,
-				height: 1000,
-				alt: "Three MMHC members standing together on a patio",
+				width: 960,
+				height: 960,
+				alt: "Four MMHC members standing together inside the brewery",
 			},
 			{
 				src: "/events/past/mental-awareness-event-presentation-2022/02.jpg",
-				width: 1000,
-				height: 1000,
+				width: 960,
+				height: 960,
 				alt: "Two MMHC members presenting at a podium inside a brewery",
+			},
+			{
+				src: "/events/past/mental-awareness-event-presentation-2022/03.jpg",
+				width: 960,
+				height: 960,
+				alt: "Three MMHC members standing together on a patio",
 			},
 		],
 		instagramUrls: ["https://www.instagram.com/p/Cfe01DPvh0t/"],
@@ -75,15 +88,21 @@ const events: PastEvent[] = [
 		photos: [
 			{
 				src: "/events/past/imagine-day-2022/01.jpg",
-				width: 1000,
-				height: 1000,
+				width: 960,
+				height: 960,
 				alt: "MMHC execs behind their booth table with the club banner",
 			},
 			{
 				src: "/events/past/imagine-day-2022/02.jpg",
-				width: 1000,
-				height: 1000,
+				width: 960,
+				height: 960,
 				alt: "Students chatting with execs at the MMHC booth",
+			},
+			{
+				src: "/events/past/imagine-day-2022/03.jpg",
+				width: 960,
+				height: 960,
+				alt: "Students gathered around a whiteboard at the booth",
 			},
 		],
 		instagramUrls: ["https://www.instagram.com/p/CiWMJIBpc3y/"],
@@ -101,15 +120,21 @@ const events: PastEvent[] = [
 		photos: [
 			{
 				src: "/events/past/outdoor-yoga-2022/01.jpg",
-				width: 800,
-				height: 1000,
+				width: 768,
+				height: 960,
 				alt: "Group photo of yoga participants on the grass next to the MMHC banner",
 			},
 			{
 				src: "/events/past/outdoor-yoga-2022/02.jpg",
-				width: 800,
-				height: 1000,
+				width: 768,
+				height: 960,
 				alt: "Participants holding a yoga pose on mats outdoors",
+			},
+			{
+				src: "/events/past/outdoor-yoga-2022/03.jpg",
+				width: 768,
+				height: 960,
+				alt: "Participants resting on their mats on the grass",
 			},
 		],
 		instagramUrls: [
@@ -128,15 +153,21 @@ const events: PastEvent[] = [
 		photos: [
 			{
 				src: "/events/past/amazing-race-2022/01.jpg",
-				width: 1000,
-				height: 1000,
+				width: 960,
+				height: 960,
 				alt: "Amazing Race participants and organizers posing together in a classroom",
 			},
 			{
 				src: "/events/past/amazing-race-2022/02.jpg",
-				width: 1000,
-				height: 1000,
+				width: 960,
+				height: 960,
 				alt: "Two participants balancing in a yoga pose at the MMHC checkpoint",
+			},
+			{
+				src: "/events/past/amazing-race-2022/03.jpg",
+				width: 958,
+				height: 960,
+				alt: "Two participants holding a balance pose on yoga mats",
 			},
 		],
 		instagramUrls: [
@@ -157,14 +188,14 @@ const events: PastEvent[] = [
 		photos: [
 			{
 				src: "/events/past/strike-out-for-mens-health-2022/01.jpg",
-				width: 1000,
-				height: 750,
+				width: 960,
+				height: 720,
 				alt: "MMHC and UBC Baseball members posing under a tent on the turf field",
 			},
 			{
 				src: "/events/past/strike-out-for-mens-health-2022/02.jpg",
-				width: 1000,
-				height: 753,
+				width: 960,
+				height: 723,
 				alt: "A participant pitching a baseball on the turf field",
 			},
 		],
@@ -185,15 +216,21 @@ const events: PastEvent[] = [
 		photos: [
 			{
 				src: "/events/past/movember-hot-cocoa-sale-2022/01.jpg",
-				width: 1000,
-				height: 1000,
+				width: 960,
+				height: 960,
 				alt: "Execs smiling behind the hot cocoa table",
 			},
 			{
 				src: "/events/past/movember-hot-cocoa-sale-2022/02.jpg",
-				width: 1000,
-				height: 1000,
+				width: 960,
+				height: 960,
 				alt: "The hot cocoa stand with the MMHC banner",
+			},
+			{
+				src: "/events/past/movember-hot-cocoa-sale-2022/03.jpg",
+				width: 960,
+				height: 960,
+				alt: "Two students smiling with cups of hot cocoa",
 			},
 		],
 		instagramUrls: ["https://www.instagram.com/p/ClheqAJP3lt/"],
@@ -211,15 +248,9 @@ const events: PastEvent[] = [
 		photos: [
 			{
 				src: "/events/past/open-up-discussions-winter-2023/01.jpg",
-				width: 1000,
-				height: 1000,
+				width: 960,
+				height: 960,
 				alt: "Members posing beside the MMHC banner after the first Open Up event",
-			},
-			{
-				src: "/events/past/open-up-discussions-winter-2023/02.jpg",
-				width: 1000,
-				height: 1000,
-				alt: "Slide with an Open Up prompt: What's holding you back from becoming the ideal version of yourself?",
 			},
 		],
 		instagramUrls: [
@@ -227,28 +258,6 @@ const events: PastEvent[] = [
 			"https://www.instagram.com/p/CnxjiSoy_7q/",
 			"https://www.instagram.com/p/CpLrH2Yyol6/",
 			"https://www.instagram.com/p/Cqbh04zvi12/",
-		],
-	},
-	{
-		id: "counselling-information-webinar-2023",
-		title: "Counselling Information Webinar",
-		date: "2023-02-06",
-		dateSource: "event",
-		category: "Discussions & Wellness",
-		description:
-			"Ahead of midterms, MMHC hosted a Zoom webinar with psychiatrist Dr. Daniel Vigo on how students can access counselling. The club shared that UBC's student health plan covered $1,250 a year for therapy at the time, plus slides on starting counselling and getting reimbursed.",
-		location: "Zoom",
-		photos: [
-			{
-				src: "/events/past/counselling-information-webinar-2023/01.jpg",
-				width: 1000,
-				height: 1000,
-				alt: "Poster for the Counselling Information Webinar with guest speaker Dr. Daniel Vigo",
-			},
-		],
-		instagramUrls: [
-			"https://www.instagram.com/p/CogWkWCL4-G/",
-			"https://www.instagram.com/p/CoGi0XRrO0-/",
 		],
 	},
 	{
@@ -263,15 +272,15 @@ const events: PastEvent[] = [
 		photos: [
 			{
 				src: "/events/past/meditation-session-2023/01.jpg",
-				width: 1000,
-				height: 750,
-				alt: "Participants seated on yoga mats in a studio during the meditation",
+				width: 960,
+				height: 720,
+				alt: "A circle of participants meditating on mats",
 			},
 			{
 				src: "/events/past/meditation-session-2023/02.jpg",
-				width: 1000,
-				height: 750,
-				alt: "A circle of participants meditating on mats",
+				width: 960,
+				height: 720,
+				alt: "Participants seated on yoga mats in a studio during the meditation",
 			},
 		],
 		instagramUrls: [
@@ -292,15 +301,9 @@ const events: PastEvent[] = [
 		photos: [
 			{
 				src: "/events/past/vsmile-mental-health-workshop-2023/01.jpg",
-				width: 1000,
-				height: 1000,
+				width: 960,
+				height: 960,
 				alt: "Workshop attendees posing in front of the MMHC banner",
-			},
-			{
-				src: "/events/past/vsmile-mental-health-workshop-2023/02.jpg",
-				width: 1000,
-				height: 1000,
-				alt: "Slide with a takeaway from the workshop about self-care",
 			},
 		],
 		instagramUrls: [
@@ -320,15 +323,21 @@ const events: PastEvent[] = [
 		photos: [
 			{
 				src: "/events/past/muay-thai-2023/01.jpg",
-				width: 800,
-				height: 1000,
-				alt: "A participant throwing a kick at pads held by a partner",
+				width: 768,
+				height: 960,
+				alt: "Two participants practising strikes with pads",
 			},
 			{
 				src: "/events/past/muay-thai-2023/02.jpg",
-				width: 800,
-				height: 1000,
-				alt: "Two participants practising strikes with pads",
+				width: 768,
+				height: 960,
+				alt: "A participant throwing a kick at pads held by a partner",
+			},
+			{
+				src: "/events/past/muay-thai-2023/03.jpg",
+				width: 768,
+				height: 960,
+				alt: "Two participants sparring with gloves and pads",
 			},
 		],
 		instagramUrls: [
@@ -378,15 +387,21 @@ const events: PastEvent[] = [
 		photos: [
 			{
 				src: "/events/past/imagine-day-2023/01.jpg",
-				width: 800,
-				height: 1000,
+				width: 768,
+				height: 960,
 				alt: "Execs standing by the MMHC banner at Imagine Day",
 			},
 			{
 				src: "/events/past/imagine-day-2023/02.jpg",
-				width: 800,
-				height: 1000,
+				width: 768,
+				height: 960,
 				alt: "An exec shaking hands with a student at the booth",
+			},
+			{
+				src: "/events/past/imagine-day-2023/03.jpg",
+				width: 768,
+				height: 960,
+				alt: "Two execs at the booth on Imagine Day",
 			},
 		],
 		instagramUrls: [
@@ -406,8 +421,8 @@ const events: PastEvent[] = [
 		photos: [
 			{
 				src: "/events/past/wreck-beach-outing-2023/01.jpg",
-				width: 800,
-				height: 1000,
+				width: 768,
+				height: 960,
 				alt: "A line of members standing in the ocean at sunset",
 			},
 			{
@@ -431,21 +446,33 @@ const events: PastEvent[] = [
 		photos: [
 			{
 				src: "/events/past/discussions-fall-2023/01.jpg",
-				width: 1000,
-				height: 753,
-				alt: "Small groups talking around tables at the first Open Up of the year",
+				width: 768,
+				height: 960,
+				alt: "Members gathered after the first journaling event",
 			},
 			{
 				src: "/events/past/discussions-fall-2023/02.jpg",
-				width: 800,
-				height: 1000,
-				alt: "Attendees of the first Stoic Discussion posing in front of the banner",
+				width: 960,
+				height: 723,
+				alt: "Members holding up cards after the first Open Up of the year",
 			},
 			{
 				src: "/events/past/discussions-fall-2023/03.jpg",
-				width: 800,
-				height: 1000,
-				alt: "Members gathered after the first journaling event",
+				width: 768,
+				height: 960,
+				alt: "Attendees of the first Stoic Discussion posing in front of the banner",
+			},
+			{
+				src: "/events/past/discussions-fall-2023/04.jpg",
+				width: 960,
+				height: 723,
+				alt: "Small groups talking around tables at the first Open Up of the year",
+			},
+			{
+				src: "/events/past/discussions-fall-2023/05.jpg",
+				width: 768,
+				height: 960,
+				alt: "Group photo after the Stoic Discussion on self-discipline",
 			},
 		],
 		instagramUrls: [
@@ -507,14 +534,14 @@ const events: PastEvent[] = [
 		photos: [
 			{
 				src: "/events/past/grit-challenges-fall-2023/01.jpg",
-				width: 800,
-				height: 1000,
+				width: 768,
+				height: 960,
 				alt: "Members standing on Wreck Beach at sunrise before a cold plunge",
 			},
 			{
 				src: "/events/past/grit-challenges-fall-2023/02.jpg",
-				width: 800,
-				height: 1000,
+				width: 768,
+				height: 960,
 				alt: "Two members on the beach after a plunge",
 			},
 		],
@@ -541,15 +568,21 @@ const events: PastEvent[] = [
 		photos: [
 			{
 				src: "/events/past/agape-volunteering-nov-2023/01.jpg",
-				width: 800,
-				height: 1000,
+				width: 768,
+				height: 960,
 				alt: "Volunteers posing together downtown before the outing",
 			},
 			{
 				src: "/events/past/agape-volunteering-nov-2023/02.jpg",
-				width: 800,
-				height: 1000,
+				width: 768,
+				height: 960,
 				alt: "Volunteers standing under an awning in the evening",
+			},
+			{
+				src: "/events/past/agape-volunteering-nov-2023/03.jpg",
+				width: 768,
+				height: 960,
+				alt: "Volunteers gathered on a downtown sidewalk",
 			},
 		],
 		instagramUrls: [
@@ -570,15 +603,9 @@ const events: PastEvent[] = [
 		photos: [
 			{
 				src: "/events/past/vsmile-burnout-workshop-2023/01.jpg",
-				width: 800,
-				height: 1000,
+				width: 768,
+				height: 960,
 				alt: "Workshop attendees posing in a meeting room",
-			},
-			{
-				src: "/events/past/vsmile-burnout-workshop-2023/02.jpg",
-				width: 800,
-				height: 1000,
-				alt: "Presentation slide titled How To Tackle Burnout",
 			},
 		],
 		instagramUrls: [
@@ -598,15 +625,9 @@ const events: PastEvent[] = [
 		photos: [
 			{
 				src: "/events/past/movie-night-dead-poets-society-2023/01.jpg",
-				width: 800,
-				height: 1000,
-				alt: "Dead Poets Society playing on the big screen in a theatre",
-			},
-			{
-				src: "/events/past/movie-night-dead-poets-society-2023/02.jpg",
-				width: 800,
-				height: 1000,
-				alt: "The MMHC banner at the theatre entrance",
+				width: 768,
+				height: 960,
+				alt: "Attendees at the theatre entrance beside the MMHC banner",
 			},
 		],
 		instagramUrls: [
@@ -626,43 +647,27 @@ const events: PastEvent[] = [
 		photos: [
 			{
 				src: "/events/past/myth-busting-mens-mental-health-2023/01.jpg",
-				width: 800,
-				height: 1000,
+				width: 768,
+				height: 960,
 				alt: "Panelists and attendees posing together after the event",
 			},
 			{
 				src: "/events/past/myth-busting-mens-mental-health-2023/02.jpg",
-				width: 800,
-				height: 1000,
+				width: 768,
+				height: 960,
 				alt: "Attendees seated at round tables during the discussion",
+			},
+			{
+				src: "/events/past/myth-busting-mens-mental-health-2023/03.jpg",
+				width: 768,
+				height: 960,
+				alt: "Panelists at the front of the room",
 			},
 		],
 		instagramUrls: [
 			"https://www.instagram.com/p/C0e4kTZPItQ/",
 			"https://www.instagram.com/p/Cz92FT0Pnxx/",
 		],
-	},
-	{
-		id: "hot-cocoa-sale-2023",
-		title: "Holiday Hot Cocoa Sale 2023",
-		date: "2023-12-22",
-		dateSource: "post",
-		category: "Socials & Community",
-		description:
-			"The 2023 edition of MMHC's hot cocoa sale, spreading some Christmas cheer on campus.",
-		photos: [
-			{
-				src: "/events/past/hot-cocoa-sale-2023/01.jpg",
-				width: 562,
-				height: 1000,
-				alt: "The MMHC banner at the hot cocoa stand",
-			},
-		],
-		instagramUrls: ["https://www.instagram.com/p/C1LFjk7vd3G/"],
-		reel: {
-			shortcode: "C1LFjk7vd3G",
-			poster: "/events/past/hot-cocoa-sale-2023/01.jpg",
-		},
 	},
 	{
 		id: "discussions-winter-2024",
@@ -676,20 +681,26 @@ const events: PastEvent[] = [
 		photos: [
 			{
 				src: "/events/past/discussions-winter-2024/01.jpg",
-				width: 800,
-				height: 1000,
+				width: 768,
+				height: 960,
 				alt: "Members posing after the themed discussion on relationships",
 			},
 			{
 				src: "/events/past/discussions-winter-2024/02.jpg",
-				width: 800,
-				height: 1000,
-				alt: "Small-group conversation around classroom tables",
+				width: 768,
+				height: 960,
+				alt: "Members posing after the stoic talk on The Power of the Present",
 			},
 			{
 				src: "/events/past/discussions-winter-2024/03.jpg",
-				width: 800,
-				height: 1000,
+				width: 768,
+				height: 960,
+				alt: "Small-group conversation around classroom tables",
+			},
+			{
+				src: "/events/past/discussions-winter-2024/04.jpg",
+				width: 768,
+				height: 960,
 				alt: "Members journaling during the first journaling event of 2024",
 			},
 		],
@@ -705,7 +716,6 @@ const events: PastEvent[] = [
 		],
 		reel: {
 			shortcode: "C3BrS4CPqym",
-			poster: "/events/past/discussions-winter-2024/video-poster.jpg",
 		},
 		sessions: [
 			{
@@ -762,14 +772,14 @@ const events: PastEvent[] = [
 		photos: [
 			{
 				src: "/events/past/grit-challenges-winter-2024/01.jpg",
-				width: 1000,
-				height: 1000,
+				width: 960,
+				height: 960,
 				alt: "Members taking a selfie after the sauna session",
 			},
 			{
 				src: "/events/past/grit-challenges-winter-2024/02.jpg",
-				width: 562,
-				height: 1000,
+				width: 540,
+				height: 960,
 				alt: "Two members walking into the water at Wreck Beach in the morning",
 			},
 		],
@@ -815,15 +825,21 @@ const events: PastEvent[] = [
 		photos: [
 			{
 				src: "/events/past/muay-thai-2024/01.jpg",
-				width: 1000,
-				height: 750,
+				width: 960,
+				height: 720,
 				alt: "A large group photo of participants in the Great Hall",
 			},
 			{
 				src: "/events/past/muay-thai-2024/02.jpg",
-				width: 1000,
-				height: 753,
+				width: 960,
+				height: 723,
 				alt: "A participant striking pads held by a coach",
+			},
+			{
+				src: "/events/past/muay-thai-2024/03.jpg",
+				width: 960,
+				height: 723,
+				alt: "A participant throwing a knee strike",
 			},
 		],
 		instagramUrls: [
@@ -848,14 +864,14 @@ const events: PastEvent[] = [
 		photos: [
 			{
 				src: "/events/past/public-speaking-workshop-2024/01.jpg",
-				width: 800,
-				height: 1000,
+				width: 768,
+				height: 960,
 				alt: "Workshop participants posing together",
 			},
 			{
 				src: "/events/past/public-speaking-workshop-2024/02.jpg",
-				width: 800,
-				height: 1000,
+				width: 768,
+				height: 960,
 				alt: "A speaker presenting in front of a projected slide",
 			},
 		],
@@ -875,8 +891,8 @@ const events: PastEvent[] = [
 		photos: [
 			{
 				src: "/events/past/midterm-study-session-2024/01.jpg",
-				width: 1000,
-				height: 1000,
+				width: 960,
+				height: 960,
 				alt: "Members studying at tables in a quiet room",
 			},
 		],
@@ -897,14 +913,14 @@ const events: PastEvent[] = [
 		photos: [
 			{
 				src: "/events/past/agape-volunteering-mar-2024/01.jpg",
-				width: 800,
-				height: 1000,
+				width: 768,
+				height: 960,
 				alt: "Volunteers posing in front of the Guru Nanak's Free Kitchen sign",
 			},
 			{
 				src: "/events/past/agape-volunteering-mar-2024/02.jpg",
-				width: 800,
-				height: 1000,
+				width: 768,
+				height: 960,
 				alt: "Volunteers serving food under a tent",
 			},
 		],
@@ -931,9 +947,15 @@ const events: PastEvent[] = [
 			},
 			{
 				src: "/events/past/pet-therapy-2024/02.jpg",
-				width: 800,
-				height: 1000,
+				width: 768,
+				height: 960,
 				alt: "Students sitting on the floor petting a therapy dog",
+			},
+			{
+				src: "/events/past/pet-therapy-2024/03.jpg",
+				width: 768,
+				height: 960,
+				alt: "Students petting a small therapy dog",
 			},
 		],
 		instagramUrls: [
@@ -957,15 +979,15 @@ const events: PastEvent[] = [
 		photos: [
 			{
 				src: "/events/past/storm-the-wall-2024/01.jpg",
-				width: 802,
-				height: 1000,
-				alt: "Teammates helping each other climb over the wall",
+				width: 770,
+				height: 960,
+				alt: "The team sitting on top of the wall",
 			},
 			{
 				src: "/events/past/storm-the-wall-2024/02.jpg",
-				width: 802,
-				height: 1000,
-				alt: "The team sitting on top of the wall",
+				width: 770,
+				height: 960,
+				alt: "Teammates helping each other climb over the wall",
 			},
 		],
 		instagramUrls: ["https://www.instagram.com/p/C5HhSeHP4Lo/"],
@@ -982,9 +1004,9 @@ const events: PastEvent[] = [
 		photos: [
 			{
 				src: "/events/past/imagine-day-2024/01.jpg",
-				width: 562,
-				height: 1000,
-				alt: "Students gathered at the MMHC booth on Imagine Day",
+				width: 540,
+				height: 960,
+				alt: "Students meeting each other at the MMHC booth on Imagine Day",
 			},
 		],
 		instagramUrls: ["https://www.instagram.com/p/DADD7C5uUq9/"],
@@ -1005,21 +1027,27 @@ const events: PastEvent[] = [
 		photos: [
 			{
 				src: "/events/past/discussions-fall-2024/01.jpg",
-				width: 1000,
-				height: 750,
+				width: 960,
+				height: 720,
 				alt: "Members posing after the Atomic Habits discussion",
 			},
 			{
 				src: "/events/past/discussions-fall-2024/02.jpg",
-				width: 1000,
-				height: 1000,
+				width: 960,
+				height: 960,
 				alt: "Attendees in front of a screen reading Crack the Code",
 			},
 			{
 				src: "/events/past/discussions-fall-2024/03.jpg",
-				width: 1000,
-				height: 753,
+				width: 960,
+				height: 723,
 				alt: "A speaker presenting Journaling to Dig Deeper",
+			},
+			{
+				src: "/events/past/discussions-fall-2024/04.jpg",
+				width: 960,
+				height: 720,
+				alt: "Members talking in small groups at classroom tables",
 			},
 		],
 		instagramUrls: [
@@ -1106,15 +1134,21 @@ const events: PastEvent[] = [
 		photos: [
 			{
 				src: "/events/past/grit-challenges-fall-2024/01.jpg",
-				width: 1000,
-				height: 750,
+				width: 960,
+				height: 720,
 				alt: "Members lined up on Wreck Beach after a sunset cold plunge",
 			},
 			{
 				src: "/events/past/grit-challenges-fall-2024/02.jpg",
-				width: 1000,
-				height: 1000,
+				width: 960,
+				height: 960,
 				alt: "Members smiling after the sauna grit challenge",
+			},
+			{
+				src: "/events/past/grit-challenges-fall-2024/03.jpg",
+				width: 768,
+				height: 960,
+				alt: "Members wrapped in towels on the beach after a plunge",
 			},
 		],
 		instagramUrls: [
@@ -1144,15 +1178,27 @@ const events: PastEvent[] = [
 		photos: [
 			{
 				src: "/events/past/agape-volunteering-fall-2024/01.jpg",
-				width: 1000,
-				height: 562,
-				alt: "Volunteers posing in front of the Guru Nanak's Free Kitchen sign",
+				width: 768,
+				height: 960,
+				alt: "A large group of volunteers posing outside Guru Nanak's Free Kitchen",
 			},
 			{
 				src: "/events/past/agape-volunteering-fall-2024/02.jpg",
-				width: 800,
-				height: 1000,
+				width: 960,
+				height: 540,
+				alt: "Volunteers posing in front of the Guru Nanak's Free Kitchen sign",
+			},
+			{
+				src: "/events/past/agape-volunteering-fall-2024/03.jpg",
+				width: 768,
+				height: 960,
 				alt: "A volunteer in an MMHC shirt serving food",
+			},
+			{
+				src: "/events/past/agape-volunteering-fall-2024/04.jpg",
+				width: 960,
+				height: 960,
+				alt: "Volunteers gathered on a rainy December day",
 			},
 		],
 		instagramUrls: [
@@ -1188,15 +1234,21 @@ const events: PastEvent[] = [
 		photos: [
 			{
 				src: "/events/past/magic-night-2024/01.jpg",
-				width: 800,
-				height: 1000,
+				width: 768,
+				height: 960,
 				alt: "Attendees posing in front of a projected Magic Night slide",
 			},
 			{
 				src: "/events/past/magic-night-2024/02.jpg",
-				width: 720,
-				height: 900,
-				alt: "A card trick being performed on a small table",
+				width: 768,
+				height: 960,
+				alt: "Members gathered around a table watching a magic trick",
+			},
+			{
+				src: "/events/past/magic-night-2024/03.jpg",
+				width: 768,
+				height: 960,
+				alt: "A member doing a card trick for the group",
 			},
 		],
 		instagramUrls: ["https://www.instagram.com/p/DBuokF1S5Yv/"],
@@ -1214,14 +1266,14 @@ const events: PastEvent[] = [
 		photos: [
 			{
 				src: "/events/past/campus-cleanup-2024/01.jpg",
-				width: 1000,
-				height: 939,
+				width: 960,
+				height: 901,
 				alt: "Volunteers posing with bags of collected trash by the fountain",
 			},
 			{
 				src: "/events/past/campus-cleanup-2024/02.jpg",
-				width: 1000,
-				height: 942,
+				width: 960,
+				height: 904,
 				alt: "A gloved hand picking up litter from a path",
 			},
 		],
@@ -1243,15 +1295,21 @@ const events: PastEvent[] = [
 		photos: [
 			{
 				src: "/events/past/slacklining-2024/01.jpg",
-				width: 800,
-				height: 1000,
+				width: 768,
+				height: 960,
 				alt: "A member balancing on a slackline among autumn leaves",
 			},
 			{
 				src: "/events/past/slacklining-2024/02.jpg",
-				width: 800,
-				height: 1000,
-				alt: "A slackline strung between two trees",
+				width: 720,
+				height: 900,
+				alt: "A member sitting on the slackline on the grass",
+			},
+			{
+				src: "/events/past/slacklining-2024/03.jpg",
+				width: 768,
+				height: 960,
+				alt: "A member walking the slackline between two trees",
 			},
 		],
 		instagramUrls: [
@@ -1272,15 +1330,21 @@ const events: PastEvent[] = [
 		photos: [
 			{
 				src: "/events/past/comedy-night-2024/01.jpg",
-				width: 1000,
-				height: 750,
+				width: 960,
+				height: 720,
 				alt: "Comedy Night attendees posing together",
 			},
 			{
 				src: "/events/past/comedy-night-2024/02.jpg",
-				width: 1000,
-				height: 750,
+				width: 960,
+				height: 720,
 				alt: "A performer on stage under a spotlight",
+			},
+			{
+				src: "/events/past/comedy-night-2024/03.jpg",
+				width: 960,
+				height: 720,
+				alt: "A comedian performing with a microphone",
 			},
 		],
 		instagramUrls: [
@@ -1307,8 +1371,8 @@ const events: PastEvent[] = [
 			},
 			{
 				src: "/events/past/meditation-session-2024/02.jpg",
-				width: 800,
-				height: 1000,
+				width: 768,
+				height: 960,
 				alt: "Participants meditating in a dimly lit room",
 			},
 		],
@@ -1335,9 +1399,15 @@ const events: PastEvent[] = [
 			},
 			{
 				src: "/events/past/hot-chocolate-sale-2024/02.jpg",
-				width: 800,
-				height: 1000,
+				width: 768,
+				height: 960,
 				alt: "Execs at the hot chocolate table outside the Nest",
+			},
+			{
+				src: "/events/past/hot-chocolate-sale-2024/03.jpg",
+				width: 541,
+				height: 960,
+				alt: "Two students sipping hot chocolate beside the MMHC banner",
 			},
 		],
 		instagramUrls: [
@@ -1345,33 +1415,6 @@ const events: PastEvent[] = [
 			"https://www.instagram.com/p/DCkvkqWynab/",
 			"https://www.instagram.com/p/DDkJqKSSaDC/",
 		],
-	},
-	{
-		id: "muay-thai-nov-2024",
-		title: "Muay Thai with UBC Muaythai Club",
-		date: "2024-11-22",
-		dateSource: "event",
-		category: "Sports & Fitness",
-		description:
-			"Another free Muay Thai session with the UBC Muaythai Club to knock out some midterm stress, with a pair of boxing gloves given away.",
-		location: "Nest Great Hall North",
-		partners: ["UBC Muaythai Club"],
-		photos: [
-			{
-				src: "/events/past/muay-thai-nov-2024/01.jpg",
-				width: 563,
-				height: 1000,
-				alt: "Participants training in the Great Hall",
-			},
-		],
-		instagramUrls: [
-			"https://www.instagram.com/p/DDyXef6yytr/",
-			"https://www.instagram.com/p/DCiH8bSyAmV/",
-		],
-		reel: {
-			shortcode: "DDyXef6yytr",
-			poster: "/events/past/muay-thai-nov-2024/01.jpg",
-		},
 	},
 	{
 		id: "good-will-hunting-screening-2024",
@@ -1385,9 +1428,9 @@ const events: PastEvent[] = [
 		photos: [
 			{
 				src: "/events/past/good-will-hunting-screening-2024/01.jpg",
-				width: 1000,
-				height: 1000,
-				alt: "Good Will Hunting on the big screen at The Norm Theatre",
+				width: 960,
+				height: 960,
+				alt: "The audience watching Good Will Hunting at The Norm Theatre",
 			},
 		],
 		instagramUrls: [
@@ -1406,15 +1449,21 @@ const events: PastEvent[] = [
 		photos: [
 			{
 				src: "/events/past/christmas-party-2024/01.jpg",
-				width: 1000,
-				height: 560,
+				width: 960,
+				height: 538,
 				alt: "Members posing together at the Christmas party",
 			},
 			{
 				src: "/events/past/christmas-party-2024/02.jpg",
-				width: 1000,
-				height: 561,
+				width: 960,
+				height: 539,
 				alt: "Members laughing during the gift exchange",
+			},
+			{
+				src: "/events/past/christmas-party-2024/03.jpg",
+				width: 960,
+				height: 539,
+				alt: "Members seated in a circle during the party",
 			},
 		],
 		instagramUrls: [
@@ -1435,14 +1484,14 @@ const events: PastEvent[] = [
 		photos: [
 			{
 				src: "/events/past/discussions-winter-2025/01.jpg",
-				width: 1000,
-				height: 751,
+				width: 960,
+				height: 721,
 				alt: "Attendees posing in front of the Master Yourself slide",
 			},
 			{
 				src: "/events/past/discussions-winter-2025/02.jpg",
-				width: 1000,
-				height: 753,
+				width: 960,
+				height: 723,
 				alt: "Group photo at the Learn to Be Yourself discussion",
 			},
 			{
@@ -1450,6 +1499,12 @@ const events: PastEvent[] = [
 				width: 626,
 				height: 626,
 				alt: "Members holding up their journals after a journaling session",
+			},
+			{
+				src: "/events/past/discussions-winter-2025/04.jpg",
+				width: 880,
+				height: 960,
+				alt: "Attendees of How to Earn Your Dopamine posing together",
 			},
 		],
 		instagramUrls: [
@@ -1530,15 +1585,21 @@ const events: PastEvent[] = [
 		photos: [
 			{
 				src: "/events/past/grit-challenges-winter-2025/01.jpg",
+				width: 960,
+				height: 769,
+				alt: "Members arm in arm on the beach after the final cold plunge",
+			},
+			{
+				src: "/events/past/grit-challenges-winter-2025/02.jpg",
 				width: 662,
 				height: 827,
 				alt: "Members lined up on Wreck Beach after the year's first cold plunge",
 			},
 			{
-				src: "/events/past/grit-challenges-winter-2025/02.jpg",
-				width: 1000,
-				height: 801,
-				alt: "Members arm in arm on the beach after the final cold plunge",
+				src: "/events/past/grit-challenges-winter-2025/03.jpg",
+				width: 960,
+				height: 769,
+				alt: "Members wrapped in towels on the beach in winter",
 			},
 		],
 		instagramUrls: [
@@ -1550,10 +1611,6 @@ const events: PastEvent[] = [
 			"https://www.instagram.com/p/DHzJuQsxVmS/",
 			"https://www.instagram.com/p/DGwub8QMKg9/",
 		],
-		reel: {
-			shortcode: "DGwub8QMKg9",
-			poster: "/events/past/grit-challenges-winter-2025/video-poster.jpg",
-		},
 	},
 	{
 		id: "improv-workshop-2025",
@@ -1568,14 +1625,14 @@ const events: PastEvent[] = [
 		photos: [
 			{
 				src: "/events/past/improv-workshop-2025/01.jpg",
-				width: 801,
-				height: 1000,
+				width: 769,
+				height: 960,
 				alt: "Workshop participants posing in front of the Improv Workshop slide",
 			},
 			{
 				src: "/events/past/improv-workshop-2025/02.jpg",
-				width: 800,
-				height: 1000,
+				width: 768,
+				height: 960,
 				alt: "Participants acting out an improv scene",
 			},
 		],
@@ -1596,14 +1653,14 @@ const events: PastEvent[] = [
 		photos: [
 			{
 				src: "/events/past/public-speaking-workshop-2025/01.jpg",
-				width: 825,
-				height: 1000,
+				width: 792,
+				height: 960,
 				alt: "A member answering a table topic in front of the room",
 			},
 			{
 				src: "/events/past/public-speaking-workshop-2025/02.jpg",
-				width: 825,
-				height: 1000,
+				width: 792,
+				height: 960,
 				alt: "A speaker presenting next to a projected prompt",
 			},
 		],
@@ -1625,40 +1682,18 @@ const events: PastEvent[] = [
 		photos: [
 			{
 				src: "/events/past/sus-mental-health-fair-2025/01.jpg",
-				width: 801,
-				height: 1000,
+				width: 769,
+				height: 960,
 				alt: "Execs holding journals at the MMHC booth",
 			},
 			{
 				src: "/events/past/sus-mental-health-fair-2025/02.jpg",
-				width: 800,
-				height: 1000,
+				width: 768,
+				height: 960,
 				alt: "A student doing push-ups next to the MMHC banner",
 			},
 		],
 		instagramUrls: ["https://www.instagram.com/p/DGmBQ68xIqj/"],
-	},
-	{
-		id: "valentines-rose-handout-2025",
-		title: "Valentine's Day Rose Handout",
-		date: "2025-02-14",
-		dateSource: "event",
-		category: "Socials & Community",
-		description:
-			"MMHC handed out roses on campus on Valentine's Day as a reminder to show love to the people who matter to you.",
-		photos: [
-			{
-				src: "/events/past/valentines-rose-handout-2025/01.jpg",
-				width: 562,
-				height: 1000,
-				alt: "Two execs holding roses during the MMHC Rose Handout",
-			},
-		],
-		instagramUrls: ["https://www.instagram.com/p/DGe40mnODP8/"],
-		reel: {
-			shortcode: "DGe40mnODP8",
-			poster: "/events/past/valentines-rose-handout-2025/01.jpg",
-		},
 	},
 	{
 		id: "coffee-run-2025",
@@ -1673,8 +1708,8 @@ const events: PastEvent[] = [
 		photos: [
 			{
 				src: "/events/past/coffee-run-2025/01.jpg",
-				width: 1000,
-				height: 816,
+				width: 960,
+				height: 783,
 				alt: "Runners sitting around a café table with coffee after the run",
 			},
 		],
@@ -1696,14 +1731,14 @@ const events: PastEvent[] = [
 		photos: [
 			{
 				src: "/events/past/boxing-2025/01.jpg",
-				width: 1000,
-				height: 1000,
+				width: 960,
+				height: 960,
 				alt: "Boxing session participants posing with the MMHC banner",
 			},
 			{
 				src: "/events/past/boxing-2025/02.jpg",
-				width: 1000,
-				height: 1000,
+				width: 960,
+				height: 960,
 				alt: "Participants practising in the boxing session",
 			},
 		],
@@ -1735,6 +1770,12 @@ const events: PastEvent[] = [
 				height: 750,
 				alt: "A volunteer serving hot drinks",
 			},
+			{
+				src: "/events/past/agape-volunteering-winter-2025/03.jpg",
+				width: 525,
+				height: 656,
+				alt: "Volunteers lined up beside the kitchen truck",
+			},
 		],
 		instagramUrls: [
 			"https://www.instagram.com/p/DHZQLPYSxeu/",
@@ -1758,8 +1799,8 @@ const events: PastEvent[] = [
 		photos: [
 			{
 				src: "/events/past/storm-the-wall-2025/01.jpg",
-				width: 1000,
-				height: 878,
+				width: 960,
+				height: 843,
 				alt: "The MMHC team sitting on top of the wall",
 			},
 			{
@@ -1767,6 +1808,12 @@ const events: PastEvent[] = [
 				width: 720,
 				height: 634,
 				alt: "Teammates climbing the wall",
+			},
+			{
+				src: "/events/past/storm-the-wall-2025/03.jpg",
+				width: 960,
+				height: 823,
+				alt: "Three members giving a thumbs up in MMHC shirts",
 			},
 		],
 		instagramUrls: [
@@ -1790,15 +1837,21 @@ const events: PastEvent[] = [
 		photos: [
 			{
 				src: "/events/past/end-of-year-party-2025/01.jpg",
-				width: 1000,
-				height: 795,
+				width: 960,
+				height: 763,
 				alt: "Execs lined up at the front of the room at the party",
 			},
 			{
 				src: "/events/past/end-of-year-party-2025/02.jpg",
-				width: 1000,
-				height: 796,
+				width: 960,
+				height: 764,
 				alt: "Two members arm wrestling while others watch",
+			},
+			{
+				src: "/events/past/end-of-year-party-2025/03.jpg",
+				width: 960,
+				height: 764,
+				alt: "Two members smiling at the party",
 			},
 		],
 		instagramUrls: [
@@ -1808,7 +1861,6 @@ const events: PastEvent[] = [
 		],
 		reel: {
 			shortcode: "DIpVRf-xahW",
-			poster: "/events/past/end-of-year-party-2025/video-poster.jpg",
 		},
 	},
 	{
@@ -1824,15 +1876,21 @@ const events: PastEvent[] = [
 		photos: [
 			{
 				src: "/events/past/summer-runs-2025/01.jpg",
-				width: 750,
-				height: 1000,
+				width: 720,
+				height: 960,
 				alt: "Runners posing on a forest trail after the first summer run",
 			},
 			{
 				src: "/events/past/summer-runs-2025/02.jpg",
-				width: 1000,
-				height: 750,
+				width: 960,
+				height: 720,
 				alt: "Runners on the beach at Spanish Banks with a dog",
+			},
+			{
+				src: "/events/past/summer-runs-2025/03.jpg",
+				width: 720,
+				height: 960,
+				alt: "Runners taking a selfie by the water",
 			},
 		],
 		instagramUrls: [
@@ -1842,10 +1900,6 @@ const events: PastEvent[] = [
 			"https://www.instagram.com/p/DLWIfJVv-37/",
 			"https://www.instagram.com/p/DOjHlDjkYM-/",
 		],
-		reel: {
-			shortcode: "DOjHlDjkYM-",
-			poster: "/events/past/summer-runs-2025/video-poster.jpg",
-		},
 	},
 	{
 		id: "agape-volunteering-jul-2025",
@@ -1860,14 +1914,20 @@ const events: PastEvent[] = [
 		photos: [
 			{
 				src: "/events/past/agape-volunteering-jul-2025/01.jpg",
-				width: 1000,
-				height: 954,
-				alt: "Volunteers lined up on the sidewalk outside the kitchen",
+				width: 960,
+				height: 916,
+				alt: "Volunteers holding plates of food under the tent",
 			},
 			{
 				src: "/events/past/agape-volunteering-jul-2025/02.jpg",
-				width: 1000,
-				height: 954,
+				width: 960,
+				height: 916,
+				alt: "Volunteers lined up on the sidewalk outside the kitchen",
+			},
+			{
+				src: "/events/past/agape-volunteering-jul-2025/03.jpg",
+				width: 960,
+				height: 916,
 				alt: "Volunteers serving food under the Guru Nanak's Free Kitchen tent",
 			},
 		],
@@ -1875,76 +1935,6 @@ const events: PastEvent[] = [
 			"https://www.instagram.com/p/DMGnwWyhA8S/",
 			"https://www.instagram.com/p/DL5f-NESZBp/",
 		],
-	},
-	{
-		id: "beach-volleyball-summer-2025",
-		title: "Beach volleyball (Summer 2025)",
-		date: "2025-07-18",
-		endDate: "2025-09-12",
-		dateSource: "event",
-		category: "Sports & Fitness",
-		description:
-			"Summer beach volleyball: the club brought the nets, snacks and drinks. The last sessions of the summer were run with the UBC Volleyball Club at Spanish Banks West.",
-		location: "Jericho Beach and Spanish Banks",
-		photos: [
-			{
-				src: "/events/past/beach-volleyball-summer-2025/01.jpg",
-				width: 563,
-				height: 1000,
-				alt: "Cover of the MMHC beach volleyball video",
-			},
-		],
-		instagramUrls: [
-			"https://www.instagram.com/p/DM1Cu2LBQ3_/",
-			"https://www.instagram.com/p/DMJW3MMy110/",
-			"https://www.instagram.com/p/DOaRDNxjlKX/",
-		],
-		reel: {
-			shortcode: "DM1Cu2LBQ3_",
-			poster: "/events/past/beach-volleyball-summer-2025/01.jpg",
-		},
-		sessions: [
-			{
-				date: "2025-07-18",
-				title: "Jericho Beach",
-				instagramUrl: "https://www.instagram.com/p/DMJW3MMy110/",
-			},
-			{
-				date: "2025-08-01",
-				title: "Spanish Banks",
-				instagramUrl: "https://www.instagram.com/p/DM1Cu2LBQ3_/",
-			},
-			{
-				date: "2025-09-12",
-				title: "Final session with UBC Volleyball Club, Spanish Banks West",
-				instagramUrl: "https://www.instagram.com/p/DOaRDNxjlKX/",
-			},
-		],
-	},
-	{
-		id: "grouse-grind-2025",
-		title: "Grouse Grind",
-		date: "2025-07-27",
-		dateSource: "event",
-		category: "Outdoor Adventures",
-		description: "A summer hike up the Grouse Grind, meeting at the trailhead at 10:30 a.m.",
-		location: "Grouse Grind Trail",
-		photos: [
-			{
-				src: "/events/past/grouse-grind-2025/01.jpg",
-				width: 562,
-				height: 1000,
-				alt: "A hiker holding a Grouse Grind sign on the trail",
-			},
-		],
-		instagramUrls: [
-			"https://www.instagram.com/p/DNKWwa4OEq_/",
-			"https://www.instagram.com/p/DMbwaMQxN8S/",
-		],
-		reel: {
-			shortcode: "DNKWwa4OEq_",
-			poster: "/events/past/grouse-grind-2025/01.jpg",
-		},
 	},
 	{
 		id: "cabin-lake-hike-2025",
@@ -1957,8 +1947,8 @@ const events: PastEvent[] = [
 		photos: [
 			{
 				src: "/events/past/cabin-lake-hike-2025/01.jpg",
-				width: 562,
-				height: 1000,
+				width: 540,
+				height: 960,
 				alt: "Hikers climbing a rocky trail on Cypress Mountain",
 			},
 		],
@@ -1980,9 +1970,9 @@ const events: PastEvent[] = [
 		photos: [
 			{
 				src: "/events/past/camping-trip-2025/01.jpg",
-				width: 562,
-				height: 1000,
-				alt: "A campfire at night",
+				width: 540,
+				height: 960,
+				alt: "Members sitting around a campfire at night",
 			},
 		],
 		instagramUrls: [
@@ -1992,147 +1982,6 @@ const events: PastEvent[] = [
 		reel: {
 			shortcode: "DP9K56YkdkK",
 			poster: "/events/past/camping-trip-2025/01.jpg",
-		},
-	},
-	{
-		id: "weekly-runs-fall-2025",
-		title: "Morning runs (Fall 2025)",
-		date: "2025-09-04",
-		dateSource: "event",
-		category: "Sports & Fitness",
-		description:
-			"Runs every Tuesday and Thursday at 7 a.m. from the UBC Sign: 5 to 10 km at any pace, as long as you push yourself.",
-		location: "UBC Sign",
-		photos: [
-			{
-				src: "/events/past/weekly-runs-fall-2025/01.jpg",
-				width: 1000,
-				height: 1000,
-				alt: "A runner on a trail in the MMHC Runs Recap",
-			},
-			{
-				src: "/events/past/weekly-runs-fall-2025/02.jpg",
-				width: 1000,
-				height: 1000,
-				alt: "Runners meeting at the UBC Sign on September 18",
-			},
-		],
-		instagramUrls: ["https://www.instagram.com/p/DO64JcWEllw/"],
-	},
-	{
-		id: "discussions-fall-2025",
-		title: "Discussions and journaling (Fall 2025)",
-		date: "2025-09-08",
-		endDate: "2025-12-15",
-		dateSource: "event",
-		category: "Discussions & Wellness",
-		description:
-			"Monday discussions at IKB 185 on discipline, regret, stress, overthinking, purpose and authenticity, plus a sleep discussion with UBC Meditation Community, journaling and impromptu speaking with the UBC Public Speaking Club, and a journaling and games night before finals.",
-		location: "IKB 185",
-		photos: [
-			{
-				src: "/events/past/discussions-fall-2025/01.jpg",
-				width: 720,
-				height: 900,
-				alt: "Recap slide from the Developing Discipline discussion with photos and prompts",
-			},
-			{
-				src: "/events/past/discussions-fall-2025/02.jpg",
-				width: 800,
-				height: 1000,
-				alt: "Recap slide from the Purpose and Meaning discussion",
-			},
-		],
-		instagramUrls: [
-			"https://www.instagram.com/p/DTcBQSEjod3/",
-			"https://www.instagram.com/p/DOSPR5qDsAo/",
-			"https://www.instagram.com/p/DOm9bgtDqIy/",
-			"https://www.instagram.com/p/DO4fpNYjyYy/",
-			"https://www.instagram.com/p/DPK0fVhCQe9/",
-			"https://www.instagram.com/p/DQAxL7ej5mh/",
-			"https://www.instagram.com/p/DQPzn2jkmdA/",
-			"https://www.instagram.com/p/DQkYVcNkhxw/",
-			"https://www.instagram.com/p/DRIf1BTEq7S/",
-			"https://www.instagram.com/p/DRbCNdfEdbI/",
-			"https://www.instagram.com/p/DSOPJGaEkO9/",
-		],
-		sessions: [
-			{
-				date: "2025-09-08",
-				title: "Open Up: first of the year (IKB 185)",
-				instagramUrl: "https://www.instagram.com/p/DOSPR5qDsAo/",
-			},
-			{
-				date: "2025-09-15",
-				title: "Developing Discipline",
-				instagramUrl: "https://www.instagram.com/p/DOm9bgtDqIy/",
-			},
-			{
-				date: "2025-09-22",
-				title: "The Weight of Regret",
-				instagramUrl: "https://www.instagram.com/p/DO4fpNYjyYy/",
-			},
-			{
-				date: "2025-09-29",
-				title: "Unpacking Stress",
-				instagramUrl: "https://www.instagram.com/p/DPK0fVhCQe9/",
-			},
-			{
-				date: "2025-10-20",
-				title: "How to Conquer Overthinking",
-				instagramUrl: "https://www.instagram.com/p/DQAxL7ej5mh/",
-			},
-			{
-				date: "2025-10-27",
-				title: "Mindful eating meditation and a discussion on sleep, with UBC Meditation Community",
-				instagramUrl: "https://www.instagram.com/p/DQPzn2jkmdA/",
-			},
-			{
-				date: "2025-11-03",
-				title: "Journaling and impromptu speaking, with UBC Public Speaking Club",
-				instagramUrl: "https://www.instagram.com/p/DQkYVcNkhxw/",
-			},
-			{
-				date: "2025-11-17",
-				title: "Finding Purpose and Meaning",
-				instagramUrl: "https://www.instagram.com/p/DRIf1BTEq7S/",
-			},
-			{
-				date: "2025-11-24",
-				title: "Being Authentic",
-				instagramUrl: "https://www.instagram.com/p/DRbCNdfEdbI/",
-			},
-			{
-				date: "2025-12-15",
-				title: "End-of-term social: journaling and games",
-				instagramUrl: "https://www.instagram.com/p/DSOPJGaEkO9/",
-			},
-		],
-	},
-	{
-		id: "group-work-and-study-sessions-2025-26",
-		title: "Group work and study sessions (2025–26)",
-		date: "2025-09-07",
-		endDate: "2026-03-04",
-		dateSource: "post",
-		category: "Study & Academic Support",
-		description:
-			"A weekly block to get work done together: Tuesday group work sessions at 6 p.m. in IKB 185 in the fall, and Thursday study sessions from 5:30 to 9 p.m. in IKB 155 in the winter term. Coursework and personal projects both welcome.",
-		photos: [
-			{
-				src: "/events/past/group-work-and-study-sessions-2025-26/01.jpg",
-				width: 1000,
-				height: 1000,
-				alt: "Poster for weekly Group Work Sessions in IKB 185",
-			},
-		],
-		instagramUrls: [
-			"https://www.instagram.com/p/DOUGP5YklHJ/",
-			"https://www.instagram.com/p/DVe8idgj76N/",
-		],
-		reel: {
-			shortcode: "DVe8idgj76N",
-			poster: "/events/past/group-work-and-study-sessions-2025-26/video-poster.jpg",
 		},
 	},
 	{
@@ -2148,58 +1997,27 @@ const events: PastEvent[] = [
 		photos: [
 			{
 				src: "/events/past/intro-to-muay-thai-2025/01.jpg",
-				width: 800,
-				height: 1000,
-				alt: "Muay Thai recap graphic with a group photo of participants",
+				width: 960,
+				height: 693,
+				alt: "Participants posing on the mats between the MMHC and AMS Muaythai banners",
 			},
 			{
 				src: "/events/past/intro-to-muay-thai-2025/02.jpg",
-				width: 800,
-				height: 1000,
-				alt: "Collage of participants practising strikes on blue mats",
+				width: 960,
+				height: 391,
+				alt: "Participants practising strikes on pads",
+			},
+			{
+				src: "/events/past/intro-to-muay-thai-2025/03.jpg",
+				width: 960,
+				height: 385,
+				alt: "Pairs working on punches and kicks on the blue mats",
 			},
 		],
 		instagramUrls: [
 			"https://www.instagram.com/p/DP5UX-FDszo/",
 			"https://www.instagram.com/p/DPg7YeYkXUW/",
 		],
-	},
-	{
-		id: "mental-reset-day-2025",
-		title: "Mental Reset Day",
-		date: "2025-10-19",
-		dateSource: "event",
-		category: "Sports & Fitness",
-		description:
-			"A Sunday reset before midterms built around a morning run, a cold plunge and a sauna session, with registration through a form.",
-		photos: [
-			{
-				src: "/events/past/mental-reset-day-2025/01.jpg",
-				width: 1000,
-				height: 1000,
-				alt: "Poster for Mental Reset Day on Sunday, October 19",
-			},
-		],
-		instagramUrls: ["https://www.instagram.com/p/DP2SkrMjyD4/"],
-	},
-	{
-		id: "tbirds-hockey-game-2025",
-		title: "T-Birds Hockey Game",
-		date: "2025-11-21",
-		dateSource: "event",
-		category: "Socials & Community",
-		description:
-			"A night out to watch the UBC Thunderbirds play the University of Alberta, taking some time away from the stress of the term.",
-		location: "Doug Mitchell Thunderbird Ice Arena",
-		photos: [
-			{
-				src: "/events/past/tbirds-hockey-game-2025/01.jpg",
-				width: 800,
-				height: 1000,
-				alt: "Poster for the UBC vs. UofA hockey game on Friday, November 21",
-			},
-		],
-		instagramUrls: ["https://www.instagram.com/p/DROX3LhkTlA/"],
 	},
 	{
 		id: "discussions-winter-2026",
@@ -2214,15 +2032,15 @@ const events: PastEvent[] = [
 		photos: [
 			{
 				src: "/events/past/discussions-winter-2026/01.jpg",
-				width: 800,
-				height: 1000,
+				width: 960,
+				height: 902,
 				alt: "Group photo after the Anxiety and Freedom discussion",
 			},
 			{
 				src: "/events/past/discussions-winter-2026/02.jpg",
-				width: 800,
-				height: 1000,
-				alt: "Members at the first book talk on The Daily Stoic",
+				width: 960,
+				height: 903,
+				alt: "Members striking a thinking pose at the book talk on The Daily Stoic",
 			},
 		],
 		instagramUrls: [
@@ -2294,173 +2112,6 @@ const events: PastEvent[] = [
 		],
 	},
 	{
-		id: "bjj-training-session-2026",
-		title: "BJJ Training Session and Social",
-		date: "2026-01-29",
-		dateSource: "event",
-		category: "Sports & Fitness",
-		description:
-			"A no-gi open mat and social with the UBC BJJ Club, no experience required. The two clubs also filmed a pair of reels answering the question, What's your go-to mental health strategy?",
-		location: "Nest 2311",
-		partners: ["UBC BJJ Club"],
-		photos: [
-			{
-				src: "/events/past/bjj-training-session-2026/01.jpg",
-				width: 563,
-				height: 1000,
-				alt: "Participants grappling on mats at the BJJ collab",
-			},
-		],
-		instagramUrls: [
-			"https://www.instagram.com/p/DVnEL9ejq3P/",
-			"https://www.instagram.com/p/DUCVjkwCTy9/",
-			"https://www.instagram.com/p/DU2EWBTEcWU/",
-			"https://www.instagram.com/p/DU9rGHJkR0n/",
-		],
-		reel: {
-			shortcode: "DVnEL9ejq3P",
-			poster: "/events/past/bjj-training-session-2026/01.jpg",
-		},
-	},
-	{
-		id: "boxing-mental-health-workshop-2026",
-		title: "Boxing and Mental Health Workshop",
-		date: "2026-02-24",
-		dateSource: "event",
-		category: "Sports & Fitness",
-		description:
-			"A short lesson on why exercise matters for mental health, followed by a boxing class with the UBC Boxing Club. Friends were welcome to come and try it out.",
-		location: "Nest 2306",
-		partners: ["UBC Boxing Club"],
-		photos: [
-			{
-				src: "/events/past/boxing-mental-health-workshop-2026/01.jpg",
-				width: 800,
-				height: 1000,
-				alt: "Poster for the Boxing and Mental Health Workshop on February 24",
-			},
-		],
-		instagramUrls: ["https://www.instagram.com/p/DU_ns4QEmx_/"],
-	},
-	{
-		id: "calisthenics-mental-health-workshop-2026",
-		title: "Calisthenics and Mental Health Workshop",
-		date: "2026-03-18",
-		dateSource: "event",
-		category: "Sports & Fitness",
-		description:
-			"A relaxed, structured group workout and social with the UBC Calisthenics Club, learning to train strength, endurance, flexibility and mobility with just your bodyweight. No experience required.",
-		location: "Nest 2504",
-		partners: ["UBC Calisthenics Club"],
-		photos: [
-			{
-				src: "/events/past/calisthenics-mental-health-workshop-2026/01.jpg",
-				width: 800,
-				height: 1000,
-				alt: "Poster for the Calisthenics and Mental Health Workshop on March 18",
-			},
-		],
-		instagramUrls: ["https://www.instagram.com/p/DVzS40qD3Xg/"],
-	},
-	{
-		id: "annual-general-meeting-2026",
-		title: "Annual General Meeting 2026",
-		date: "2026-03-30",
-		dateSource: "event",
-		category: "Socials & Community",
-		description:
-			"The AGM to close out the semester: electing the next MMHC executives, celebrating the year's accomplishments, and food for everyone.",
-		location: "IKB 155",
-		photos: [
-			{
-				src: "/events/past/annual-general-meeting-2026/01.jpg",
-				width: 800,
-				height: 1000,
-				alt: "Poster for the Annual General Meeting on March 30 in IKB 155",
-			},
-		],
-		instagramUrls: ["https://www.instagram.com/p/DWcM3tnEpOH/"],
-	},
-	{
-		id: "film-society-screenings-2026",
-		title: "Double Feature with UBC Film Society",
-		date: "2026-04-02",
-		dateSource: "event",
-		category: "Socials & Community",
-		description:
-			"Two screenings to wind down before finals: Manchester by the Sea at 6 p.m. and The Pursuit of Happyness at 8 p.m.",
-		location: "LIFE 130",
-		partners: ["UBC Film Society"],
-		photos: [
-			{
-				src: "/events/past/film-society-screenings-2026/01.jpg",
-				width: 800,
-				height: 1000,
-				alt: "Poster for the Film Society and MMHC double screening on April 2",
-			},
-		],
-		instagramUrls: ["https://www.instagram.com/p/DWesJimDxtN/"],
-	},
-	{
-		id: "journaling-and-sound-bath-2026",
-		title: "Journaling and Sound Bath",
-		date: "2026-04-09",
-		dateSource: "event",
-		category: "Discussions & Wellness",
-		description:
-			"A free, calming evening of tea and journaling followed by a sound bathing session with a guest instructor and time to reflect, run with UBC Meditation Community and UBC Mental Health Awareness Club. All genders were welcome.",
-		location: "IKB 155",
-		partners: ["UBC Meditation Community", "UBC Mental Health Awareness Club"],
-		photos: [
-			{
-				src: "/events/past/journaling-and-sound-bath-2026/01.jpg",
-				width: 800,
-				height: 1000,
-				alt: "Poster for the Journaling and Sound Bath event on April 9",
-			},
-		],
-		instagramUrls: ["https://www.instagram.com/p/DWz9O6mlOwz/"],
-	},
-	{
-		id: "krispy-kreme-fundraiser-2026",
-		title: "Krispy Kreme Fundraiser",
-		date: "2026-09-28",
-		dateSource: "event",
-		category: "Socials & Community",
-		description:
-			"A Krispy Kreme fundraiser with U&Me in front of the Nest. Proceeds went to mental health initiatives at UBC and to post-secondary mentorship for high school students.",
-		location: "In front of the AMS Nest",
-		partners: ["U&Me"],
-		photos: [
-			{
-				src: "/events/past/krispy-kreme-fundraiser-2026/01.jpg",
-				width: 800,
-				height: 1000,
-				alt: "Poster for the Krispy Kreme Fundraiser on September 28, 2026",
-			},
-		],
-		instagramUrls: ["https://www.instagram.com/p/DdwjBv8mq1G/"],
-	},
-	{
-		id: "icebreaker-social-2026",
-		title: "Icebreaker Social 2026–27",
-		date: "2026-10-14",
-		dateSource: "event",
-		category: "Socials & Community",
-		description:
-			"The official icebreaker for the 2026–27 year, open to new and returning members: a chance to meet people and gain some confidence.",
-		location: "SCRF 209",
-		photos: [
-			{
-				src: "/events/past/icebreaker-social-2026/01.jpg",
-				width: 902,
-				height: 1000,
-				alt: "Poster for the Icebreaker and Social on Wednesday, October 14",
-			},
-		],
-		instagramUrls: ["https://www.instagram.com/p/Dec_1qpPk-f/"],
-	},
-	{
 		id: "calisthenics-collab-oct-2026",
 		title: "MMHC × UBC Calisthenics Club",
 		date: "2026-10-20",
@@ -2473,8 +2124,8 @@ const events: PastEvent[] = [
 		photos: [
 			{
 				src: "/events/past/calisthenics-collab-oct-2026/01.jpg",
-				width: 750,
-				height: 1000,
+				width: 720,
+				height: 960,
 				alt: "Members trying calisthenics moves in Bukhman Lounge",
 			},
 		],
@@ -2484,74 +2135,7 @@ const events: PastEvent[] = [
 		],
 		reel: {
 			shortcode: "Dfp5KXJBaF0",
-			poster: "/events/past/calisthenics-collab-oct-2026/video-poster.jpg",
 		},
-	},
-	{
-		id: "discussions-fall-2026",
-		title: "Discussions (Fall 2026)",
-		date: "2026-10-21",
-		endDate: "2026-11-25",
-		dateSource: "event",
-		category: "Discussions & Wellness",
-		description:
-			"Wednesday evening discussions at SCRF 209 for new and returning members, on reimagining change, naming wins and losses, and the role of music in our minds.",
-		location: "SCRF 209",
-		photos: [
-			{
-				src: "/events/past/discussions-fall-2026/01.jpg",
-				width: 1000,
-				height: 1000,
-				alt: "Poster for the Reimagining Change discussion",
-			},
-			{
-				src: "/events/past/discussions-fall-2026/02.jpg",
-				width: 1000,
-				height: 1000,
-				alt: "Poster for the Our Mind in Music discussion",
-			},
-		],
-		instagramUrls: [
-			"https://www.instagram.com/p/Dese6DivHka/",
-			"https://www.instagram.com/p/DfQlUnPycTP/",
-			"https://www.instagram.com/p/DgIjZrvgaJ4/",
-		],
-		sessions: [
-			{
-				date: "2026-10-21",
-				title: "Reimagining Change",
-				instagramUrl: "https://www.instagram.com/p/Dese6DivHka/",
-			},
-			{
-				date: "2026-11-04",
-				title: "Naming Wins and Losses",
-				instagramUrl: "https://www.instagram.com/p/DfQlUnPycTP/",
-			},
-			{
-				date: "2026-11-25",
-				title: "Our Mind in Music",
-				instagramUrl: "https://www.instagram.com/p/DgIjZrvgaJ4/",
-			},
-		],
-	},
-	{
-		id: "deep-work-session-2026",
-		title: "Deep Work Session",
-		date: "2026-10-28",
-		dateSource: "event",
-		category: "Study & Academic Support",
-		description:
-			"A focused study session for catching up on assignments, studying for midterms or getting ahead, alongside others doing the same.",
-		location: "SCRF 209",
-		photos: [
-			{
-				src: "/events/past/deep-work-session-2026/01.jpg",
-				width: 1000,
-				height: 1000,
-				alt: "Poster for the Deep Work Session on Wednesday, October 28",
-			},
-		],
-		instagramUrls: ["https://www.instagram.com/p/DfBEeZEPKMy/"],
 	},
 	{
 		id: "pace-and-perspective-2026",
@@ -2566,8 +2150,8 @@ const events: PastEvent[] = [
 		photos: [
 			{
 				src: "/events/past/pace-and-perspective-2026/01.jpg",
-				width: 750,
-				height: 1000,
+				width: 960,
+				height: 960,
 				alt: "Runners from MMHC and Mindful Motion posing by the star sculpture on campus",
 			},
 		],
