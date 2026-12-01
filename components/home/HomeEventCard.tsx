@@ -120,7 +120,14 @@ export default function HomeEventCard({ ev, thumbnail }: HomeEventCardProps) {
 						</a>
 					)}
 					<a
-						href={googleCalendarEventUrl(ev)}
+						href={googleCalendarEventUrl({
+							title: ev.title,
+							startMs: ev.startUnix,
+							endMs: ev.endUnix,
+							location: ev.location,
+							description,
+							instagramUrl,
+						})}
 						target="_blank"
 						rel="noopener noreferrer"
 						className={`inline-flex items-center gap-2 ${pillOutline}`}
