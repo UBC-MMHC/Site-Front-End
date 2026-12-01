@@ -1,4 +1,6 @@
 import ICAL from "ical.js";
+import { withCompleteTimezones } from "./calendarTimezones";
+import { isPublicEvent } from "./eventVisibility";
 
 export interface CalendarEvent {
 	id: string;
@@ -9,6 +11,8 @@ export interface CalendarEvent {
 	description: string;
 	isRecurring: boolean;
 	recurrenceRule: string;
+	/** ICS CLASS (PUBLIC / PRIVATE / CONFIDENTIAL), used by lib/eventVisibility.ts */
+	classification?: string;
 }
 
 interface GetEventsOpts {
@@ -78,7 +82,7 @@ async function getCalendarEventsInWindow(
 
 	const text = await response.text();
 
-	const vcalendar = new ICAL.Component(ICAL.parse(text));
+	const vcalendar = withCompleteTimezones(new ICAL.Component(ICAL.parse(text)));
 	const vevents = vcalendar.getAllSubcomponents("vevent");
 
 	const eventsByUid = new Map<
@@ -162,6 +166,7 @@ async function getCalendarEventsInWindow(
 					description: event.description || "",
 					isRecurring: false,
 					recurrenceRule: "",
+					classification: String(group.main.getFirstPropertyValue("class") ?? ""),
 				});
 
 				continue;
@@ -205,6 +210,9 @@ async function getCalendarEventsInWindow(
 							description: occurrenceEvent.description || "",
 							isRecurring: true,
 							recurrenceRule: getRRuleString(group.main),
+							classification: String(
+								occurrenceEvent.component.getFirstPropertyValue("class") ?? ""
+							),
 						});
 
 						includedCount++;
@@ -220,7 +228,8 @@ async function getCalendarEventsInWindow(
 		}
 	}
 
-	return out;
+	// Internal entries (exec meetings, interviews, calls) never reach the site, past or future.
+	return out.filter(isPublicEvent);
 }
 
 function getRRuleString(vevent: ICAL.Component): string {

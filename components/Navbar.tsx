@@ -12,7 +12,9 @@ const NAV_LINKS = [
 	{ href: "/", label: "Home" },
 	{ href: "/events", label: "Events" },
 	{ href: "/blog", label: "Blog" },
+	{ href: "/resources", label: "Resources" },
 	{ href: "/about", label: "About" },
+	{ href: "/team", label: "Team" },
 ] as const;
 
 const AUTH_LINKS = [
@@ -117,7 +119,7 @@ export default function Navbar() {
 				<Link href="/" className="flex shrink-0 items-center gap-2.5">
 					<Image
 						src="/MMHC_cropped_logo.png"
-						alt="UBC MMHC"
+						alt=""
 						width={28}
 						height={28}
 						className="rounded-full"

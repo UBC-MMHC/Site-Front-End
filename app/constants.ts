@@ -3,7 +3,7 @@ export const EMAIL = "ubcmmhc@gmail.com";
 export const LINK_TREE = "https://linktr.ee/ubcmmhc";
 export const MEMBERSHIP_SIGNUP_URL = "/membership";
 export const EXEC_SIGNUP_URL = "https://forms.gle/hSoutj9TMcdKuqaK8";
-export const LINKEDIN_URL = "https://www.linkedin.com/company/ubcmmhc/posts";
+export const LINKEDIN_URL = "https://www.linkedin.com/company/ubcmmhc/";
 export const DISCORD_URL = "https://discord.gg/fkJUwnU6pF";
 export const GOOGLE_CALENDAR_URL =
 	"https://calendar.google.com/calendar?cid=dWJjbW1oY0BnbWFpbC5jb20";
@@ -20,6 +20,7 @@ export const API_ROUTES_URL = {
 	logout: "/api/auth/logout",
 	set_token: "/api/auth/set-token",
 	subscribe_email_to_newsletter: "/api/newsletter/add-email",
+	feedback_submit: "/api/feedback",
 
 	// Membership
 	membership_register: "/api/membership/register",
@@ -32,4 +33,5 @@ export const API_ROUTES_URL = {
 	admin_pending_memberships: "/api/admin/memberships/pending",
 	admin_approve_membership: "/api/admin/memberships",
 	admin_assign_role: "/api/admin/users",
+	admin_feedback: "/api/admin/feedback",
 };

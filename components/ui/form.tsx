@@ -14,9 +14,9 @@ export const formHintClass = "mt-1.5 text-xs text-zinc-500 dark:text-fg-muted";
 
 export function FormPageShell({ children }: { children: ReactNode }) {
 	return (
-		<div className={`w-full px-4 py-24 pt-28 ${pageShell}`}>
+		<main className={`w-full px-4 py-24 pt-28 ${pageShell}`}>
 			<div className="max-w-form mx-auto w-full min-w-0">{children}</div>
-		</div>
+		</main>
 	);
 }
 

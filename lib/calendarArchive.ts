@@ -15,7 +15,10 @@ export interface CalendarArchiveItem {
 	lastStart: number;
 }
 
-/** Calendar entries that are internal admin or placeholders rather than member events. */
+/**
+ * Extra guard on top of lib/eventVisibility.ts (already applied by getPastCalendarEvents) for
+ * admin entries and placeholders that don't belong in a public list of past events.
+ */
 const INTERNAL_TITLE = /\b(exec|executive|meeting|interview|busy|test|mhr)\b/i;
 
 const TIME_ZONE = "America/Vancouver";
