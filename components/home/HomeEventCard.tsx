@@ -3,8 +3,8 @@
 import * as React from "react";
 import Image from "next/image";
 import type { CalendarEventView } from "@/lib/calendarEventView";
-import { getEventDescriptionParts } from "@/lib/eventDescription";
-import { Instagram, Repeat, Star } from "lucide-react";
+import { getEventDescriptionParts, googleCalendarEventUrl } from "@/lib/eventDescription";
+import { CalendarPlus, Instagram, Repeat, Star } from "lucide-react";
 import {
 	pillOutline,
 	surfaceCard,
@@ -106,18 +106,37 @@ export default function HomeEventCard({ ev, thumbnail }: HomeEventCardProps) {
 					</p>
 				)}
 
-				{instagramUrl && (
+				<div className="mt-5 flex flex-wrap gap-2">
+					{instagramUrl && (
+						<a
+							href={instagramUrl}
+							target="_blank"
+							rel="noopener noreferrer"
+							className={`inline-flex items-center gap-2 ${pillOutline}`}
+						>
+							<Instagram className="h-4 w-4" aria-hidden />
+							View on Instagram
+							<span className="sr-only"> (opens in a new tab)</span>
+						</a>
+					)}
 					<a
-						href={instagramUrl}
+						href={googleCalendarEventUrl({
+							title: ev.title,
+							startMs: ev.startUnix,
+							endMs: ev.endUnix,
+							location: ev.location,
+							description,
+							instagramUrl,
+						})}
 						target="_blank"
 						rel="noopener noreferrer"
-						className={`mt-5 inline-flex items-center gap-2 ${pillOutline}`}
+						className={`inline-flex items-center gap-2 ${pillOutline}`}
 					>
-						<Instagram className="h-4 w-4" aria-hidden />
-						View on Instagram
+						<CalendarPlus className="h-4 w-4" aria-hidden />
+						Add to Google Calendar
 						<span className="sr-only"> (opens in a new tab)</span>
 					</a>
-				)}
+				</div>
 			</div>
 		</article>
 	);

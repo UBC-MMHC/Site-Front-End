@@ -13,7 +13,14 @@ function getThumbnailForEvent(title: string): string | undefined {
 }
 
 export default async function HomeEventsSection({ limit = 4 }: { limit?: number }) {
-	const events = await getFutureCalendarEvents();
+	let events: Awaited<ReturnType<typeof getFutureCalendarEvents>> = [];
+	let loadError = false;
+	try {
+		events = await getFutureCalendarEvents();
+	} catch (error) {
+		console.error("Failed to load home events:", error);
+		loadError = true;
+	}
 	const views = buildCalendarEventViews(events).slice(0, limit);
 
 	return (
@@ -30,7 +37,14 @@ export default async function HomeEventsSection({ limit = 4 }: { limit?: number 
 					</Link>
 				</div>
 
-				{views.length === 0 ? (
+				{loadError ? (
+					<div className={dashedEmpty}>
+						<p className={`font-medium ${textHeading}`}>
+							We couldn&apos;t load upcoming events right now.
+						</p>
+						<p className={`mt-2 text-sm ${textSubtle}`}>Please try again in a minute.</p>
+					</div>
+				) : views.length === 0 ? (
 					<div className={dashedEmpty}>
 						<p className={`font-medium ${textHeading}`}>No upcoming events right now.</p>
 						<p className={`mt-2 text-sm ${textSubtle}`}>Check back soon for new events.</p>
