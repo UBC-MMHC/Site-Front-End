@@ -6,7 +6,7 @@ import {
 	EXEC_SIGNUP_URL,
 	GOOGLE_CALENDAR_URL,
 	INSTAGRAM_URL,
-	LINK_TREE as LINK_TREE_URL,
+	LINKEDIN_URL,
 	MEMBERSHIP_SIGNUP_URL,
 } from "@/app/constants";
 import NewsletterSignup from "@/components/newsletter/newsletterSignup";
@@ -30,7 +30,7 @@ export default function SiteFooter() {
 						<div className="mb-4 flex items-center gap-3">
 							<Image
 								src="/MMHC_cropped_logo.png"
-								alt="UBC MMHC"
+								alt=""
 								width={32}
 								height={32}
 								className="rounded-full"
@@ -46,9 +46,9 @@ export default function SiteFooter() {
 					</div>
 
 					<div>
-						<h4 className={`mb-6 text-xs font-semibold tracking-widest uppercase ${textHeading}`}>
+						<h2 className={`mb-6 text-xs font-semibold tracking-widest uppercase ${textHeading}`}>
 							Pillars
-						</h4>
+						</h2>
 						<ul className="space-y-4 text-sm">
 							<li>
 								<Link href="/#pillars" className={linkClass}>
@@ -74,18 +74,13 @@ export default function SiteFooter() {
 					</div>
 
 					<div>
-						<h4 className={`mb-6 text-xs font-semibold tracking-widest uppercase ${textHeading}`}>
+						<h2 className={`mb-6 text-xs font-semibold tracking-widest uppercase ${textHeading}`}>
 							Connect
-						</h4>
+						</h2>
 						<ul className="space-y-4 text-sm">
 							<li>
 								<Link href={MEMBERSHIP_SIGNUP_URL} className={linkClass}>
 									Become a Member
-								</Link>
-							</li>
-							<li>
-								<Link href="/login" className={linkClass}>
-									Sign In
 								</Link>
 							</li>
 							<li>
@@ -109,6 +104,16 @@ export default function SiteFooter() {
 								</a>
 							</li>
 							<li>
+								<a
+									href={LINKEDIN_URL}
+									target="_blank"
+									rel="noopener noreferrer"
+									className={linkClass}
+								>
+									LinkedIn
+								</a>
+							</li>
+							<li>
 								<a href={`mailto:${EMAIL}`} className={linkClass}>
 									Email Us
 								</a>
@@ -120,17 +125,7 @@ export default function SiteFooter() {
 									rel="noopener noreferrer"
 									className={linkClass}
 								>
-									Events Calendar
-								</a>
-							</li>
-							<li>
-								<a
-									href={LINK_TREE_URL}
-									target="_blank"
-									rel="noopener noreferrer"
-									className={linkClass}
-								>
-									Link Tree
+									Add to Google Calendar
 								</a>
 							</li>
 							<li>

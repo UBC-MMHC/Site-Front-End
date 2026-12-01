@@ -117,7 +117,7 @@ export default function Navbar() {
 				<Link href="/" className="flex shrink-0 items-center gap-2.5">
 					<Image
 						src="/MMHC_cropped_logo.png"
-						alt="UBC MMHC"
+						alt=""
 						width={28}
 						height={28}
 						className="rounded-full"

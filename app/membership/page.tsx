@@ -319,7 +319,7 @@ export default function MembershipPage() {
 	}
 
 	return (
-		<div className="bg-page min-h-screen w-full px-4 pt-28 pb-32">
+		<main className="bg-page min-h-screen w-full px-4 pt-28 pb-32">
 			<div className="mx-auto w-full max-w-5xl">
 				<div className="xl:grid xl:grid-cols-2 xl:items-start xl:gap-16">
 					<FormCard>
@@ -438,6 +438,6 @@ export default function MembershipPage() {
 			</button>
 
 			<MobileBenefitsDrawer isOpen={showBenefits} onClose={() => setShowBenefits(false)} />
-		</div>
+		</main>
 	);
 }
