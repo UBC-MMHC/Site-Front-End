@@ -1,6 +1,7 @@
 import { Suspense } from "react";
 import EventList from "@/components/events/EventList";
 import EventMonthCalendar from "@/components/events/EventMonthCalendar";
+import EventTabs from "@/components/events/EventTabs";
 import EventsViewToggle, { parseEventsView } from "@/components/events/EventsViewToggle";
 import { EventsSkeleton, MonthCalendarSkeleton } from "@/components/events/skeletons";
 import DarkPageShell from "@/components/layout/DarkPageShell";
@@ -24,6 +25,8 @@ export default async function EventsPage({
 						title="Upcoming Events"
 						description="Join discussions, runs, study sessions, and more with the UBC MMHC community."
 					/>
+
+					<EventTabs active="upcoming" />
 
 					<EventsViewToggle active={view} />
 

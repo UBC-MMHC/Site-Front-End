@@ -1,7 +1,8 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowLeft, ArrowRight, HeartHandshake } from "lucide-react";
+import { ArrowRight, HeartHandshake } from "lucide-react";
+import EventTabs from "@/components/events/EventTabs";
 import DarkPageShell from "@/components/layout/DarkPageShell";
 import PageHeader from "@/components/layout/PageHeader";
 import ArchiveBrowser, { ArchiveBrowserFromUrl } from "@/components/archive/ArchiveBrowser";
@@ -45,25 +46,7 @@ export default function DiscussionArchivePage() {
 		<DarkPageShell>
 			<main className="px-6 pt-28 pb-24">
 				<div className="mx-auto max-w-7xl">
-					<nav
-						aria-label="Events"
-						className="mb-8 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm"
-					>
-						<Link
-							href="/events"
-							className={`text-fg-muted hover:text-page-fg inline-flex items-center gap-1.5 rounded-sm font-medium transition-colors ${focusRing}`}
-						>
-							<ArrowLeft className="h-4 w-4" aria-hidden />
-							All events
-						</Link>
-						<span className="bg-border h-4 w-px" aria-hidden />
-						<Link
-							href="/events/past"
-							className={`text-fg-muted hover:text-page-fg rounded-sm font-medium transition-colors ${focusRing}`}
-						>
-							Past events
-						</Link>
-					</nav>
+					<EventTabs active="archive" />
 
 					<div className="mb-12 grid gap-10 md:mb-16 lg:grid-cols-[minmax(0,1fr)_22rem] lg:items-start lg:gap-16">
 						<div>

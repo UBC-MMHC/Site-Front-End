@@ -11,6 +11,12 @@ const nextConfig: NextConfig = {
 			},
 		],
 	},
+	async redirects() {
+		return [
+			{ source: "/past", destination: "/events/past", permanent: true },
+			{ source: "/past/:slug", destination: "/events/past/:slug", permanent: true },
+		];
+	},
 	async rewrites() {
 		const backendUrl = process.env.NEXT_PUBLIC_BASE_URL_API || "http://localhost:8080";
 		return [

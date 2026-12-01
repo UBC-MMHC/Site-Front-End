@@ -5,8 +5,8 @@ import { extractInstagramPostUrl } from "./eventDescription";
  * Which Google Calendar events are kept off the public website.
  *
  * The club's Google Calendar feed is public, and it also holds internal entries (exec meetings,
- * candidate interviews, partner calls with join links). getFutureCalendarEvents applies this
- * filter, so it covers the events list, the month calendar and the home page.
+ * candidate interviews, partner calls with join links). lib/calendarEvent.ts applies this
+ * filter, so it covers the events list, the month calendar, the home page and the past events page.
  *
  * The real fix is to keep internal events on a separate, private Google Calendar. This filter is
  * a safety net. Execs can adjust the rules below.

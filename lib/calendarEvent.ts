@@ -16,66 +16,106 @@ export interface CalendarEvent {
 }
 
 interface GetEventsOpts {
-	/** How far ahead to expand recurring events (ms). Default: 180 days */
+	/** How far ahead to expand events (ms). Default: 180 days */
 	lookaheadMs?: number;
-	/** Hard cap to prevent infinite recurrences */
+	/** Maximum number of returned occurrences */
 	maxOccurrences?: number;
+	/** How far back to retrieve completed events (ms). Default: 2 years */
+	lookbackMs?: number;
 }
+
+const DAY_MS = 1000 * 60 * 60 * 24;
 
 export async function getFutureCalendarEvents(
 	now = Date.now(),
 	opts: GetEventsOpts = {}
 ): Promise<CalendarEvent[]> {
-	const lookaheadMs = opts.lookaheadMs ?? 1000 * 60 * 60 * 24 * 180; // 180 days
-	const maxOccurrences = opts.maxOccurrences ?? 1000;
+	const lookaheadMs = opts.lookaheadMs ?? DAY_MS * 180;
 
+	const events = await getCalendarEventsInWindow(
+		now,
+		now + lookaheadMs,
+		opts.maxOccurrences ?? 1000
+	);
+
+	return events
+		.filter((event) => event.endDate.getTime() >= now)
+		.sort((a, b) => a.startDate.getTime() - b.startDate.getTime());
+}
+
+export async function getPastCalendarEvents(
+	now = Date.now(),
+	opts: GetEventsOpts = {}
+): Promise<CalendarEvent[]> {
+	const lookbackMs = opts.lookbackMs ?? DAY_MS * 730;
+
+	const events = await getCalendarEventsInWindow(
+		now - lookbackMs,
+		now,
+		opts.maxOccurrences ?? 1000
+	);
+
+	return events
+		.filter((event) => event.endDate.getTime() < now)
+		.sort((a, b) => b.startDate.getTime() - a.startDate.getTime());
+}
+
+async function getCalendarEventsInWindow(
+	windowStartMs: number,
+	windowEndMs: number,
+	maxOccurrences: number
+): Promise<CalendarEvent[]> {
 	const icsUrl = process.env.ICS_URL;
+
 	if (!icsUrl) {
 		console.warn("ICS_URL environment variable is not set");
 		return [];
 	}
 
-	const r = await fetch(icsUrl, { next: { revalidate: 60 } });
-	if (!r.ok) throw new Error("Upstream calendar fetch failed");
+	const response = await fetch(icsUrl, {
+		next: { revalidate: 60 },
+	});
 
-	const text = await r.text();
+	if (!response.ok) {
+		throw new Error("Upstream calendar fetch failed");
+	}
+
+	const text = await response.text();
+
 	const vcalendar = withCompleteTimezones(new ICAL.Component(ICAL.parse(text)));
 	const vevents = vcalendar.getAllSubcomponents("vevent");
 
-	const windowStart = new Date(now);
-	const windowEnd = new Date(now + lookaheadMs);
-
-	// Group VEVENTs by UID to properly handle recurring events with modifications.
-	// When a recurring event is modified in Google Calendar (e.g., renamed),
-	// it can create multiple VEVENTs with the same UID.
 	const eventsByUid = new Map<
 		string,
-		{ main: ICAL.Component | null; exceptions: ICAL.Component[] }
+		{
+			main: ICAL.Component | null;
+			exceptions: ICAL.Component[];
+		}
 	>();
 
 	for (const ve of vevents) {
 		try {
-			const ev = new ICAL.Event(ve);
-			const uid = ev.uid || cryptoRandomId();
+			const event = new ICAL.Event(ve);
+			const uid = event.uid || cryptoRandomId();
 
 			if (!eventsByUid.has(uid)) {
-				eventsByUid.set(uid, { main: null, exceptions: [] });
+				eventsByUid.set(uid, {
+					main: null,
+					exceptions: [],
+				});
 			}
 
 			const group = eventsByUid.get(uid)!;
 
-			if (ev.isRecurrenceException()) {
-				// This VEVENT has a RECURRENCE-ID, meaning it's an exception/modification
-				// to a specific occurrence of a recurring event
+			if (event.isRecurrenceException()) {
 				group.exceptions.push(ve);
 			} else if (group.main === null) {
-				// First main event for this UID
 				group.main = ve;
 			} else {
-				// Multiple main events with same UID (no RECURRENCE-ID) - pick the newer one
-				// This can happen when Google Calendar updates a recurring event's properties
 				const existingStamp = getEventTimestamp(group.main);
+
 				const newStamp = getEventTimestamp(ve);
+
 				if (newStamp > existingStamp) {
 					group.main = ve;
 				}
@@ -91,127 +131,149 @@ export async function getFutureCalendarEvents(
 		if (!group.main) continue;
 
 		try {
-			const ev = new ICAL.Event(group.main);
+			const event = new ICAL.Event(group.main);
 
-			// Relate all exceptions to the main event so ical.js can handle them
 			for (const exceptionVe of group.exceptions) {
 				try {
-					ev.relateException(new ICAL.Event(exceptionVe));
+					event.relateException(new ICAL.Event(exceptionVe));
 				} catch {
-					// Skip malformed exceptions
+					continue;
 				}
 			}
 
-			// Skip events with missing dates
-			if (!ev.startDate || !ev.endDate) continue;
+			if (!event.startDate || !event.endDate) {
+				continue;
+			}
 
-			// Skip past events that have fully ended before the window.
-			if (!ev.isRecurring()) {
-				const start = ev.startDate.toJSDate();
-				const end = ev.endDate.toJSDate();
-				if (end < windowStart) continue;
+			if (!event.isRecurring()) {
+				const start = event.startDate.toJSDate();
+				const end = event.endDate.toJSDate();
+
+				if (end.getTime() < windowStartMs || start.getTime() > windowEndMs) {
+					continue;
+				}
+
+				if (group.main.getFirstPropertyValue("status") === "CANCELLED") {
+					continue;
+				}
 
 				out.push({
 					id: uid,
-					title: ev.summary || "",
+					title: event.summary || "",
 					startDate: start,
 					endDate: end,
-					location: ev.location || "",
-					description: ev.description || "",
+					location: event.location || "",
+					description: event.description || "",
 					isRecurring: false,
 					recurrenceRule: "",
 					classification: String(group.main.getFirstPropertyValue("class") ?? ""),
 				});
+
 				continue;
 			}
 
-			// Recurring: expand within the window
-			const baseStart = ev.startDate.clone();
-			const duration = ev.endDate.subtractDate(ev.startDate);
+			const iterator = event.iterator();
+			let occurrenceStart = iterator.next();
+			let includedCount = 0;
+			let scannedCount = 0;
 
-			const it = ev.iterator();
+			const maxScanned = 50000;
 
-			let count = 0;
-			let occStart = it.next();
-			while (count < maxOccurrences && occStart) {
-				const occStartDate = occStart.toJSDate();
-				if (occStartDate > windowEnd) break; // beyond our window
+			while (occurrenceStart && includedCount < maxOccurrences && scannedCount < maxScanned) {
+				scannedCount++;
 
-				if (occStartDate >= windowStart) {
-					const occEnd = occStart.clone();
-					occEnd.addDuration(duration);
+				const originalStart = occurrenceStart.toJSDate();
 
-					// Get the occurrence details (handles exceptions automatically)
-					const occDetails = ev.getOccurrenceDetails(occStart);
-					const occEvent = occDetails.item;
-
-					const id = `${uid}-${occStart.toUnixTime()}`;
-
-					out.push({
-						id,
-						title: occEvent.summary || "",
-						// Use the occurrence's own times so moved occurrences show their new time.
-						startDate: occDetails.startDate?.toJSDate() ?? occStartDate,
-						endDate: occDetails.endDate?.toJSDate() ?? occEnd.toJSDate(),
-						location: occEvent.location || "",
-						description: occEvent.description || "",
-						isRecurring: true,
-						recurrenceRule: getRRuleString(group.main),
-						classification: String(occEvent.component.getFirstPropertyValue("class") ?? ""),
-					});
-
-					count++;
+				if (originalStart.getTime() > windowEndMs) {
+					break;
 				}
 
-				occStart = it.next();
+				try {
+					const details = event.getOccurrenceDetails(occurrenceStart);
+
+					const occurrenceEvent = details.item;
+
+					const start = details.startDate.toJSDate();
+
+					const end = details.endDate.toJSDate();
+
+					const isCancelled =
+						occurrenceEvent.component.getFirstPropertyValue("status") === "CANCELLED";
+
+					if (!isCancelled && end.getTime() >= windowStartMs && start.getTime() <= windowEndMs) {
+						out.push({
+							id: `${uid}-${occurrenceStart.toUnixTime()}`,
+							title: occurrenceEvent.summary || "",
+							startDate: start,
+							endDate: end,
+							location: occurrenceEvent.location || "",
+							description: occurrenceEvent.description || "",
+							isRecurring: true,
+							recurrenceRule: getRRuleString(group.main),
+							classification: String(
+								occurrenceEvent.component.getFirstPropertyValue("class") ?? ""
+							),
+						});
+
+						includedCount++;
+					}
+				} catch {
+					// Skip malformed occurrences
+				}
+
+				occurrenceStart = iterator.next();
 			}
 		} catch {
-			// Skip malformed events
 			continue;
 		}
 	}
 
-	// Sort ascending by start time and filter to public events that haven't ended
-	const filtered = out
-		.filter((e) => e.endDate >= windowStart && isPublicEvent(e))
-		.sort((a, b) => a.startDate.getTime() - b.startDate.getTime());
-
-	return filtered;
+	// Internal entries (exec meetings, interviews, calls) never reach the site, past or future.
+	return out.filter(isPublicEvent);
 }
 
-/** Extract a canonical RRULE string if present */
 function getRRuleString(vevent: ICAL.Component): string {
 	try {
-		const prop = vevent.getFirstProperty("rrule");
-		if (!prop) return "";
-		const recur = prop.getFirstValue() as ICAL.Recur | undefined;
-		if (!recur || typeof recur.toString !== "function") return "";
-		// .toJSON() is also available; toString() yields an RFC5545 string
-		return recur.toString();
+		const property = vevent.getFirstProperty("rrule");
+
+		if (!property) return "";
+
+		const recurrence = property.getFirstValue() as ICAL.Recur | undefined;
+
+		if (!recurrence || typeof recurrence.toString !== "function") {
+			return "";
+		}
+
+		return recurrence.toString();
 	} catch {
 		return "";
 	}
 }
 
-/** Tiny helper for non-UID events (should be rare) */
 function cryptoRandomId(): string {
 	if (typeof crypto !== "undefined" && "randomUUID" in crypto) {
 		return crypto.randomUUID();
 	}
+
 	return "evt_" + Math.random().toString(36).slice(2);
 }
 
-/** Get the timestamp for a VEVENT to determine which version is newer.
- *  Prefers LAST-MODIFIED, falls back to DTSTAMP, then 0. */
 function getEventTimestamp(ve: ICAL.Component): number {
 	try {
-		const lastMod = ve.getFirstPropertyValue("last-modified") as ICAL.Time | undefined;
-		if (lastMod) return lastMod.toUnixTime();
+		const lastModified = ve.getFirstPropertyValue("last-modified") as ICAL.Time | undefined;
+
+		if (lastModified) {
+			return lastModified.toUnixTime();
+		}
 
 		const dtstamp = ve.getFirstPropertyValue("dtstamp") as ICAL.Time | undefined;
-		if (dtstamp) return dtstamp.toUnixTime();
+
+		if (dtstamp) {
+			return dtstamp.toUnixTime();
+		}
 	} catch {
-		// Ignore errors
+		// Ignore invalid timestamps
 	}
+
 	return 0;
 }
