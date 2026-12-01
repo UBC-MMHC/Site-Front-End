@@ -378,8 +378,8 @@ form[data-inline].newsletter-pill-form .newsletter-pill-input {
 }
 
 form[data-inline].newsletter-pill-form .newsletter-pill-input:focus {
-	border-color: var(--theme-fg-muted);
-	box-shadow: none;
+	border-color: var(--theme-focus);
+	box-shadow: 0 0 0 1px var(--theme-focus);
 	outline: none;
 }
 

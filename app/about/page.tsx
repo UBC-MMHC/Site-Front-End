@@ -1,4 +1,5 @@
 import Image from "next/image";
+import InTheNewsSection from "@/components/about/InTheNewsSection";
 import DarkPageShell from "@/components/layout/DarkPageShell";
 import PageHeader from "@/components/layout/PageHeader";
 import { textHeading, textMuted } from "@/lib/theme";
@@ -63,6 +64,8 @@ export default function AboutPage() {
 							/>
 						</div>
 					</section>
+
+					<InTheNewsSection />
 				</div>
 			</main>
 		</DarkPageShell>
