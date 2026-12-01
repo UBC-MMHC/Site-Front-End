@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect } from "react";
 import { API_ROUTES_URL } from "@/app/constants";
+import AdminFeedbackSection from "@/components/admin/AdminFeedbackSection";
 import DarkPageShell from "@/components/layout/DarkPageShell";
 import { AuthLoading } from "@/components/layout/AuthLoading";
 import { formInputClass, formLabelClass, FormButton, FormSelect } from "@/components/ui/form";
@@ -253,6 +254,8 @@ export default function AdminPage(): React.ReactElement {
 						</div>
 					)}
 				</section>
+
+				<AdminFeedbackSection />
 
 				<section>
 					<h2 className={`mb-4 text-2xl font-medium ${textHeading}`}>Role Management</h2>
