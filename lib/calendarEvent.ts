@@ -1,4 +1,6 @@
 import ICAL from "ical.js";
+import { withCompleteTimezones } from "./calendarTimezones";
+import { isPublicEvent } from "./eventVisibility";
 
 export interface CalendarEvent {
 	id: string;
@@ -9,6 +11,8 @@ export interface CalendarEvent {
 	description: string;
 	isRecurring: boolean;
 	recurrenceRule: string;
+	/** ICS CLASS (PUBLIC / PRIVATE / CONFIDENTIAL), used by lib/eventVisibility.ts */
+	classification?: string;
 }
 
 interface GetEventsOpts {
@@ -35,7 +39,7 @@ export async function getFutureCalendarEvents(
 	if (!r.ok) throw new Error("Upstream calendar fetch failed");
 
 	const text = await r.text();
-	const vcalendar = new ICAL.Component(ICAL.parse(text));
+	const vcalendar = withCompleteTimezones(new ICAL.Component(ICAL.parse(text)));
 	const vevents = vcalendar.getAllSubcomponents("vevent");
 
 	const windowStart = new Date(now);
@@ -116,6 +120,7 @@ export async function getFutureCalendarEvents(
 					description: ev.description || "",
 					isRecurring: false,
 					recurrenceRule: "",
+					classification: String(group.main.getFirstPropertyValue("class") ?? ""),
 				});
 				continue;
 			}
@@ -145,12 +150,14 @@ export async function getFutureCalendarEvents(
 					out.push({
 						id,
 						title: occEvent.summary || "",
-						startDate: occStartDate,
-						endDate: occEnd.toJSDate(),
+						// Use the occurrence's own times so moved occurrences show their new time.
+						startDate: occDetails.startDate?.toJSDate() ?? occStartDate,
+						endDate: occDetails.endDate?.toJSDate() ?? occEnd.toJSDate(),
 						location: occEvent.location || "",
 						description: occEvent.description || "",
 						isRecurring: true,
 						recurrenceRule: getRRuleString(group.main),
+						classification: String(occEvent.component.getFirstPropertyValue("class") ?? ""),
 					});
 
 					count++;
@@ -164,9 +171,9 @@ export async function getFutureCalendarEvents(
 		}
 	}
 
-	// Sort ascending by start time and filter to events that haven't ended
+	// Sort ascending by start time and filter to public events that haven't ended
 	const filtered = out
-		.filter((e) => e.endDate >= windowStart)
+		.filter((e) => e.endDate >= windowStart && isPublicEvent(e))
 		.sort((a, b) => a.startDate.getTime() - b.startDate.getTime());
 
 	return filtered;
