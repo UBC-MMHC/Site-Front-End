@@ -14,6 +14,7 @@ const NAV_LINKS = [
 	{ href: "/blog", label: "Blog" },
 	{ href: "/resources", label: "Resources" },
 	{ href: "/about", label: "About" },
+	{ href: "/team", label: "Team" },
 ] as const;
 
 const AUTH_LINKS = [
