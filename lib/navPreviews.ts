@@ -32,7 +32,7 @@ export function getNavPreviews(): Record<string, NavPreview> {
 	const posts = [...BLOG_POSTS].sort((a, b) => b.date.getTime() - a.date.getTime()).slice(0, 3);
 
 	const members = TEAM_GROUPS.flatMap((g) => g.members)
-		.filter((m) => m.photo)
+		.filter((m) => m.photo && m.name !== "Khang Huynh")
 		.slice(0, 3);
 
 	return {
