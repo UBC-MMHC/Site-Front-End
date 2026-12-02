@@ -134,3 +134,18 @@ export const TEAM_GROUPS: TeamGroup[] = [
 		],
 	},
 ];
+
+/** How filled-in a profile is: the photo counts most, then each answer. */
+function profileScore(m: TeamMember): number {
+	return (
+		(m.photo ? 10 : 0) +
+		[m.program, m.intro, m.favouriteStrategy, m.pronouns, m.instagram, m.linkedin].filter(Boolean)
+			.length +
+		(m.blogSlugs?.length ? 1 : 0)
+	);
+}
+
+/** Members with the fullest profiles first; ties keep the order listed above. */
+export function sortByProfile(members: TeamMember[]): TeamMember[] {
+	return [...members].sort((a, b) => profileScore(b) - profileScore(a));
+}

@@ -1,7 +1,7 @@
 import { NEWS_COVERAGE } from "@/app/about/newsCoverage";
 import { BLOG_POSTS } from "@/app/blog/blogData";
 import { ARCHIVE_ENTRIES } from "@/app/events/archive/archiveData";
-import { TEAM_GROUPS } from "@/app/team/teamData";
+import { sortByProfile, TEAM_GROUPS, type TeamMember } from "@/app/team/teamData";
 import { formatEventDates } from "@/lib/pastEvents";
 import { pastEvents } from "@/lib/pastEventsData";
 
@@ -31,9 +31,12 @@ export function getNavPreviews(): Record<string, NavPreview> {
 
 	const posts = [...BLOG_POSTS].sort((a, b) => b.date.getTime() - a.date.getTime()).slice(0, 3);
 
-	const members = TEAM_GROUPS.flatMap((g) => g.members)
-		.filter((m) => m.photo && m.name !== "Khang Huynh")
-		.slice(0, 3);
+	// Who appears in the Team preview, in order.
+	const previewNames = ["Michael Moncrieffe", "Daniel Agapov", "Tanraj Sekhon"];
+	const allMembers = TEAM_GROUPS.flatMap((g) => sortByProfile(g.members));
+	const members = previewNames
+		.map((name) => allMembers.find((m) => m.name === name))
+		.filter((m): m is TeamMember => Boolean(m?.photo));
 
 	return {
 		"/events": {

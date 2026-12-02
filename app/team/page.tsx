@@ -6,7 +6,7 @@ import DarkPageShell from "@/components/layout/DarkPageShell";
 import PageHeader from "@/components/layout/PageHeader";
 import TeamMemberCard from "@/components/team/TeamMemberCard";
 import { pillOutline, pillPrimary, surfaceCard, textHeading, textMuted } from "@/lib/theme";
-import { TEAM_GROUPS, TEAM_YEAR } from "./teamData";
+import { sortByProfile, TEAM_GROUPS, TEAM_YEAR } from "./teamData";
 
 export const metadata: Metadata = {
 	title: "Meet the Team",
@@ -134,7 +134,7 @@ export default function TeamPage() {
 								)}
 							</div>
 							<ul className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-								{group.members.map((member) => (
+								{sortByProfile(group.members).map((member) => (
 									<li key={member.name}>
 										<TeamMemberCard member={member} />
 									</li>
