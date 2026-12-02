@@ -48,10 +48,15 @@ export const TEAM_GROUPS: TeamGroup[] = [
 		description: "Oversee the club's day-to-day operations and support every initiative.",
 		members: [
 			{
-				// TODO(content): preferred display name ("JP Zhou" on the blog), program, intro, photo.
-				name: "Jin Peng Zhou",
+				name: "Daniel Agapov",
 				role: "Co-President",
-				blogSlugs: ["life-audit"],
+				program: "Computer Science",
+				intro:
+					"I grew close with the community because everyone who shows up is thoughtful, open to learning, and interested in personal growth, and the events encourage being proactive about mental health.",
+				favouriteStrategy:
+					"Practicing Stoicism, by building resilience, being grateful, and focusing on what's in my control",
+				photo: "/team/daniel-agapov.jpg",
+				blogSlugs: ["creativity-over-consumption"],
 			},
 			{
 				name: "Tanraj Sekhon",
@@ -86,18 +91,6 @@ export const TEAM_GROUPS: TeamGroup[] = [
 					"I felt the need to be a part of a community with shared values based on the overall goal of self-improvement.",
 				favouriteStrategy: "Physical activities, runs or hikes paired with listening to music",
 				photo: "/team/michael-moncrieffe.jpg",
-			},
-			{
-				// TODO(content): confirm title (the 2026–27 bylaws say VP Events).
-				name: "Daniel Agapov",
-				role: "VP Events",
-				program: "Computer Science",
-				intro:
-					"I grew close with the community because everyone who shows up is thoughtful, open to learning, and interested in personal growth, and the events encourage being proactive about mental health.",
-				favouriteStrategy:
-					"Practicing Stoicism, by building resilience, being grateful, and focusing on what's in my control",
-				photo: "/team/daniel-agapov.jpg",
-				blogSlugs: ["creativity-over-consumption"],
 			},
 			{
 				name: "Jagman Sidhu",
