@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, Instagram } from "lucide-react";
 import { EMAIL, EXEC_SIGNUP_URL, MEMBERSHIP_SIGNUP_URL } from "@/app/constants";
 import DarkPageShell from "@/components/layout/DarkPageShell";
 import PageHeader from "@/components/layout/PageHeader";
@@ -18,6 +18,46 @@ export const metadata: Metadata = {
 			"Meet the UBC students on the Men's Mental Health Club executive team: the people behind our discussions, events, and community.",
 	},
 };
+
+const MEET_EXECS_POST = "https://www.instagram.com/p/DUHRafoEr-p/";
+
+function MeetTheExecsPost() {
+	return (
+		<section
+			aria-labelledby="meet-execs-post-heading"
+			className={`${surfaceCard} mb-16 grid grid-cols-1 gap-8 p-8 md:mb-20 md:p-12 lg:grid-cols-[1fr_400px] lg:items-center`}
+		>
+			<div>
+				<h2
+					id="meet-execs-post-heading"
+					className={`text-2xl font-semibold tracking-tight md:text-3xl ${textHeading}`}
+				>
+					Meet the execs on Instagram
+				</h2>
+				<p className={`max-w-copy mt-4 text-base leading-relaxed ${textMuted}`}>
+					Our &ldquo;Meet the Exec Team&rdquo; post has a slide for each exec: what brought them to
+					the club and their favourite way to look after their mental health.
+				</p>
+				<a
+					href={MEET_EXECS_POST}
+					target="_blank"
+					rel="noopener noreferrer"
+					className={`${pillOutline} focus-visible:outline-theme-focus mt-6 inline-flex items-center gap-2 focus-visible:outline-2 focus-visible:outline-offset-2`}
+				>
+					<Instagram className="h-4 w-4" aria-hidden />
+					View the post
+					<span className="sr-only">(opens in a new tab)</span>
+				</a>
+			</div>
+			<iframe
+				src={`${MEET_EXECS_POST}embed/`}
+				title="Meet the Exec Team post on Instagram"
+				loading="lazy"
+				className="h-[560px] w-full rounded-xl border-0 bg-white"
+			/>
+		</section>
+	);
+}
 
 function JoinExecCta() {
 	return (
@@ -102,6 +142,8 @@ export default function TeamPage() {
 							</ul>
 						</section>
 					))}
+
+					<MeetTheExecsPost />
 
 					<JoinExecCta />
 				</div>
