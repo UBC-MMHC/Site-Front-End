@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
+import { redirect } from "next/navigation";
 import { Suspense } from "react";
+import { getFutureCalendarEvents } from "@/lib/calendarEvent";
 import EventList from "@/components/events/EventList";
 import EventMonthCalendar from "@/components/events/EventMonthCalendar";
 import EventTabs from "@/components/events/EventTabs";
@@ -24,6 +26,17 @@ export default async function EventsPage({
 }) {
 	const { view: viewParam, month } = await searchParams;
 	const view = parseEventsView(viewParam);
+
+	// With nothing coming up, land on past events instead of an empty list.
+	if (viewParam === undefined) {
+		let hasUpcoming = true;
+		try {
+			hasUpcoming = (await getFutureCalendarEvents()).length > 0;
+		} catch {
+			// Calendar unavailable: keep the upcoming page and its error state.
+		}
+		if (!hasUpcoming) redirect("/events/past");
+	}
 
 	return (
 		<DarkPageShell>
