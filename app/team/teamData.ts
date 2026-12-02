@@ -75,13 +75,9 @@ export const TEAM_GROUPS: TeamGroup[] = [
 		description: "Every exec helps out across the club's events and initiatives.",
 		members: [
 			{
-				name: "Khang Huynh",
-				role: "Treasurer",
-				program: "Commerce",
-				intro:
-					"A close friend brought me into the club, and I got closer with a supportive community after listening to different perspectives on relatable experiences that helped inform my own, to the point that I'm overcoming hard times and appreciating life a lot more.",
-				favouriteStrategy: "Journaling, socializing and catching up with my friends",
-				photo: "/team/khang-huynh.jpg",
+				// TODO(content): last name, program, intro, photo.
+				name: "Xander",
+				role: "Marketing & Media",
 			},
 			{
 				name: "Michael Moncrieffe",
@@ -94,7 +90,7 @@ export const TEAM_GROUPS: TeamGroup[] = [
 			},
 			{
 				name: "Jagman Sidhu",
-				role: "VP Software",
+				role: "Software",
 				program: "Computer Science",
 				intro:
 					"I went to a couple of events and saw the amazing energy. Everyone had a positive attitude, and I joined to add to this and grow with this community.",
@@ -102,29 +98,38 @@ export const TEAM_GROUPS: TeamGroup[] = [
 				photo: "/team/jagman-sidhu.jpg",
 			},
 			{
-				// TODO(content): exact title, program, intro, photo.
+				// TODO(content): program, intro, photo.
 				name: "Ansh Taparia",
-				role: "Software team",
+				role: "Software",
 			},
 			{
-				// TODO(content): exact title, program, intro, photo.
+				// TODO(content): program, intro, photo.
 				name: "Joross Tabliago",
-				role: "Discussion team",
+				role: "Discussion Lead",
 			},
 			{
-				// TODO(content): exact title, program, intro, photo.
+				name: "Khang Huynh",
+				role: "VP Finance",
+				program: "Commerce",
+				intro:
+					"A close friend brought me into the club, and I got closer with a supportive community after listening to different perspectives on relatable experiences that helped inform my own, to the point that I'm overcoming hard times and appreciating life a lot more.",
+				favouriteStrategy: "Journaling, socializing and catching up with my friends",
+				photo: "/team/khang-huynh.jpg",
+			},
+			{
+				// TODO(content): program, intro, photo.
 				name: "CJ Davidson",
-				role: "Executive",
+				role: "External",
 			},
 			{
-				// TODO(content): exact title, program, intro, photo.
+				// TODO(content): program, intro, photo.
 				name: "Marcus Woo",
-				role: "Executive",
+				role: "External",
 			},
 			{
-				// TODO(content): exact title, program, intro, photo.
+				// TODO(content): program, intro, photo.
 				name: "Michael Xie",
-				role: "Executive",
+				role: "Finance & Events",
 			},
 		],
 	},
