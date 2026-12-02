@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
+import { getNavPreviews } from "@/lib/navPreviews";
 import SiteFooter from "@/components/SiteFooter";
 import { Inter, Manrope, Playfair_Display } from "next/font/google";
 import ClientProviders from "@/components/ClientProviders";
@@ -69,7 +70,7 @@ export default function RootLayout({
 					Skip to content
 				</a>
 				<ClientProviders>
-					<Navbar />
+					<Navbar previews={getNavPreviews()} />
 					<div id="main-content" className="page-transition min-h-screen">
 						{children}
 					</div>

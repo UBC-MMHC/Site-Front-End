@@ -7,6 +7,7 @@ import { usePathname, useRouter } from "next/navigation";
 import { useAuth } from "@/contexts/AuthContext";
 import { logout as logoutApi } from "@/components/api/auth";
 import { pillPrimary } from "@/lib/theme";
+import type { NavPreview } from "@/lib/navPreviews";
 
 const NAV_LINKS = [
 	{ href: "/", label: "Home" },
@@ -54,7 +55,67 @@ function NavItem({
 	);
 }
 
-export default function Navbar() {
+function NavPreviewPanel({ preview }: { preview: NavPreview }) {
+	return (
+		<div className="invisible absolute top-full left-1/2 z-50 w-[min(640px,90vw)] -translate-x-1/2 pt-3 opacity-0 transition-all duration-200 group-focus-within:visible group-focus-within:opacity-100 group-hover:visible group-hover:opacity-100">
+			<div className="border-border bg-page text-page-fg rounded-2xl border p-5 shadow-2xl">
+				<p className="text-fg-muted mb-3 text-xs font-semibold tracking-widest uppercase">
+					{preview.heading}
+				</p>
+				<ul className="grid grid-cols-3 gap-3">
+					{preview.items.map((item) => (
+						<li key={item.href + item.title}>
+							<Link
+								href={item.href}
+								{...(item.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+								className="group/card block"
+							>
+								<div className="bg-surface relative aspect-[4/3] overflow-hidden rounded-lg">
+									{item.image && (
+										<Image
+											src={item.image}
+											alt=""
+											fill
+											sizes="200px"
+											className="object-cover transition-transform duration-300 group-hover/card:scale-105"
+										/>
+									)}
+								</div>
+								<p className="group-hover/card:text-theme-accent mt-2 line-clamp-2 text-sm leading-snug font-medium">
+									{item.title}
+								</p>
+								{item.meta && <p className="text-fg-muted mt-0.5 truncate text-xs">{item.meta}</p>}
+							</Link>
+						</li>
+					))}
+				</ul>
+				{preview.links && preview.links.length > 0 && (
+					<ul className="border-border mt-4 space-y-1 border-t pt-3">
+						{preview.links.map((link) => (
+							<li key={link.href}>
+								<Link
+									href={link.href}
+									className="hover:bg-surface flex items-baseline justify-between gap-4 rounded-md px-2 py-1.5 text-sm"
+								>
+									<span className="truncate">{link.title}</span>
+									<span className="text-fg-muted shrink-0 text-xs">{link.meta}</span>
+								</Link>
+							</li>
+						))}
+					</ul>
+				)}
+				<Link
+					href={preview.more.href}
+					className="text-theme-accent mt-4 inline-block text-sm font-semibold hover:underline"
+				>
+					{preview.more.label} →
+				</Link>
+			</div>
+		</div>
+	);
+}
+
+export default function Navbar({ previews = {} }: { previews?: Record<string, NavPreview> }) {
 	const { isLoggedIn, isLoading, logout } = useAuth();
 	const router = useRouter();
 	const pathname = usePathname();
@@ -127,9 +188,15 @@ export default function Navbar() {
 				</Link>
 
 				<div className="hidden items-center md:flex">
-					{NAV_LINKS.map((item) => (
-						<NavItem key={item.href} href={item.href} label={item.label} onHero={isTransparent} />
-					))}
+					{NAV_LINKS.map((item) => {
+						const preview = previews[item.href];
+						return (
+							<div key={item.href} className="group relative">
+								<NavItem href={item.href} label={item.label} onHero={isTransparent} />
+								{preview && <NavPreviewPanel preview={preview} />}
+							</div>
+						);
+					})}
 					{!isLoading &&
 						isLoggedIn &&
 						AUTH_LINKS.map((item) => (
