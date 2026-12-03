@@ -32,7 +32,7 @@ export function getNavPreviews(): Record<string, NavPreview> {
 	const posts = [...BLOG_POSTS].sort((a, b) => b.date.getTime() - a.date.getTime()).slice(0, 3);
 
 	// Who appears in the Team preview, in order.
-	const previewNames = ["Michael Moncrieffe", "Daniel Agapov", "Tanraj Sekhon"];
+	const previewNames = ["Tanraj Sekhon", "Daniel Agapov", "Michael Moncrieffe"];
 	const allMembers = TEAM_GROUPS.flatMap((g) => sortByProfile(g.members));
 	const members = previewNames
 		.map((name) => allMembers.find((m) => m.name === name))
