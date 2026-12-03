@@ -22,6 +22,12 @@ const STATUS_LABELS: Record<FeedbackStatus, string> = {
 	ARCHIVED: "Archived",
 };
 
+const TYPE_LABELS: Record<FeedbackType, string> = {
+	website: "Website",
+	event: "Event",
+	general: "General",
+};
+
 const STATUS_BADGE: Record<FeedbackStatus, string> = {
 	NEW: "border-sky-500/40 bg-sky-500/10 text-sky-800 dark:text-sky-300",
 	REVIEWED: "border-emerald-500/40 bg-emerald-500/10 text-emerald-800 dark:text-emerald-300",
@@ -75,7 +81,7 @@ function FeedbackCard({
 					{STATUS_LABELS[item.status]}
 				</span>
 				<span className={`${badgeBase} border-border ${textHeading}`}>
-					{item.type === "event" ? "Event" : "General"}
+					{TYPE_LABELS[item.type]}
 				</span>
 				{item.rating !== null && (
 					<span className={`${badgeBase} border-amber-500/40 bg-amber-500/10 ${textHeading}`}>
@@ -196,6 +202,7 @@ export default function AdminFeedbackSection() {
 							}}
 						>
 							<option value="">All types</option>
+							<option value="website">Website</option>
 							<option value="event">Event</option>
 							<option value="general">General</option>
 						</FormSelect>

@@ -1,7 +1,7 @@
 import { API_ROUTES_URL } from "@/app/constants";
 import { handleApiError } from "@/components/api/apiErrorHandling";
 
-export type FeedbackType = "event" | "general";
+export type FeedbackType = "website" | "event" | "general";
 export type FeedbackStatus = "NEW" | "REVIEWED" | "ARCHIVED";
 
 export const FEEDBACK_MESSAGE_MIN = 10;
