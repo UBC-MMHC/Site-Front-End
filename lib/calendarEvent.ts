@@ -277,3 +277,12 @@ function getEventTimestamp(ve: ICAL.Component): number {
 
 	return 0;
 }
+
+/** Whether the calendar has anything coming up; assumes yes if it can't be reached. */
+export async function hasUpcomingEvents(): Promise<boolean> {
+	try {
+		return (await getFutureCalendarEvents()).length > 0;
+	} catch {
+		return true;
+	}
+}

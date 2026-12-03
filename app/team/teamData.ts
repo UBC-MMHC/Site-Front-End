@@ -145,7 +145,17 @@ function profileScore(m: TeamMember): number {
 	);
 }
 
-/** Members with the fullest profiles first; ties keep the order listed above. */
+/** Shown first, in this order, wherever they appear; everyone else follows by profile. */
+export const LEAD_ORDER = ["Tanraj Sekhon", "Daniel Agapov", "Michael Moncrieffe"];
+
+function leadRank(m: TeamMember): number {
+	const i = LEAD_ORDER.indexOf(m.name);
+	return i === -1 ? LEAD_ORDER.length : i;
+}
+
+/** Leads first, then the fullest profiles; ties keep the order listed above. */
 export function sortByProfile(members: TeamMember[]): TeamMember[] {
-	return [...members].sort((a, b) => profileScore(b) - profileScore(a));
+	return [...members].sort(
+		(a, b) => leadRank(a) - leadRank(b) || profileScore(b) - profileScore(a)
+	);
 }

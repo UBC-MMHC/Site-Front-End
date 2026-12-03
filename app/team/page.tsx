@@ -6,7 +6,7 @@ import DarkPageShell from "@/components/layout/DarkPageShell";
 import PageHeader from "@/components/layout/PageHeader";
 import TeamMemberCard from "@/components/team/TeamMemberCard";
 import { pillOutline, pillPrimary, surfaceCard, textHeading, textMuted } from "@/lib/theme";
-import { sortByProfile, TEAM_GROUPS, TEAM_YEAR } from "./teamData";
+import { sortByProfile, TEAM_GROUPS } from "./teamData";
 
 export const metadata: Metadata = {
 	title: "Meet the Team",
@@ -115,7 +115,6 @@ export default function TeamPage() {
 			<main className="px-6 pt-28 pb-24">
 				<div className="mx-auto max-w-7xl">
 					<PageHeader
-						eyebrow={`${TEAM_YEAR} executive team`}
 						title="Meet the team"
 						description="MMHC is run by UBC students who care about men's mental health. Get to know the people behind our discussions, events, and community, and say hi at the next one."
 					/>

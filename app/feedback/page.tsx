@@ -19,7 +19,6 @@ export default async function FeedbackPage() {
 			<main className="px-4 pt-28 pb-24 sm:px-6">
 				<div className="max-w-wide mx-auto w-full min-w-0">
 					<PageHeader
-						eyebrow="Anonymous"
 						title="Share your feedback"
 						description="Tell us what worked, what didn't, and what you'd like to see next. It takes a minute, and you don't need to sign in."
 					/>

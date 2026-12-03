@@ -9,7 +9,7 @@ export function parseEventsView(value: unknown): EventsView {
 }
 
 const VIEWS = [
-	{ view: "list", label: "List", href: "/events", Icon: LayoutList },
+	{ view: "list", label: "List", href: "/events?view=list", Icon: LayoutList },
 	{ view: "month", label: "Month", href: "/events?view=month", Icon: CalendarDays },
 ] as const;
 

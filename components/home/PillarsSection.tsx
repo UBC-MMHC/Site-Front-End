@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { useEffect, useRef, useState, type ComponentType, type SVGProps } from "react";
 import { CommunityIcon, GritIcon, GrowthIcon } from "@/components/home/PillarIcons";
-import { accentIcon, accentLine, textHeading, textMuted } from "@/lib/theme";
+import { accentIcon, textHeading, textMuted } from "@/lib/theme";
 
 interface Pillar {
 	icon: ComponentType<SVGProps<SVGSVGElement>>;
@@ -50,7 +50,6 @@ const EASE = "ease-[cubic-bezier(0.22,1,0.36,1)]";
 function PillarCard({ pillar, index, inView }: { pillar: Pillar; index: number; inView: boolean }) {
 	const [flipped, setFlipped] = useState(false);
 	const Icon = pillar.icon;
-	const number = String(index + 1).padStart(2, "0");
 
 	return (
 		<li
@@ -85,16 +84,11 @@ function PillarCard({ pillar, index, inView }: { pillar: Pillar; index: number; 
 							className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-black/10"
 							aria-hidden
 						/>
-						<div className="absolute inset-x-0 top-0 flex items-center justify-between p-6 text-white/80">
-							<span className="font-mono text-sm tracking-widest">{number}</span>
-							<span className="text-xs font-medium tracking-widest uppercase">Pillar</span>
-						</div>
 						<div className="absolute inset-x-0 bottom-0 p-6 md:p-8">
 							<h3 className="text-4xl font-semibold tracking-tight text-white [text-shadow:0_2px_12px_rgba(0,0,0,0.5)] lg:text-5xl">
 								{pillar.title}
 							</h3>
 							<div className="mt-4 flex items-center gap-3 text-xs font-medium tracking-widest text-white/75 uppercase">
-								<span className="h-px w-8 bg-white/60" aria-hidden />
 								<span className="hidden [@media(hover:hover)]:inline">Hover to read</span>
 								<span className="[@media(hover:hover)]:hidden">Tap to read</span>
 							</div>
@@ -107,18 +101,10 @@ function PillarCard({ pillar, index, inView }: { pillar: Pillar; index: number; 
 							flipped ? "motion-reduce:opacity-100" : ""
 						}`}
 					>
-						<div
-							className="text-theme-watermark pointer-events-none absolute top-14 -right-5 text-[11rem] leading-none font-semibold opacity-70 select-none dark:opacity-40"
-							aria-hidden
-						>
-							{number}
-						</div>
 						<div className="relative flex items-center justify-between">
 							<Icon className={`h-10 w-10 ${accentIcon}`} />
-							<span className={`font-mono text-sm tracking-widest ${textMuted}`}>{number}</span>
 						</div>
 						<div className="relative mt-auto">
-							<div className={`mb-5 h-px w-10 ${accentLine}`} aria-hidden />
 							<h3 className={`mb-4 text-3xl font-semibold tracking-tight ${textHeading}`}>
 								{pillar.title}
 							</h3>

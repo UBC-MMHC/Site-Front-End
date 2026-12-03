@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 
 import EventTabs from "@/components/events/EventTabs";
+import { hasUpcomingEvents } from "@/lib/calendarEvent";
 import PastEventsGallery from "@/components/events/PastEventGallery";
 import DarkPageShell from "@/components/layout/DarkPageShell";
 import PageHeader from "@/components/layout/PageHeader";
@@ -46,7 +47,7 @@ export default async function PastEventsPage({
 						description={`A look back at ${pastEvents.length} events since ${firstYear}: discussions, runs, hikes, collabs and socials, with photos from our Instagram.`}
 					/>
 
-					<EventTabs active="past" />
+					<EventTabs active="past" noUpcoming={!(await hasUpcomingEvents())} />
 
 					<PastEventsGallery
 						events={pastEvents}

@@ -80,7 +80,6 @@ export default function ResourcesPage() {
 			<main className="px-6 pt-28 pb-24">
 				<div className="mx-auto max-w-7xl">
 					<PageHeader
-						eyebrow="Support"
 						title="Find the support that fits you"
 						description="You don't need to know exactly what you're looking for. Search verified resources for UBC and BC, or start with the free, immediate support below. We're a peer-support club, not a crisis service."
 					/>

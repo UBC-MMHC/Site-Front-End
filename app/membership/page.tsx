@@ -45,19 +45,13 @@ const benefits = [
 function MembershipBenefits({ className = "" }: { className?: string }) {
 	return (
 		<div className={className}>
-			<div className="mb-5 h-px w-8 rounded-full bg-zinc-600" />
 			<h2 className="text-fg-muted text-sm font-semibold tracking-wide uppercase">Benefits</h2>
 			<p className="text-fg-muted mt-1 mb-5 text-sm font-light">Your membership pays for itself.</p>
 			<div className="space-y-4">
 				{benefits.map((benefit) => (
 					<div key={benefit.title}>
-						<div className="flex items-center gap-2">
-							<span className="inline-block h-1.5 w-1.5 rounded-full bg-zinc-400" />
-							<h3 className="text-page-fg text-sm font-medium">{benefit.title}</h3>
-						</div>
-						<p className="text-fg-muted mt-0.5 pl-3.5 text-xs leading-relaxed">
-							{benefit.description}
-						</p>
+						<h3 className="text-page-fg text-sm font-medium">{benefit.title}</h3>
+						<p className="text-fg-muted mt-0.5 text-xs leading-relaxed">{benefit.description}</p>
 					</div>
 				))}
 			</div>
