@@ -74,6 +74,8 @@ export interface ArchiveEntry {
 	collaborator?: string;
 	/** Shown in small print on the expanded card. */
 	sourceNote?: string;
+	/** The session's Instagram graphic, saved under public/events/archive/. */
+	graphic?: { src: string; width: number; height: number; instagramUrl: string };
 }
 
 const FINAL_TAKEAWAY =
@@ -137,6 +139,12 @@ export const ARCHIVE_ENTRIES: ArchiveEntry[] = [
 		type: "journaling",
 		title: "Life Audit",
 		date: "2026-03-09",
+		graphic: {
+			src: "/events/archive/life-audit.jpg",
+			width: 720,
+			height: 900,
+			instagramUrl: "https://www.instagram.com/p/DVpCgvBD9cT/",
+		},
 		year: "2025/26",
 		themes: ["Purpose", "Discipline", "Reflection"],
 		summary:
@@ -173,6 +181,12 @@ export const ARCHIVE_ENTRIES: ArchiveEntry[] = [
 		type: "discussion",
 		title: "The Importance of Community",
 		date: "2026-03-02",
+		graphic: {
+			src: "/events/archive/importance-of-community.jpg",
+			width: 720,
+			height: 900,
+			instagramUrl: "https://www.instagram.com/p/DVZXiFxkqn9/",
+		},
 		year: "2025/26",
 		themes: ["Community", "Relationships"],
 		summary:
@@ -202,6 +216,12 @@ export const ARCHIVE_ENTRIES: ArchiveEntry[] = [
 		type: "book-talk",
 		title: "Book Talk: The Four Agreements",
 		date: "2026-02-23",
+		graphic: {
+			src: "/events/archive/four-agreements.jpg",
+			width: 720,
+			height: 900,
+			instagramUrl: "https://www.instagram.com/p/DVHe8-WEkEX/",
+		},
 		dateApprox: true,
 		year: "2025/26",
 		themes: ["Mindset", "Relationships"],
@@ -228,6 +248,12 @@ export const ARCHIVE_ENTRIES: ArchiveEntry[] = [
 		type: "discussion",
 		title: "Anxiety and Freedom",
 		date: "2026-02-02",
+		graphic: {
+			src: "/events/archive/anxiety-and-freedom.jpg",
+			width: 720,
+			height: 900,
+			instagramUrl: "https://www.instagram.com/p/DUPDiA5D11_/",
+		},
 		year: "2025/26",
 		themes: ["Philosophy", "Stress & anxiety"],
 		summary:
@@ -267,6 +293,12 @@ export const ARCHIVE_ENTRIES: ArchiveEntry[] = [
 		type: "book-talk",
 		title: "Book Talk: The Daily Stoic",
 		date: "2026-01-26",
+		graphic: {
+			src: "/events/archive/daily-stoic.jpg",
+			width: 720,
+			height: 900,
+			instagramUrl: "https://www.instagram.com/p/DT8tvdpEoNw/",
+		},
 		year: "2025/26",
 		themes: ["Philosophy", "Resilience"],
 		summary:
@@ -287,6 +319,12 @@ export const ARCHIVE_ENTRIES: ArchiveEntry[] = [
 		type: "discussion",
 		title: "Fear of Failure",
 		date: "2026-01-19",
+		graphic: {
+			src: "/events/archive/fear-of-failure.jpg",
+			width: 720,
+			height: 900,
+			instagramUrl: "https://www.instagram.com/p/DTlw_YukobQ/",
+		},
 		year: "2025/26",
 		themes: ["Resilience", "Mindset"],
 		summary:
@@ -318,6 +356,12 @@ export const ARCHIVE_ENTRIES: ArchiveEntry[] = [
 		type: "discussion",
 		title: "Being Authentic",
 		date: "2025-11-24",
+		graphic: {
+			src: "/events/archive/being-authentic.jpg",
+			width: 720,
+			height: 900,
+			instagramUrl: "https://www.instagram.com/p/DRbCNdfEdbI/",
+		},
 		year: "2025/26",
 		themes: ["Authenticity", "Relationships"],
 		summary:
@@ -337,6 +381,12 @@ export const ARCHIVE_ENTRIES: ArchiveEntry[] = [
 		type: "discussion",
 		title: "Finding Purpose and Meaning",
 		date: "2025-11-17",
+		graphic: {
+			src: "/events/archive/finding-purpose-and-meaning.jpg",
+			width: 720,
+			height: 900,
+			instagramUrl: "https://www.instagram.com/p/DRIf1BTEq7S/",
+		},
 		year: "2025/26",
 		themes: ["Purpose", "Philosophy", "Resilience"],
 		summary:
@@ -375,6 +425,12 @@ export const ARCHIVE_ENTRIES: ArchiveEntry[] = [
 		type: "journaling",
 		title: "Journaling Through Setbacks",
 		date: "2025-11-03",
+		graphic: {
+			src: "/events/archive/journaling-through-setbacks.jpg",
+			width: 720,
+			height: 900,
+			instagramUrl: "https://www.instagram.com/p/DQkYVcNkhxw/",
+		},
 		dateApprox: true,
 		year: "2025/26",
 		collaborator: "UBC PSC",
@@ -485,6 +541,12 @@ export const ARCHIVE_ENTRIES: ArchiveEntry[] = [
 		type: "discussion",
 		title: "Conquering Overthinking",
 		date: "2025-10-20",
+		graphic: {
+			src: "/events/archive/conquering-overthinking.jpg",
+			width: 720,
+			height: 900,
+			instagramUrl: "https://www.instagram.com/p/DQAxL7ej5mh/",
+		},
 		year: "2025/26",
 		themes: ["Mindset", "Stress & anxiety"],
 		summary:
@@ -623,6 +685,12 @@ export const ARCHIVE_ENTRIES: ArchiveEntry[] = [
 		type: "discussion",
 		title: "Developing Discipline",
 		date: "2025-09-15",
+		graphic: {
+			src: "/events/archive/developing-discipline.jpg",
+			width: 720,
+			height: 720,
+			instagramUrl: "https://www.instagram.com/p/DOm9bgtDqIy/",
+		},
 		year: "2025/26",
 		themes: ["Discipline"],
 		summary:
@@ -719,6 +787,12 @@ export const ARCHIVE_ENTRIES: ArchiveEntry[] = [
 		type: "discussion",
 		title: "The Power of Reflection",
 		date: "2025-03-31",
+		graphic: {
+			src: "/events/archive/power-of-reflection.jpg",
+			width: 720,
+			height: 720,
+			instagramUrl: "https://www.instagram.com/p/DHw1WtwShF0/",
+		},
 		year: "2024/25",
 		themes: ["Reflection", "Purpose"],
 		summary:
@@ -748,6 +822,12 @@ export const ARCHIVE_ENTRIES: ArchiveEntry[] = [
 		type: "discussion",
 		title: "Epictetus: Stoicism in Action",
 		date: "2025-03-25",
+		graphic: {
+			src: "/events/archive/epictetus-stoicism-in-action.jpg",
+			width: 720,
+			height: 720,
+			instagramUrl: "https://www.instagram.com/p/DHgzkNySBio/",
+		},
 		year: "2024/25",
 		themes: ["Philosophy", "Resilience"],
 		summary:
@@ -787,6 +867,12 @@ export const ARCHIVE_ENTRIES: ArchiveEntry[] = [
 		type: "discussion",
 		title: "Rewiring Rewards: How to Earn Your Dopamine",
 		date: "2025-03-11",
+		graphic: {
+			src: "/events/archive/earn-your-dopamine.jpg",
+			width: 720,
+			height: 720,
+			instagramUrl: "https://www.instagram.com/p/DG9gJc0vVlB/",
+		},
 		year: "2024/25",
 		themes: ["Health", "Discipline"],
 		summary:
@@ -819,6 +905,12 @@ export const ARCHIVE_ENTRIES: ArchiveEntry[] = [
 		type: "discussion",
 		title: "Meditations: Master Yourself",
 		date: "2025-03-04",
+		graphic: {
+			src: "/events/archive/meditations-master-yourself.jpg",
+			width: 720,
+			height: 720,
+			instagramUrl: "https://www.instagram.com/p/DGq1r9ky8We/",
+		},
 		year: "2024/25",
 		themes: ["Philosophy", "Purpose"],
 		summary:
@@ -841,6 +933,12 @@ export const ARCHIVE_ENTRIES: ArchiveEntry[] = [
 		type: "discussion",
 		title: "Navigating Relationships",
 		date: "2025-02-25",
+		graphic: {
+			src: "/events/archive/navigating-relationships.jpg",
+			width: 720,
+			height: 720,
+			instagramUrl: "https://www.instagram.com/p/DGZnzeoRCow/",
+		},
 		year: "2024/25",
 		themes: ["Relationships", "Self-esteem"],
 		summary:
@@ -871,6 +969,12 @@ export const ARCHIVE_ENTRIES: ArchiveEntry[] = [
 		type: "discussion",
 		title: "How to Stop Overthinking",
 		date: "2025-01-28",
+		graphic: {
+			src: "/events/archive/how-to-stop-overthinking.jpg",
+			width: 720,
+			height: 720,
+			instagramUrl: "https://www.instagram.com/p/DFMOYifPTkp/",
+		},
 		year: "2024/25",
 		themes: ["Mindset", "Stress & anxiety"],
 		summary:
@@ -901,6 +1005,12 @@ export const ARCHIVE_ENTRIES: ArchiveEntry[] = [
 		type: "discussion",
 		title: "Learn to Be Yourself",
 		date: "2025-01-21",
+		graphic: {
+			src: "/events/archive/learn-to-be-yourself.jpg",
+			width: 720,
+			height: 720,
+			instagramUrl: "https://www.instagram.com/p/DFBLwygy7MY/",
+		},
 		year: "2024/25",
 		themes: ["Authenticity", "Self-esteem"],
 		summary:
@@ -933,6 +1043,12 @@ export const ARCHIVE_ENTRIES: ArchiveEntry[] = [
 		type: "discussion",
 		title: "Open Up: Become a Better Man",
 		date: "2025-01-14",
+		graphic: {
+			src: "/events/archive/open-up-winter-2025.jpg",
+			width: 720,
+			height: 720,
+			instagramUrl: "https://www.instagram.com/p/DEqTX4Pyrgl/",
+		},
 		year: "2024/25",
 		themes: ["Authenticity", "Relationships", "Philosophy", "Reflection"],
 		summary:
@@ -984,6 +1100,12 @@ export const ARCHIVE_ENTRIES: ArchiveEntry[] = [
 		type: "discussion",
 		title: "Quote Unquote: Exploring Perspectives",
 		date: "2024-12-03",
+		graphic: {
+			src: "/events/archive/quote-unquote.jpg",
+			width: 720,
+			height: 720,
+			instagramUrl: "https://www.instagram.com/p/DDD-cJwRCX-/",
+		},
 		year: "2024/25",
 		themes: ["Philosophy", "Mindset"],
 		summary:
@@ -1009,6 +1131,12 @@ export const ARCHIVE_ENTRIES: ArchiveEntry[] = [
 		type: "discussion",
 		title: "Matching Actions to Words",
 		date: "2024-11-26",
+		graphic: {
+			src: "/events/archive/matching-actions-to-words.jpg",
+			width: 720,
+			height: 720,
+			instagramUrl: "https://www.instagram.com/p/DCui0f4zuoJ/",
+		},
 		year: "2024/25",
 		themes: ["Discipline", "Authenticity"],
 		summary:
