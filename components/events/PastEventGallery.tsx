@@ -225,6 +225,14 @@ export default function PastEventsGallery({
 		return [...byYear.entries()];
 	}, [filtered]);
 
+	// Chip counts follow the year filter so they always match what clicking shows.
+	const countFor = (item: CategoryFilter) =>
+		events.filter(
+			(event) =>
+				(item === ALL_CATEGORIES || event.category === item) &&
+				(year === ALL_YEARS || yearOf(event.date) === year)
+		).length;
+
 	function selectCategory(next: CategoryFilter) {
 		setCategory(next);
 		updateUrl(next, year);
@@ -259,18 +267,12 @@ export default function PastEventsGallery({
 							aria-pressed={category === item}
 							className={chip(category === item)}
 						>
-							{item}
+							{item} <span className="opacity-60">({countFor(item as CategoryFilter)})</span>
 						</button>
 					))}
 				</div>
 
-				<div className="flex flex-wrap items-center justify-between gap-4">
-					<p className={`text-sm ${textMuted}`} aria-live="polite">
-						Showing {filtered.length} event{filtered.length === 1 ? "" : "s"}
-						{category !== ALL_CATEGORIES ? ` in ${category}` : ""}
-						{year !== ALL_YEARS ? ` from ${year}` : ""}
-					</p>
-
+				<div className="flex flex-wrap items-center justify-end gap-4">
 					<label className={`flex items-center gap-3 text-sm ${textMuted}`}>
 						Year
 						<select

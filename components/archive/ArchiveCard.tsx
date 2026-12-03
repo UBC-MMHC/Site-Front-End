@@ -262,13 +262,10 @@ function KeyIdeas({
 				<Lightbulb className="text-theme-accent-muted h-3.5 w-3.5" aria-hidden />
 				{title}
 			</h4>
-			<ul className="mt-3 space-y-2">
+			<ul className="mt-3 list-disc space-y-2 pl-5">
 				{ideas.map((idea) => (
-					<li key={idea} className={`flex gap-3 text-sm leading-relaxed ${textMuted}`}>
-						<span className="bg-theme-line mt-2 h-1.5 w-1.5 shrink-0 rounded-full" aria-hidden />
-						<span>
-							<Highlight text={idea} terms={terms} />
-						</span>
+					<li key={idea} className={`text-sm leading-relaxed ${textMuted}`}>
+						<Highlight text={idea} terms={terms} />
 					</li>
 				))}
 			</ul>
@@ -292,7 +289,6 @@ function PromptItem({
 	onCopy: () => void;
 }) {
 	const showGroup = prompt.group && prompt.group !== previousGroup;
-	const number = String(index + 1).padStart(2, "0");
 	return (
 		<li className="border-border/70 border-t first:border-t-0">
 			{showGroup && (
@@ -301,12 +297,6 @@ function PromptItem({
 				</p>
 			)}
 			<div className="relative py-3.5 sm:flex sm:gap-4 sm:pr-12">
-				<span
-					className="text-theme-accent-muted hidden w-6 shrink-0 pt-0.5 text-xs font-semibold tabular-nums sm:block"
-					aria-hidden
-				>
-					{number}
-				</span>
 				<div className="min-w-0 flex-1">
 					<button
 						type="button"
@@ -328,12 +318,6 @@ function PromptItem({
 						</p>
 					)}
 					<p className={`text-[15px] leading-relaxed ${textHeading}`}>
-						<span
-							className="text-theme-accent-muted mr-2 text-xs font-semibold tabular-nums sm:hidden"
-							aria-hidden
-						>
-							{number}
-						</span>
 						<Highlight text={prompt.text} terms={terms} />
 					</p>
 					{prompt.followUp && (

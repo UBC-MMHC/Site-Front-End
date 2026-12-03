@@ -2,6 +2,7 @@
 
 import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
+import ThemeToggle from "@/components/ThemeToggle";
 import Image from "next/image";
 import { usePathname, useRouter } from "next/navigation";
 import { useAuth } from "@/contexts/AuthContext";
@@ -205,6 +206,7 @@ export default function Navbar({ previews = {} }: { previews?: Record<string, Na
 				</div>
 
 				<div className="hidden items-center gap-3 md:flex">
+					<ThemeToggle />
 					{isLoading ? null : isLoggedIn ? (
 						<button
 							type="button"
@@ -231,7 +233,8 @@ export default function Navbar({ previews = {} }: { previews?: Record<string, Na
 					)}
 				</div>
 
-				<div className="flex items-center md:hidden">
+				<div className="flex items-center gap-2 md:hidden">
+					<ThemeToggle />
 					<button
 						ref={mobileMenuButtonRef}
 						type="button"

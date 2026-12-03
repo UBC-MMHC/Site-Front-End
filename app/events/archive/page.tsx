@@ -3,13 +3,15 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, HeartHandshake } from "lucide-react";
 import EventTabs from "@/components/events/EventTabs";
+import { hasUpcomingEvents } from "@/lib/calendarEvent";
 import DarkPageShell from "@/components/layout/DarkPageShell";
 import PageHeader from "@/components/layout/PageHeader";
 import ArchiveBrowser, { ArchiveBrowserFromUrl } from "@/components/archive/ArchiveBrowser";
 import { focusRing } from "@/components/archive/ArchiveUi";
-import { TOTAL_PROMPTS } from "@/components/archive/archiveUtils";
 import { pillOutline, surfaceCard, textHeading, textMuted } from "@/lib/theme";
-import { ARCHIVE_ENTRIES } from "./archiveData";
+
+// Re-check the calendar hourly so the Upcoming tab reflects new events.
+export const revalidate = 3600;
 
 export const metadata: Metadata = {
 	title: "Discussions & Journaling Archive",
@@ -17,56 +19,34 @@ export const metadata: Metadata = {
 		"Every topic and prompt from UBC MMHC's weekly discussions, journaling workshops and book talks, searchable and filterable by theme and year.",
 };
 
-const count = (type: string) => ARCHIVE_ENTRIES.filter((e) => e.type === type).length;
-
-const STATS = [
-	{ value: count("discussion"), label: "discussions" },
-	{ value: count("journaling"), label: "journaling sessions" },
-	{ value: count("book-talk"), label: "book talks" },
-	{ value: TOTAL_PROMPTS, label: "prompts" },
-];
-
 const GROUND_RULES = [
 	{
 		title: "Not a debate",
-		body: "There’s no single right answer in self-improvement. We pool perspectives, because what works for one person may not work for another.",
+		body: "No single right answer. What works for one person may not for another.",
 	},
 	{
 		title: "Action over rumination",
-		body: "Naming a struggle takes courage. Then we look for a next step, because finding what we can control is what gives us agency.",
+		body: "Name the struggle, then find a next step you can control.",
 	},
 	{
 		title: "Listening counts",
-		body: "Listening matters as much as sharing. What’s said in the group stays there, and anyone can pass on a question.",
+		body: "Listening matters as much as sharing. What’s said here stays here, and anyone can pass.",
 	},
 ];
 
-export default function DiscussionArchivePage() {
+export default async function DiscussionArchivePage() {
 	return (
 		<DarkPageShell>
 			<main className="px-6 pt-28 pb-24">
 				<div className="mx-auto max-w-7xl">
-					<EventTabs active="archive" />
+					<EventTabs active="archive" noUpcoming={!(await hasUpcomingEvents())} />
 
 					<div className="mb-12 grid gap-10 md:mb-16 lg:grid-cols-[minmax(0,1fr)_22rem] lg:items-start lg:gap-16">
 						<div>
 							<PageHeader
-								eyebrow="Archive"
 								title="Discussions & Journaling Archive"
-								description="Every topic and prompt from our weekly discussions, journaling workshops and book talks. Revisit a session, bring a question to a friend, or sit down and journal on your own."
+								description="Every topic and prompt from our discussions, journaling workshops and book talks."
 							/>
-							<dl className="-mt-4 grid grid-cols-2 gap-x-6 gap-y-5 sm:flex sm:flex-wrap sm:gap-x-10 md:-mt-6">
-								{STATS.map((stat) => (
-									<div key={stat.label} className="flex flex-col-reverse">
-										<dt className={`text-sm ${textMuted}`}>{stat.label}</dt>
-										<dd
-											className={`text-3xl font-semibold tracking-tight tabular-nums md:text-4xl ${textHeading}`}
-										>
-											{stat.value}
-										</dd>
-									</div>
-								))}
-							</dl>
 						</div>
 
 						<aside aria-labelledby="ground-rules-heading" className={`p-6 lg:mt-12 ${surfaceCard}`}>
@@ -76,22 +56,16 @@ export default function DiscussionArchivePage() {
 							>
 								How our discussions work
 							</h2>
-							<ol className="mt-4 space-y-4">
-								{GROUND_RULES.map((rule, i) => (
-									<li key={rule.title} className="flex gap-3">
-										<span
-											className="text-theme-accent-muted pt-0.5 text-xs font-semibold tabular-nums"
-											aria-hidden
-										>
-											0{i + 1}
-										</span>
+							<ul className="mt-4 space-y-4">
+								{GROUND_RULES.map((rule) => (
+									<li key={rule.title}>
 										<div>
 											<p className={`text-sm font-semibold ${textHeading}`}>{rule.title}</p>
 											<p className={`mt-1 text-sm leading-relaxed ${textMuted}`}>{rule.body}</p>
 										</div>
 									</li>
 								))}
-							</ol>
+							</ul>
 						</aside>
 					</div>
 
