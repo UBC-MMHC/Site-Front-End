@@ -1,6 +1,7 @@
 "use client";
 
 import { useId, useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight, Check, ChevronDown, Copy, Lightbulb } from "lucide-react";
 import type { ArchiveEntry, ArchiveTheme } from "@/app/events/archive/archiveData";
@@ -133,6 +134,25 @@ export default function ArchiveCard({
 							);
 						})}
 					</ul>
+
+					{entry.graphic && (
+						<a
+							href={entry.graphic.instagramUrl}
+							target="_blank"
+							rel="noopener noreferrer"
+							className={`border-border mt-5 block max-w-[16rem] overflow-hidden rounded-xl border transition-opacity hover:opacity-90 ${focusRing}`}
+						>
+							<Image
+								src={entry.graphic.src}
+								width={entry.graphic.width}
+								height={entry.graphic.height}
+								alt={`Instagram graphic for ${entry.title}`}
+								sizes="16rem"
+								className="h-auto w-full"
+							/>
+							<span className="sr-only"> (opens the Instagram post)</span>
+						</a>
+					)}
 				</div>
 
 				<div className="xl:col-start-2 xl:row-span-2 xl:row-start-1">
