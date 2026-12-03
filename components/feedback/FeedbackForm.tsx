@@ -15,25 +15,38 @@ import {
 	FormCard,
 	FormField,
 	FormInput,
-	FormSelect,
 	FormSubmitButton,
 	formHintClass,
 	formInputClass,
 	formLabelClass,
 } from "@/components/ui/form";
-import type { FeedbackEventOption } from "@/lib/feedbackEvents";
 import { pillOutline, textHeading, textMuted } from "@/lib/theme";
 
-const OTHER_EVENT = "__other__";
-
 const TYPE_OPTIONS: { value: FeedbackType; label: string; hint: string }[] = [
+	{ value: "website", label: "The website", hint: "Bugs, links, ideas" },
 	{ value: "event", label: "An event", hint: "Something we ran" },
-	{ value: "general", label: "General suggestion", hint: "Ideas for the club" },
+	{ value: "general", label: "The club", hint: "General suggestions" },
 ];
 
 const RATING_LABELS = ["Poor", "Fair", "Okay", "Good", "Great"];
+const WEBSITE_RATING_LABELS = ["Difficult", "Tricky", "Okay", "Easy", "Very easy"];
 
-type FieldErrors = Partial<Record<"type" | "message", string>>;
+const MESSAGE_COPY: Record<FeedbackType, { label: string; placeholder: string }> = {
+	website: {
+		label: "What should we fix or add?",
+		placeholder: "e.g. The events page cuts off on mobile, or I couldn't find the resources page…",
+	},
+	event: {
+		label: "Your feedback",
+		placeholder: "What worked, what didn't, what you'd like to see next…",
+	},
+	general: {
+		label: "Your feedback",
+		placeholder: "Ideas for events, programming, or the club…",
+	},
+};
+
+type FieldErrors = Partial<Record<"message", string>>;
 
 /** Radio rendered as a selectable card/pill; the input stays focusable for keyboard users. */
 const choiceClass =
@@ -41,10 +54,9 @@ const choiceClass =
 
 const errorTextClass = "mt-1.5 text-xs text-red-600 dark:text-red-400";
 
-export default function FeedbackForm({ recentEvents }: { recentEvents: FeedbackEventOption[] }) {
-	const [type, setType] = useState<FeedbackType | "">("");
-	const [eventChoice, setEventChoice] = useState("");
-	const [otherEvent, setOtherEvent] = useState("");
+export default function FeedbackForm() {
+	const [type, setType] = useState<FeedbackType>("website");
+	const [eventName, setEventName] = useState("");
 	const [rating, setRating] = useState<number | null>(null);
 	const [message, setMessage] = useState("");
 	const [website, setWebsite] = useState("");
@@ -54,7 +66,6 @@ export default function FeedbackForm({ recentEvents }: { recentEvents: FeedbackE
 	const [isSending, setIsSending] = useState(false);
 	const [isSent, setIsSent] = useState(false);
 
-	const typeGroupRef = useRef<HTMLInputElement>(null);
 	const messageRef = useRef<HTMLTextAreaElement>(null);
 	const successHeadingRef = useRef<HTMLHeadingElement>(null);
 
@@ -63,12 +74,19 @@ export default function FeedbackForm({ recentEvents }: { recentEvents: FeedbackE
 	}, [isSent]);
 
 	const trimmedLength = message.trim().length;
-	const hasEventPicker = recentEvents.length > 0;
-	const showOtherEventInput = !hasEventPicker || eventChoice === OTHER_EVENT;
+
+	const ratingLegend =
+		type === "website"
+			? "How easy is the site to use?"
+			: type === "general"
+				? "How are we doing overall?"
+				: "How was it?";
+	const ratingLabels = type === "website" ? WEBSITE_RATING_LABELS : RATING_LABELS;
+	const ratingHint = type === "website" ? "1 = difficult, 5 = easy" : "1 = poor, 5 = great";
+	const messageCopy = MESSAGE_COPY[type];
 
 	const validate = (): FieldErrors => {
 		const next: FieldErrors = {};
-		if (!type) next.type = "Choose what your feedback is about.";
 		if (trimmedLength < FEEDBACK_MESSAGE_MIN) {
 			next.message =
 				trimmedLength === 0
@@ -81,9 +99,8 @@ export default function FeedbackForm({ recentEvents }: { recentEvents: FeedbackE
 	};
 
 	const resetForm = () => {
-		setType("");
-		setEventChoice("");
-		setOtherEvent("");
+		setType("website");
+		setEventName("");
 		setRating(null);
 		setMessage("");
 		setWebsite("");
@@ -100,27 +117,18 @@ export default function FeedbackForm({ recentEvents }: { recentEvents: FeedbackE
 		setSubmitError(null);
 		const nextErrors = validate();
 		setErrors(nextErrors);
-		const errorCount = Object.keys(nextErrors).length;
-		if (errorCount > 0) {
-			setStatus(
-				errorCount === 1 ? "Please fix 1 field to continue." : `Please fix ${errorCount} fields.`
-			);
-			if (nextErrors.type) typeGroupRef.current?.focus();
-			else messageRef.current?.focus();
+		if (Object.keys(nextErrors).length > 0) {
+			setStatus("Please fix the feedback field below.");
+			messageRef.current?.focus();
 			return;
 		}
-
-		const eventName =
-			type === "event"
-				? (showOtherEventInput ? otherEvent.trim() : eventChoice) || undefined
-				: undefined;
 
 		setIsSending(true);
 		setStatus("Sending your feedback…");
 		try {
 			await submitFeedback({
-				type: type as FeedbackType,
-				eventName,
+				type,
+				eventName: type === "event" ? eventName.trim() || undefined : undefined,
 				rating: rating ?? undefined,
 				message: message.trim(),
 				website,
@@ -196,24 +204,17 @@ export default function FeedbackForm({ recentEvents }: { recentEvents: FeedbackE
 					/>
 				</div>
 
-				<fieldset
-					aria-describedby={errors.type ? "feedback-type-error" : undefined}
-					disabled={isSending}
-				>
+				<fieldset disabled={isSending}>
 					<legend className={formLabelClass}>What&apos;s this about?</legend>
-					<div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-						{TYPE_OPTIONS.map((option, index) => (
+					<div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+						{TYPE_OPTIONS.map((option) => (
 							<label key={option.value} className="relative block">
 								<input
-									ref={index === 0 ? typeGroupRef : undefined}
 									type="radio"
 									name="type"
 									value={option.value}
 									checked={type === option.value}
-									onChange={() => {
-										setType(option.value);
-										setErrors((prev) => ({ ...prev, type: undefined }));
-									}}
+									onChange={() => setType(option.value)}
 									className="peer sr-only"
 								/>
 								<span className={choiceClass}>
@@ -223,61 +224,35 @@ export default function FeedbackForm({ recentEvents }: { recentEvents: FeedbackE
 							</label>
 						))}
 					</div>
-					{errors.type && (
-						<p id="feedback-type-error" className={errorTextClass}>
-							{errors.type}
-						</p>
-					)}
 				</fieldset>
 
 				{type === "event" && (
-					<div className="space-y-4">
-						{hasEventPicker && (
-							<FormField label="Which event?" htmlFor="feedback-event" optional>
-								<FormSelect
-									id="feedback-event"
-									value={eventChoice}
-									onChange={(e) => setEventChoice(e.target.value)}
-									disabled={isSending}
-								>
-									<option value="">Choose a recent event</option>
-									{recentEvents.map((event) => (
-										<option key={event.value} value={event.value}>
-											{event.label}
-										</option>
-									))}
-									<option value={OTHER_EVENT}>Other / not listed</option>
-								</FormSelect>
-							</FormField>
-						)}
-						{showOtherEventInput && (
-							<FormField
-								label={hasEventPicker ? "Event name" : "Which event?"}
-								htmlFor="feedback-event-name"
-								optional
-							>
-								<FormInput
-									id="feedback-event-name"
-									type="text"
-									value={otherEvent}
-									onChange={(e) => setOtherEvent(e.target.value)}
-									maxLength={FEEDBACK_EVENT_NAME_MAX}
-									disabled={isSending}
-									placeholder="e.g. Journaling night"
-									autoComplete="off"
-								/>
-							</FormField>
-						)}
-					</div>
+					<FormField
+						label="Which event?"
+						htmlFor="feedback-event-name"
+						hint="Type the event name, or leave it blank."
+						optional
+					>
+						<FormInput
+							id="feedback-event-name"
+							type="text"
+							value={eventName}
+							onChange={(e) => setEventName(e.target.value)}
+							maxLength={FEEDBACK_EVENT_NAME_MAX}
+							disabled={isSending}
+							placeholder="e.g. Journaling night"
+							autoComplete="off"
+						/>
+					</FormField>
 				)}
 
 				<fieldset disabled={isSending}>
 					<legend className={formLabelClass}>
-						{type === "general" ? "How are we doing overall?" : "How was it?"}
+						{ratingLegend}
 						<span className="font-normal text-zinc-500"> (optional)</span>
 					</legend>
 					<div className="flex flex-wrap items-center gap-2">
-						{RATING_LABELS.map((label, index) => {
+						{RATING_LABELS.map((_, index) => {
 							const value = index + 1;
 							return (
 								<label key={value} className="relative">
@@ -293,7 +268,7 @@ export default function FeedbackForm({ recentEvents }: { recentEvents: FeedbackE
 										className={`${choiceClass} !h-11 !w-11 items-center justify-center !rounded-full !px-0 !py-0 text-sm font-semibold ${textHeading} peer-checked:!bg-pill peer-checked:!text-pill-fg`}
 									>
 										{value}
-										<span className="sr-only"> out of 5, {label.toLowerCase()}</span>
+										<span className="sr-only"> out of 5, {ratingLabels[index].toLowerCase()}</span>
 									</span>
 								</label>
 							);
@@ -309,13 +284,13 @@ export default function FeedbackForm({ recentEvents }: { recentEvents: FeedbackE
 						)}
 					</div>
 					<p className={formHintClass} aria-hidden>
-						1 = poor, 5 = great
+						{ratingHint}
 					</p>
 				</fieldset>
 
 				<div>
 					<label htmlFor="feedback-message" className={formLabelClass}>
-						Your feedback
+						{messageCopy.label}
 					</label>
 					<textarea
 						id="feedback-message"
@@ -331,7 +306,7 @@ export default function FeedbackForm({ recentEvents }: { recentEvents: FeedbackE
 						required
 						aria-invalid={errors.message ? true : undefined}
 						aria-describedby={`feedback-message-hint${errors.message ? " feedback-message-error" : ""}`}
-						placeholder="What worked, what didn't, what you'd like to see next…"
+						placeholder={messageCopy.placeholder}
 						className={`${formInputClass} min-h-40 resize-y leading-relaxed ${
 							errors.message ? "!border-red-500 dark:!border-red-400" : ""
 						}`}
