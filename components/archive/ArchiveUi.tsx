@@ -7,6 +7,9 @@ import { escapeRegExp } from "./archiveUtils";
 export const focusRing =
 	"focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-theme-focus focus-visible:ring-offset-2 focus-visible:ring-offset-page";
 
+/** Keeps the smaller count digits on the same visual centre line as the filter label. */
+export const countAlignment = "translate-y-[1.5px]";
+
 export const TYPE_STYLES: Record<ArchiveType, { badge: string; dot: string }> = {
 	discussion: {
 		badge:

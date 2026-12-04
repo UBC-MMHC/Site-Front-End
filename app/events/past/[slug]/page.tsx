@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight, CalendarDays, Instagram, MapPin, Users } from "lucide-react";
 
+import DiscussionArchiveLink from "@/components/events/DiscussionArchiveLink";
 import InstagramReel from "@/components/events/InstagramReel";
 import PhotoCarousel from "@/components/events/PhotoCarousel";
 import DarkPageShell from "@/components/layout/DarkPageShell";
@@ -140,6 +141,8 @@ export default async function PastEventPage({ params }: Props) {
 									/>
 								)
 							)}
+
+							<DiscussionArchiveLink archive={event.discussionArchive} />
 
 							<section aria-labelledby="about-event" className="space-y-4">
 								<h2 id="about-event" className={`text-xl font-semibold ${textHeading}`}>
