@@ -41,6 +41,11 @@ export interface PastEvent {
 	reel?: { shortcode: string; poster?: string };
 	/** For recurring series (e.g. a term of weekly discussions): each session's date and topic. */
 	sessions?: { date: string; title: string; instagramUrl?: string }[];
+	/**
+	 * Where to find this series' prompts on the Discussions & Journaling page.
+	 * Set `year` when the series is archived; use `note` when it is not.
+	 */
+	discussionArchive?: { year?: string; note?: string };
 }
 
 function toDate(date: string): Date {

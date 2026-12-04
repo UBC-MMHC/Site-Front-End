@@ -74,14 +74,120 @@ export interface ArchiveEntry {
 	collaborator?: string;
 	/** Shown in small print on the expanded card. */
 	sourceNote?: string;
-	/** The session's Instagram graphic, saved under public/events/archive/. */
-	graphic?: { src: string; width: number; height: number; instagramUrl: string };
+	/** The session's cover graphic, saved under public/. */
+	graphic?: { src: string; width: number; height: number; instagramUrl?: string };
 }
 
 const FINAL_TAKEAWAY =
 	"Going in a circle: what is one key takeaway you got from today's discussion? How will you apply it in your life?";
 
 export const ARCHIVE_ENTRIES: ArchiveEntry[] = [
+	// ───────────────────────────── 2026/27 ─────────────────────────────
+	{
+		slug: "naming-wins-and-losses",
+		type: "discussion",
+		title: "Naming Wins and Losses",
+		date: "2026-11-04",
+		year: "2026/27",
+		graphic: {
+			src: "/events/past/discussions-fall-2026/03.jpg",
+			width: 1600,
+			height: 1600,
+		},
+		themes: ["Mindset", "Resilience", "Self-esteem"],
+		summary:
+			"A discussion about why losses stay with us longer than wins, how negativity bias shapes our decisions and self-esteem, and how naming an emotion can help us respond to it with more clarity.",
+		keyIdeas: [
+			"Negativity bias: our emotional response to a loss usually outweighs our response to a win.",
+			"A $20 found is quickly forgotten, while a $20 lost stays vivid. The same asymmetry shows up in how we replay wins and losses.",
+			"Negativity bias can make us cautious and help us learn from mistakes, but too much of it keeps us dwelling on the negative, lowering self-esteem and leading to poorer decisions.",
+			"Affect labeling: name the emotion attached to a situation. Situation + emotion = labeled feeling (for example, midterms + fear = anxious).",
+		],
+		prompts: [
+			"What is one winning moment that you’re really proud of to this day?",
+			"What is one losing moment that you think about often and comfortable enough for you to share?",
+			"Think of a really big win that you’ve had for the month of October. Think of a relatively small loss you’ve had this week so far. Which of them would you be thinking in the back of your head more often?",
+			{
+				group: "Interactive Activity! (Labeling)",
+				text: "While going around… What patterns are you noticing within the group? Is there a general explanation we can use to determine ‘wins’ and ‘losses’?",
+			},
+			"Reflect on a time when you were impacted by a huge loss but needed to push your response back to deal with other responsibilities. How did you navigate through it? Was it helpful or harmful?",
+			"Reflect on a moment where labeling a feeling you’re experiencing has helped or could help you. What kind of names did or could you make with it?",
+		],
+		resources: [
+			{
+				label: "Session slides",
+				href: "/archive/2026-27/naming-wins-and-losses.pdf",
+				note: "PDF",
+			},
+		],
+	},
+	{
+		slug: "reimagining-change",
+		type: "discussion",
+		title: "Reimagining Change",
+		date: "2026-10-21",
+		year: "2026/27",
+		graphic: {
+			src: "/events/past/discussions-fall-2026/covers/reimagining-change.png",
+			width: 2380,
+			height: 2380,
+		},
+		themes: ["Mindset", "Resilience", "Reflection"],
+		summary:
+			"A discussion about change: the parts of ourselves we're afraid to lose, the comfort zones we return to, and whether we can grow through change rather than just recover from it.",
+		prompts: [
+			{
+				group: "Concept-Related Questions",
+				text: "What is one part of yourself that you're afraid will change? Why is it important to you for it to stay constant?",
+			},
+			"Think of a time where you had to consciously change yourself for a situation. Why did you do so? How did it affect you over time?",
+			"Imagine you are not in this discussion but in your comfort zone. What does it look like? Where would you be? Imagine the small details that would feel missing without it. Was it the same place you had in mind when you were younger?",
+			"Do you think humanity will ever be able to ‘decode’ our brain to change our fearful response to change? If so, why would it be useful to you? If not, why would you want to stay fearful?",
+			"Do you think you are antifragile? Describe a moment where you think you have already applied the concept of antifragility.",
+			"Is being resilient to change the same as being antifragile to change? How would you describe the two perspectives in the situation you described from the last prompt?",
+		],
+		resources: [
+			{
+				label: "Session prompts",
+				href: "/archive/2026-27/reimagining-change.pdf",
+				note: "PDF",
+			},
+		],
+	},
+	{
+		slug: "the-mind-in-music",
+		type: "discussion",
+		title: "The Mind in Music",
+		term: "Fall 2026",
+		year: "2026/27",
+		graphic: {
+			src: "/events/past/discussions-fall-2026/02.jpg",
+			width: 1600,
+			height: 1600,
+		},
+		themes: ["Health", "Stress & anxiety", "Reflection"],
+		summary:
+			"A discussion about the sounds we live with: how music can soothe or intensify a mood, why certain songs hold memories, and how closely we listen to what's around us.",
+		prompts: [
+			"Think of a time when you used music to soothe tense emotions or moods in your mind. a. Describe how it calmed yourself after listening to it. b. Now, think of the usual music genres you listen to. Are they similar/different to it?",
+			"Do you think that you, and by extension, others associate with specific genres based on your current mental condition(s)? a. Why or why not would that be the case?",
+			"Think of a moment where you were in a really gloomy and difficult to get through situation. a. What feelings were circulating through you that set the mood for you in that period?",
+			"If people listen to music to amplify a greater mood for themselves, they also do the opposite; amplifying their gloomy moods and negative emotions. a. Why do you think people do that to themselves? b. Would you do the same to yourself in some situations?",
+			"Think of a song that was recommended/reminded to you of a memory of someone else or an experience. a. Have you listened to them lately? What did you like/dislike about them? b. What kind of feelings would evoke from you when imagining that memory with the song on the side?",
+			"Keep a song that you really like listening to in the back of your head. a. Share that song with your partner by explaining why they SHOULD listen to the song!",
+		],
+		resources: [
+			{
+				label: "Session prompts",
+				href: "/archive/2026-27/the-mind-in-music.pdf",
+				note: "PDF",
+			},
+		],
+		sourceNote:
+			"Title taken from the session's list of potential titles. Date not listed on the slides.",
+	},
+
 	// ───────────────────────────── 2025/26 ─────────────────────────────
 	{
 		slug: "structured-introspection",

@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { ChevronDown, Copy, RefreshCw, Search, SearchX, Shuffle, X } from "lucide-react";
+import { discussionArchiveYearId } from "@/lib/discussionArchive";
 import {
 	ARCHIVE_ENTRIES,
 	ARCHIVE_THEMES,
@@ -13,7 +14,7 @@ import {
 } from "@/app/events/archive/archiveData";
 import { dashedEmpty, surfaceCard, textHeading, textMuted, textSubtle } from "@/lib/theme";
 import ArchiveCard from "./ArchiveCard";
-import { TYPE_STYLES, TypeIcon, focusRing } from "./ArchiveUi";
+import { TYPE_STYLES, TypeIcon, countAlignment, focusRing } from "./ArchiveUi";
 import {
 	ARCHIVE_YEARS,
 	DEFAULT_FILTERS,
@@ -278,7 +279,9 @@ export default function ArchiveBrowser({
 											/>
 										)}
 										{option.label}
-										<span className={`text-xs tabular-nums ${active ? textMuted : textSubtle}`}>
+										<span
+											className={`text-xs tabular-nums ${countAlignment} ${active ? textMuted : textSubtle}`}
+										>
 											{counts.types[option.value]}
 										</span>
 									</button>
@@ -314,7 +317,7 @@ export default function ArchiveBrowser({
 										>
 											{theme}
 											<span
-												className={`text-xs tabular-nums ${active ? "text-page/75" : textSubtle}`}
+												className={`text-xs tabular-nums ${countAlignment} ${active ? "text-page/75" : textSubtle}`}
 											>
 												{count}
 											</span>
@@ -495,7 +498,7 @@ function YearSection({
 	const first = dated.length > 0 ? formatMonthYear(dated[dated.length - 1]) : undefined;
 	const last = dated.length > 0 ? formatMonthYear(dated[0]) : undefined;
 	const range = first && last ? (first === last ? first : `${first} – ${last}`) : undefined;
-	const headingId = `archive-year-${year.replace("/", "-")}`;
+	const headingId = discussionArchiveYearId(year);
 
 	return (
 		<section
@@ -509,7 +512,7 @@ function YearSection({
 					</p>
 					<h2
 						id={headingId}
-						className={`mt-1 text-3xl font-semibold tracking-tight md:text-4xl ${textHeading}`}
+						className={`mt-1 scroll-mt-28 text-3xl font-semibold tracking-tight md:text-4xl ${textHeading}`}
 					>
 						{year}
 					</h2>

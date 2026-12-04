@@ -1,6 +1,6 @@
 // Past events curated from the club's Instagram (@ubcmmhc), with dates checked against the
-// club's Google Calendar. Only events with real photos taken at the event are listed (no
-// posters or announcement graphics). Photos live in public/events/past/<id>/.
+// club's Google Calendar. Events use photos taken at the event where available; discussion
+// series may use their published prompt graphics instead. Images live in public/events/past/<id>/.
 import type { PastEvent } from "./pastEvents";
 
 const events: PastEvent[] = [
@@ -242,6 +242,9 @@ const events: PastEvent[] = [
 		endDate: "2023-03-30",
 		dateSource: "post",
 		category: "Discussions & Wellness",
+		discussionArchive: {
+			note: "Discussion prompts from Winter 2023 are not in the archive yet.",
+		},
 		description:
 			"Open Up is MMHC's discussion night: a room of guys having honest, constructive conversations about mental health and life, whether that means sharing a struggle or asking for advice. The first one ran for more than two hours, and the series continued through the term.",
 		location: "Irving K. Barber Learning Centre",
@@ -441,6 +444,9 @@ const events: PastEvent[] = [
 		endDate: "2023-11-29",
 		dateSource: "event",
 		category: "Discussions & Wellness",
+		discussionArchive: {
+			note: "Discussion prompts from Fall 2023 are not in the archive yet.",
+		},
 		description:
 			"A term of discussion nights: Open Up sessions, Stoic discussions on finding purpose, rational thinking and self-discipline, and the club's first journaling event, where members practised three kinds of journaling and talked about when each one helps.",
 		photos: [
@@ -676,6 +682,10 @@ const events: PastEvent[] = [
 		endDate: "2024-04-03",
 		dateSource: "event",
 		category: "Discussions & Wellness",
+		discussionArchive: {
+			year: "2023/24",
+			note: "The archive currently includes the final journaling session from this series.",
+		},
 		description:
 			"The winter term's discussion series mixed Open Up nights, Stoic talks and themed discussions on relationships and framing, plus two journaling sessions on building reflective journaling into a regular habit.",
 		photos: [
@@ -1022,6 +1032,7 @@ const events: PastEvent[] = [
 		endDate: "2024-12-03",
 		dateSource: "event",
 		category: "Discussions & Wellness",
+		discussionArchive: { year: "2024/25" },
 		description:
 			"Weekly Tuesday discussions through the fall, from Open Up and Finding Purpose to Atomic Habits, academic success, negative thinking and addiction, plus two journaling sessions. The term closed with Quote Unquote, a discussion of quotes run with the Quote Droplet app.",
 		photos: [
@@ -1478,6 +1489,7 @@ const events: PastEvent[] = [
 		endDate: "2025-03-31",
 		dateSource: "event",
 		category: "Discussions & Wellness",
+		discussionArchive: { year: "2024/25" },
 		description:
 			"Tuesday discussions at IKB 185 through the winter term, on becoming a better man, overthinking, relationships, Marcus Aurelius and Epictetus, and earning your dopamine (followed by a game of hide-and-seek in IKB), with two journaling sessions along the way.",
 		location: "IKB 185",
@@ -2026,6 +2038,7 @@ const events: PastEvent[] = [
 		endDate: "2026-04-06",
 		dateSource: "event",
 		category: "Discussions & Wellness",
+		discussionArchive: { year: "2025/26" },
 		description:
 			"Monday evenings in IKB 155 rotated between discussions (fear of failure, anxiety and freedom, community, how to learn, outgrowing your old self), journaling sessions with stationery and journals provided, and new book talks on The Daily Stoic and The Four Agreements.",
 		location: "IKB 155",
@@ -2159,6 +2172,44 @@ const events: PastEvent[] = [
 			"https://www.instagram.com/p/Df46bqRBJUO/",
 			"https://www.instagram.com/p/DflnsfCB3Zn/",
 		],
+	},
+	{
+		id: "discussions-fall-2026",
+		title: "Fall 2026 discussions",
+		date: "2026-10-21",
+		endDate: "2026-11-04",
+		dateSource: "event",
+		category: "Discussions & Wellness",
+		description:
+			"Three fall discussions: reimagining change, the mind in music, and naming wins and losses. The full prompts are in the Discussions & Journaling archive.",
+		photos: [
+			{
+				src: "/events/past/discussions-fall-2026/covers/series-cover.jpg",
+				width: 5712,
+				height: 4284,
+				alt: "Cover image for the Fall 2026 discussion series",
+			},
+			{
+				src: "/events/past/discussions-fall-2026/covers/reimagining-change.png",
+				width: 2380,
+				height: 2380,
+				alt: "Cover image for the Reimagining Change discussion",
+			},
+			{
+				src: "/events/past/discussions-fall-2026/covers/the-mind-in-music.png",
+				width: 2380,
+				height: 2380,
+				alt: "Cover image for The Mind in Music discussion",
+			},
+			{
+				src: "/events/past/discussions-fall-2026/covers/naming-wins-and-losses.png",
+				width: 2380,
+				height: 2380,
+				alt: "Cover image for the Naming Wins and Losses discussion",
+			},
+		],
+		discussionArchive: { year: "2026/27" },
+		instagramUrls: [],
 	},
 ];
 

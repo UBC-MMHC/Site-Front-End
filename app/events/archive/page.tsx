@@ -49,7 +49,10 @@ export default async function DiscussionArchivePage() {
 							/>
 						</div>
 
-						<aside aria-labelledby="ground-rules-heading" className={`p-6 lg:mt-12 ${surfaceCard}`}>
+						<aside
+							aria-labelledby="ground-rules-heading"
+							className={`p-6 lg:-translate-x-4 ${surfaceCard}`}
+						>
 							<h2
 								id="ground-rules-heading"
 								className={`text-xs font-semibold tracking-[0.14em] uppercase ${textMuted}`}

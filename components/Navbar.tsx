@@ -56,9 +56,21 @@ function NavItem({
 	);
 }
 
-function NavPreviewPanel({ preview }: { preview: NavPreview }) {
+function NavPreviewPanel({
+	preview,
+	open,
+	onNavigate,
+}: {
+	preview: NavPreview;
+	open: boolean;
+	onNavigate: () => void;
+}) {
 	return (
-		<div className="invisible absolute top-full left-1/2 z-50 w-[min(640px,90vw)] -translate-x-1/2 pt-3 opacity-0 transition-all duration-200 group-focus-within:visible group-focus-within:opacity-100 group-hover:visible group-hover:opacity-100">
+		<div
+			className={`absolute top-full left-1/2 z-50 w-[min(640px,90vw)] -translate-x-1/2 pt-3 transition-all duration-200 ${
+				open ? "visible opacity-100" : "invisible opacity-0"
+			}`}
+		>
 			<div className="border-border bg-page text-page-fg rounded-2xl border p-5 shadow-2xl">
 				<p className="text-fg-muted mb-3 text-xs font-semibold tracking-widest uppercase">
 					{preview.heading}
@@ -68,6 +80,7 @@ function NavPreviewPanel({ preview }: { preview: NavPreview }) {
 						<li key={item.href + item.title}>
 							<Link
 								href={item.href}
+								onClick={onNavigate}
 								{...(item.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
 								className="group/card block"
 							>
@@ -96,6 +109,7 @@ function NavPreviewPanel({ preview }: { preview: NavPreview }) {
 							<li key={link.href}>
 								<Link
 									href={link.href}
+									onClick={onNavigate}
 									className="hover:bg-surface flex items-baseline justify-between gap-4 rounded-md px-2 py-1.5 text-sm"
 								>
 									<span className="truncate">{link.title}</span>
@@ -107,11 +121,53 @@ function NavPreviewPanel({ preview }: { preview: NavPreview }) {
 				)}
 				<Link
 					href={preview.more.href}
+					onClick={onNavigate}
 					className="text-theme-accent mt-4 inline-block text-sm font-semibold hover:underline"
 				>
 					{preview.more.label} →
 				</Link>
 			</div>
+		</div>
+	);
+}
+
+function DesktopNavItem({
+	href,
+	label,
+	preview,
+	onHero,
+}: {
+	href: string;
+	label: string;
+	preview?: NavPreview;
+	onHero: boolean;
+}) {
+	const [open, setOpen] = useState(false);
+	const close = () => setOpen(false);
+
+	useEffect(() => {
+		if (!open) return;
+		const onKeyDown = (event: KeyboardEvent) => {
+			if (event.key === "Escape") setOpen(false);
+		};
+		document.addEventListener("keydown", onKeyDown);
+		return () => document.removeEventListener("keydown", onKeyDown);
+	}, [open]);
+
+	return (
+		<div
+			className="relative"
+			onMouseEnter={() => setOpen(true)}
+			onMouseLeave={() => setOpen(false)}
+			onFocus={() => setOpen(true)}
+			onBlur={(event) => {
+				if (!event.currentTarget.contains(event.relatedTarget as Node | null)) {
+					setOpen(false);
+				}
+			}}
+		>
+			<NavItem href={href} label={label} onClick={close} onHero={onHero} />
+			{preview && <NavPreviewPanel preview={preview} open={open} onNavigate={close} />}
 		</div>
 	);
 }
@@ -189,15 +245,15 @@ export default function Navbar({ previews = {} }: { previews?: Record<string, Na
 				</Link>
 
 				<div className="hidden items-center md:flex">
-					{NAV_LINKS.map((item) => {
-						const preview = previews[item.href];
-						return (
-							<div key={item.href} className="group relative">
-								<NavItem href={item.href} label={item.label} onHero={isTransparent} />
-								{preview && <NavPreviewPanel preview={preview} />}
-							</div>
-						);
-					})}
+					{NAV_LINKS.map((item) => (
+						<DesktopNavItem
+							key={item.href}
+							href={item.href}
+							label={item.label}
+							preview={previews[item.href]}
+							onHero={isTransparent}
+						/>
+					))}
 					{!isLoading &&
 						isLoggedIn &&
 						AUTH_LINKS.map((item) => (
