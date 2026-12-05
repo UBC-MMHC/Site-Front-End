@@ -64,23 +64,10 @@ export default function ResourceFinder({ resources }: { resources: FinderResourc
 	return (
 		<section
 			id="resource-finder"
-			aria-labelledby="resource-finder-heading"
+			aria-label="Resource search"
 			className="mt-16 scroll-mt-28 md:scroll-mt-36"
 		>
-			<div className="max-w-copy">
-				<h2
-					id="resource-finder-heading"
-					className={`text-2xl font-semibold tracking-tight md:text-3xl ${textHeading}`}
-				>
-					Find a resource
-				</h2>
-				<p className={`mt-2 text-base leading-relaxed ${textMuted}`}>
-					Search by name, organization, or what you need help with. You can also filter by category
-					and how you&apos;d like to connect.
-				</p>
-			</div>
-
-			<div className="mt-6 space-y-5">
+			<div className="space-y-5">
 				<div>
 					<label htmlFor={searchId} className={`text-sm font-semibold ${textHeading}`}>
 						Search
