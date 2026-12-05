@@ -159,7 +159,7 @@ export const ARCHIVE_ENTRIES: ArchiveEntry[] = [
 		slug: "the-mind-in-music",
 		type: "discussion",
 		title: "The Mind in Music",
-		term: "Fall 2026",
+		date: "2026-11-25",
 		year: "2026/27",
 		graphic: {
 			src: "/events/past/discussions-fall-2026/02.jpg",
@@ -184,8 +184,6 @@ export const ARCHIVE_ENTRIES: ArchiveEntry[] = [
 				note: "PDF",
 			},
 		],
-		sourceNote:
-			"Title taken from the session's list of potential titles. Date not listed on the slides.",
 	},
 
 	// ───────────────────────────── 2025/26 ─────────────────────────────

@@ -2177,7 +2177,7 @@ const events: PastEvent[] = [
 		id: "discussions-fall-2026",
 		title: "Fall 2026 discussions",
 		date: "2026-10-21",
-		endDate: "2026-11-04",
+		endDate: "2026-11-25",
 		dateSource: "event",
 		category: "Discussions & Wellness",
 		description:
